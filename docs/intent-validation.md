@@ -1,5 +1,7 @@
 # Walt intent validation and clarification
 
+This document records the Milestone 3D server-backed workflow and evaluation. Milestone 4 runs the same deterministic execution pipeline locally and uses in-memory continuation and approval. [Static portfolio demo](public-demo.md)
+
 The Counter uses Walt’s deterministic mock adapter. An interpretation is a candidate with names or identifiers and requested constraints. The host resolves catalog labels against the adjudicated catalog, checks recognized constraints against the original request and rejects unsupported actions. The candidate must agree with the host on all recognized fields, including exclusions and numeric bounds. Only an executable intent can reach catalog search, ranking, collection construction and validation. The collection remains a draft until the listener explicitly approves the exact recording IDs.
 
 ## Clarification

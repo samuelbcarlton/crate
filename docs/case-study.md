@@ -1,6 +1,6 @@
 # Crate · From a music request to an approved collection
 
-I built Crate to make the path from “find me a few live takes” to a collection I could inspect, edit and export. The record lounge gives the workflow a clear place to start. The engineering problem was deciding which parts of the request a model could interpret and which decisions needed catalog evidence, deterministic code or explicit approval.
+I built Crate to make the path from “find me a few live takes” to a collection I could inspect, edit and export. The record lounge gives the workflow a clear place to start. The engineering problem was deciding which parts of a request a model could interpret and which decisions needed catalog evidence, deterministic code or explicit approval. I wanted to practice structured API integration, TypeScript domain design, evaluation and debugging on a workflow with visible consequences when an interpretation is wrong.
 
 ## A small catalog with visible evidence
 
@@ -13,9 +13,9 @@ Next.js and React render the lounge and stations. Strict TypeScript connects the
 ```mermaid
 flowchart LR
     A["Counter request and opt-in preferences"] --> B["Bounded interpretation adapter"]
-    B --> C["Host resolves catalog entities and checks constraints"]
+    B --> C["Shared engine resolves entities and checks constraints"]
     C -->|Missing duration scope| D["One clarification question"]
-    D -->|Signed continuation and scope choice| C
+    D -->|Scope choice and original context| C
     C -->|Unresolved or unsupported| E["Stop with a diagnostic"]
     C -->|Validated intent| F["Search → rank → assemble → validate"]
     F -->|Feasible with evidence| G["Review exact recording IDs"]
@@ -26,7 +26,9 @@ flowchart LR
     F -.-> J
 ```
 
-The hosted adapter is deterministic. The separate operator-only Terra adapter used a strict structured intent call. The candidate has no write authority. The host resolves identity and verifies intent before running bounded read-only tools. It checks retrieved evidence and proposed results before offering a draft. Unresolved duration scope produces one question with a ten-minute owner-bound continuation. The server re-derives constraints from the authenticated original context. A separate approval capability binds the exact ordered IDs and draft revision. The inspector reports stage, reason, latency and counts without provider payloads, private reasoning, or tokens that authorize actions. [Implementation and limits](intent-validation.md)
+The portfolio deployment is static. Its deterministic adapter, validator and catalog tools run in the browser, so a collection request needs neither a server endpoint nor a model call. The browser session keeps the original inputs for one scope answer and offers approval only after a feasible proposal. The user’s confirmation applies to the exact ordered IDs of the active draft. Local confirmation controls the UI workflow. It is not server authentication or a security boundary against a visitor who controls their browser.
+
+In the historical operator path, the Terra adapter returned a strict structured intent. The shared engine resolved identity, checked constraints and evaluated tool evidence. The model could never authorize a write. The evaluation exercised the separate signed approval service in memory. The public inspector uses the shared diagnostic model and shows step timing, validation and the local save outcome. [Static implementation and tradeoffs](public-demo.md) · [Historical signed continuation and validation](intent-validation.md)
 
 ## What the evaluations showed
 
@@ -50,6 +52,10 @@ The one approved live trial completed 30 sequential generations and consumed 14,
 | `w19` guessed a duration scope and produced an approval-gated proposal | Ask for duration scope before ranking or issuing an approval capability. |
 
 The third column is a historical live measurement. The fourth is offline and demonstrates changes in the deterministic workflow. The frozen scorer still classifies `w19` as a missed terminal abstention. The supplemental report records one clarification in 30 cases. All 21 reference checks passed, including both duration answers and controlled candidate failures. Their expected outcomes were authored before inspecting implementation results. Neither suite measures listener satisfaction or production-scale reliability.
+
+## Why static hosting
+
+The 56-record catalog and existing deterministic rules are small enough to execute on the device. Keeping one engine preserves the evaluation path and the interactive demo without duplicating ranking logic. Static hosting removes server execution and model spending from the anonymous path. The tradeoff is device-local storage, a constrained grammar, and no live interpretation in the demo. A refresh clears pending clarification and approval state.
 
 ## What I would measure next
 

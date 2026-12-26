@@ -1,6 +1,12 @@
 # Release readiness
 
-**Decision: go for a protected portfolio demonstration. No-go for public release.** The reference workflow is functional in an authenticated preview. Public access requires the owner's explicit approval and a deliberate control for the anonymous execution surface described below.
+## Milestone 4 decision
+
+The static build removes the earlier public API exposure blocker. Walt executes the deterministic workflow in the browser. The live adapter and harness remain operator-only. The final artifact is available for review through an authenticated Vercel preview. Public hosting still requires explicit approval of that artifact and its destination. [Static demo architecture and walkthrough](public-demo.md)
+
+## Milestone 3D audit record
+
+**Historical decision: go for a protected portfolio demonstration. No-go for the former server-backed public deployment.** The reference workflow is functional in an authenticated preview. Public access requires the owner's explicit approval and a deliberate control for the anonymous execution surface described below.
 
 | Gate | Result |
 | --- | --- |
