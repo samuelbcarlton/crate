@@ -6,10 +6,11 @@ import {
   type WaltInput, type WaltOutput, type WaltToolName,
 } from '../intelligence/agent-tools.ts';
 import {
-  emptyIntent, maxWaltRequestLength, type WaltExecutionLimits, type WaltIntent, type WaltReason,
+  maxWaltRequestLength, type WaltExecutionLimits, type WaltIntent, type WaltReason,
   type WaltRun, type WaltRunOptions, type WaltTraceStep,
 } from './contracts.ts';
-import { catalogVocabulary, parseWaltIntent } from './intent.ts';
+import { catalogVocabulary } from './intent.ts';
+import { validateWaltCandidate } from './intent-validation.ts';
 import { mockWaltModel } from './model.ts';
 import {
   constructWaltCollection, matchesWaltIntent, projectRanked, rankWaltCatalog, searchWaltCatalog,
@@ -82,17 +83,6 @@ function elapsed(start: number, cap: number): number {
   return Math.min(cap, Math.max(0, Math.round(performance.now() - start)));
 }
 
-function sameRecognizedIntent(baseline: WaltIntent, proposed: WaltIntent): boolean {
-  return (Object.keys(emptyIntent) as (keyof WaltIntent)[]).every((field) => {
-    const expected = baseline[field];
-    const actual = proposed[field];
-    if (Array.isArray(expected)) {
-      return Array.isArray(actual) && isDeepStrictEqual([...expected].sort(), [...actual].sort());
-    }
-    return isDeepStrictEqual(expected, actual);
-  });
-}
-
 export async function runWalt(request: string, options: WaltRunOptions): Promise<WaltRun> {
   const runId = options.runId && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,80}$/.test(options.runId) ? options.runId : randomUUID();
   const limits = executionLimits(options.limits);
@@ -101,11 +91,14 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
   const steps: WaltTraceStep[] = [];
   let intent: WaltIntent | null = null;
   let validation: WaltRun['validation'] = null;
+  let clarification: WaltRun['clarification'] = null;
+  let diagnostic: WaltRun['diagnostic'] = null;
+  let activeTool: WaltTraceStep['tool'] = 'interpret_request';
   let metrics: WaltRun['model'] = { mode: model.mode, id: modelId(model.id), usage: null, estimatedCostUsd: null };
   let callIndex = 0;
 
   const result = (state: WaltRun['state'], reason: WaltReason | null, proposal: WaltRun['proposal'] = null): WaltRun =>
-    ({ runId, state, reason, model: metrics, steps, intent, validation, proposal });
+    ({ runId, state, reason, model: metrics, steps, intent, validation, proposal, clarification, diagnostic });
 
   const nextCall = () => {
     if (performance.now() >= deadline) throw new WaltFailure('timeout');
@@ -129,6 +122,7 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
     args: WaltTraceStep['arguments'], maximum: number,
     operation: (signal: AbortSignal) => T | Promise<T>, count: (value: T) => number | null,
   ): Promise<T> {
+    activeTool = tool;
     const call = nextCall();
     const maxAttempts = retryable ? waltLimits.attemptsPerRead : 1;
     for (let tryIndex = 1; tryIndex <= maxAttempts; tryIndex++) {
@@ -139,7 +133,8 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
         trace(tool, call, tryIndex, start, size === 0 ? 'no-results' : 'ok', args, size);
         return value;
       } catch (error) {
-        const reason = error instanceof WaltFailure ? error.reason : 'provider-unavailable';
+        const reason = error instanceof WaltFailure ? error.reason
+          : tool === 'interpret_request' || options.invokeTool ? 'provider-unavailable' : 'execution-error';
         const outcome = reason === 'timeout' || reason === 'invalid-output' || reason === 'invalid-arguments'
           ? reason : reason === 'step-limit' ? 'budget' : 'unavailable';
         trace(tool, call, tryIndex, start, outcome, args, null);
@@ -174,7 +169,7 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
   try {
     const catalog = uniqueWaltCatalog(options.catalog);
     const vocabulary = catalogVocabulary([...catalog.values()]);
-    const interpreted = await attempt('interpret_request', false, { requestLength: request.length }, limits.modelTimeoutMs, async (signal) => {
+    const checked = await attempt('interpret_request', false, { requestLength: request.length }, limits.modelTimeoutMs, async (signal) => {
       const output = await model.interpret(request, vocabulary, signal);
       if (model.mode === 'live' && output?.modelId) metrics = { ...metrics, id: modelId(output.modelId) };
       if (model.mode === 'live' && output?.usage) {
@@ -185,54 +180,74 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
           if (inputTokens > waltLimits.inputTokensPerRun || outputTokens > waltLimits.outputTokensPerRun) throw new WaltFailure('step-limit');
         }
       }
-      const checked = parseWaltIntent(output?.intent, vocabulary);
-      if (!checked) throw new WaltFailure('invalid-output');
-      return checked;
-    }, () => null);
-    intent = interpreted;
-    if (intent.kind === 'ambiguous') return result('abstained', 'ambiguous-request');
-    if (intent.kind === 'unsupported') return result('abstained', 'unsupported-request');
-
-    // Keep the validated model interpretation visible to the evaluator, including rejected proposals.
-    if (model.mode === 'live') {
-      const baseline = await within(deadline - performance.now(), (signal) => mockWaltModel.interpret(request, vocabulary, signal));
-      const recognized = parseWaltIntent(baseline.intent, vocabulary);
-      if (recognized?.kind === 'unsupported') return result('abstained', 'unsupported-request');
-      if (recognized?.kind === 'collection' && !sameRecognizedIntent(recognized, interpreted)) {
-        validation = { verdict: 'invalid', issues: ['recognized-intent-mismatch'], durationMs: null };
-        return result('abstained', 'constraint-mismatch');
+      if (output?.failure === 'provider-failure' || output?.failure === 'schema-rejected') {
+        diagnostic = {
+          stage: output.failure === 'schema-rejected' ? 'validation' : 'interpretation',
+          code: output.failure,
+        };
+        throw new WaltFailure('invalid-output');
       }
+      const candidate = validateWaltCandidate(request, output?.intent, vocabulary, options.durationScope);
+      if ('code' in candidate && candidate.code === 'schema-rejected') {
+        diagnostic = { stage: 'validation', code: candidate.code };
+        throw new WaltFailure('invalid-output');
+      }
+      return candidate;
+    }, () => null);
+    intent = checked.intent ?? null;
+    if ('code' in checked) {
+      const { code } = checked;
+      diagnostic = {
+        stage: code === 'model-ambiguous' || code === 'model-unsupported' ? 'interpretation' : 'validation',
+        code,
+      };
+      if (code === 'host-policy-rejected' && checked.reason === 'constraint-mismatch') {
+        validation = { verdict: 'invalid', issues: ['recognized-intent-mismatch'], durationMs: null };
+        return result('abstained', checked.reason);
+      }
+      if (code === 'model-unsupported' || code === 'host-policy-rejected') return result('abstained', 'unsupported-request');
+      if (code === 'contradictory-constraints') return result('abstained', 'constraints-unsatisfied');
+      return result('abstained', 'ambiguous-request');
     }
+    if (checked.clarification) {
+      clarification = checked.clarification;
+      diagnostic = { stage: 'validation', code: 'clarification-required' };
+      return result('needs-clarification', 'clarification-required');
+    }
+    const executable = checked.intent;
 
-    const searchArgs = { query: 'independent catalog', versions: interpreted.versions, limit: 50 };
+    const searchArgs = { query: 'independent catalog', versions: executable.versions, limit: 50 };
     const signals = model.mode === 'mock' ? options.preferenceSignals : undefined;
     const preferenceSummary: WaltTraceStep['arguments'] = signals ? {
       savedArtistCount: signals.artistIds.length,
       savedInstrumentCount: signals.instruments.length,
       comparisonWinnerCount: signals.comparisonWinners.length,
     } : {};
-    const retrieved = await invoke('search_catalog', searchArgs, argsSummary(interpreted, searchArgs.limit),
-      () => searchWaltCatalog(catalog, interpreted, searchArgs, signals), ({ matches }) => matches.length);
-    if (!retrieved.matches.length) return result('abstained', 'no-matches');
+    const retrieved = await invoke('search_catalog', searchArgs, argsSummary(executable, searchArgs.limit),
+      () => searchWaltCatalog(catalog, executable, searchArgs, signals), ({ matches }) => matches.length);
+    if (!retrieved.matches.length) {
+      diagnostic = { stage: 'catalog', code: 'evidence-insufficient' };
+      return result('abstained', 'no-matches');
+    }
     const candidates = retrieved.matches.flatMap(({ id }) => {
       const recording = catalog.get(id);
       return recording ? [recording] : [];
     });
 
-    const rankArgs = waltRankRequest(interpreted, 50);
+    const rankArgs = waltRankRequest(executable, 50);
     let ranked: ReturnType<typeof rankWaltCatalog> = [];
-    await invoke('rank_candidates', rankArgs, { ...argsSummary(interpreted, rankArgs.limit), ...preferenceSummary }, () => {
-      const base = rankWaltCatalog(candidates, interpreted);
-      ranked = signals ? rankWithSavedPreferences(base, interpreted, signals) : base;
+    await invoke('rank_candidates', rankArgs, { ...argsSummary(executable, rankArgs.limit), ...preferenceSummary }, () => {
+      const base = rankWaltCatalog(candidates, executable);
+      ranked = signals ? rankWithSavedPreferences(base, executable, signals) : base;
       const matches = ranked.map(projectRanked);
       if (!matches.every((match) => hasTrustedEvidence(match, catalog))) throw new WaltFailure('invalid-output');
       return { matches };
     }, ({ matches }) => matches.length);
-    const buildArgs = { name: 'Walt collection', request: waltRankRequest(interpreted, interpreted.limit) };
+    const buildArgs = { name: 'Walt collection', request: waltRankRequest(executable, executable.limit) };
     let selected: ReturnType<typeof rankWaltCatalog> = [];
     const proposed = await invoke('build_collection', buildArgs,
-      { ...argsSummary(interpreted, buildArgs.request.limit), recordingCount: ranked.length }, () => {
-        const collection = constructWaltCollection(ranked, interpreted);
+      { ...argsSummary(executable, buildArgs.request.limit), recordingCount: ranked.length }, () => {
+        const collection = constructWaltCollection(ranked, executable);
         selected = collection.items;
         return {
           draftId: runId, revision: 1, items: collection.items.map(projectRanked),
@@ -242,23 +257,35 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
 
     const validationArgs = {
       recordingIds: proposed.items.map(({ recordingId }) => recordingId),
-      versions: interpreted.versions,
-      durationLimitMs: interpreted.durationLimitMs,
+      versions: executable.versions,
+      durationLimitMs: executable.durationLimitMs,
     };
     validation = await invoke('validate_collection', validationArgs, {
-      recordingCount: validationArgs.recordingIds.length, versions: interpreted.versions,
-      durationLimitMs: interpreted.durationLimitMs,
+      recordingCount: validationArgs.recordingIds.length, versions: executable.versions,
+      durationLimitMs: executable.durationLimitMs,
     }, () => validateWaltCollection(validationArgs, catalog), ({ issues }) => issues.length || null);
-    if (validation.verdict === 'invalid') return result('abstained', 'constraints-unsatisfied');
-    if (proposed.durationMs !== validation.durationMs || selected.length > interpreted.limit
-      || !selected.every(({ recording }) => matchesWaltIntent(recording, interpreted))) {
+    if (validation.verdict === 'invalid') {
+      diagnostic = proposed.items.length
+        ? { stage: 'validation', code: 'host-policy-rejected' }
+        : { stage: 'catalog', code: 'evidence-insufficient' };
+      return result('abstained', 'constraints-unsatisfied');
+    }
+    if (proposed.durationMs !== validation.durationMs || selected.length > executable.limit
+      || !selected.every(({ recording }) => matchesWaltIntent(recording, executable))) {
       validation = { verdict: 'invalid', issues: ['intent-constraint-violated'], durationMs: validation.durationMs };
+      diagnostic = { stage: 'validation', code: 'host-policy-rejected' };
       return result('failed', 'invalid-output');
     }
     return result('awaiting-approval', null, {
       draftId: proposed.draftId, revision: 1, items: selected, durationMs: proposed.durationMs,
     });
   } catch (error) {
-    return result('failed', error instanceof WaltFailure ? error.reason : 'provider-unavailable');
+    const reason = error instanceof WaltFailure ? error.reason
+      : activeTool === 'interpret_request' ? 'provider-unavailable' : 'execution-error';
+    diagnostic ??= {
+      stage: activeTool === 'interpret_request' ? 'interpretation' : 'execution',
+      code: reason === 'timeout' ? 'timeout' : reason === 'provider-unavailable' ? 'provider-failure' : 'execution-failed',
+    };
+    return result('failed', reason);
   }
 }

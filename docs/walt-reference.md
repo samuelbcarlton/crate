@@ -1,6 +1,6 @@
 # Walt's reference catalog
 
-Walt's request workflow uses 56 manually adjudicated MusicBrainz recording identities across seven artists. Staff Picks keeps the original 27-row Milestone 2 projection and its original confidence labels. The earlier 115-target experiment yielded two cross-edition agreements and missed the 80% target. This focused review adds evidence for selected editions and leaves broader recall and accuracy unmeasured. [Milestone 2 data report](catalog-data.md)
+Walt's request workflow uses 56 manually adjudicated MusicBrainz recording identities across seven artists. The 27-row Milestone 2 projection and its original confidence labels remain historical research. Reference-mode Staff Picks uses the same adjudicated library as the other reference stations. The earlier 115-target experiment yielded two cross-edition agreements and missed the 80% target. This focused review adds evidence for selected editions and leaves broader recall and accuracy unmeasured. [Milestone 2 data report](catalog-data.md)
 
 ## Milestone 3B additions
 

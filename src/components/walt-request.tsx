@@ -1,17 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, MouseEvent } from 'react';
 import type { WaltDraft } from '../walt/approval';
 import { formatRecordingDuration, libraryArtistOptions, libraryCatalog, libraryInstrumentOptions, libraryRecording } from '../library/catalog';
 import type { LibraryPreferences, LibraryWorkspaceProps } from '../library/contracts';
-import { libraryPreferenceSignals } from '../library/preference-signals';
+import { libraryPreferenceSignals, type WaltPreferenceSignals } from '../library/preference-signals';
 import { normalizeTerm } from '../walt/intent';
 import { ReferenceEvidence } from './reference-workspaces';
-import { maxWaltRequestLength, type WaltReason, type WaltRun } from '../walt/contracts';
+import { maxWaltRequestLength, type WaltDurationScope, type WaltReason, type WaltRun } from '../walt/contracts';
 import { WaltInspector, type WaltApprovalEvent } from './walt-inspector';
 
-type RunResponse = { run: WaltRun; token: string | null; executionMs: number };
+type RunResponse = { run: WaltRun; token: string | null; continuation?: string; executionMs: number };
+type RequestContext = { request: string; preferences?: WaltPreferenceSignals };
+type PendingQuestion = RequestContext & { continuation?: string };
 
 const example = 'Build a live B.B. King collection under 12 minutes total';
 const outcomeMessage: Record<WaltReason, string> = {
@@ -26,7 +28,19 @@ const outcomeMessage: Record<WaltReason, string> = {
   'provider-unavailable': 'A catalog step was unavailable.',
   timeout: 'The run ran out of time.',
   'step-limit': 'The run reached its execution limit.',
+  'clarification-required': 'Tell Walt whether the time limit applies per track or to the collection total.',
+  'execution-error': 'A collection step could not finish. Try again or open the inspector.',
 };
+
+function describeOutcome(run: WaltRun) {
+  if (run.diagnostic?.code === 'entity-unresolved') {
+    return 'Walt could not identify a requested artist, recording or instrument. Use a name from the reference catalog, and include the artist and release if recordings share a title.';
+  }
+  if (run.diagnostic?.code === 'contradictory-constraints') {
+    return 'Some requested constraints conflict. Revise the request so they can all apply together.';
+  }
+  return run.reason ? outcomeMessage[run.reason] : 'No validated collection is available.';
+}
 
 async function submitToWalt(body: unknown) {
   return fetch('/api/walt', {
@@ -43,6 +57,7 @@ export function WaltRequest({ state, dispatch, commitApproval, onOpenCollection 
 }) {
   const [request, setRequest] = useState('');
   const [current, setCurrent] = useState<RunResponse | null>(null);
+  const [question, setQuestion] = useState<PendingQuestion | null>(null);
   const [busy, setBusy] = useState<'run' | 'save' | null>(null);
   const [message, setMessage] = useState('');
   const [approvalEvents, setApprovalEvents] = useState<WaltApprovalEvent[]>([]);
@@ -52,6 +67,11 @@ export function WaltRequest({ state, dispatch, commitApproval, onOpenCollection 
   const saved = state.collections.filter(({ origin }) => origin === 'walt');
   const signals = libraryPreferenceSignals(state);
   const [view, setView] = useState<'collection' | 'inspector' | 'saved'>('collection');
+  const reviewHeading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (view === 'collection' && current) reviewHeading.current?.focus();
+  }, [current, view]);
 
   async function changePreferences(preferences: LibraryPreferences) {
     setUpdatingPreferences(true);
@@ -65,24 +85,32 @@ export function WaltRequest({ state, dispatch, commitApproval, onOpenCollection 
     }
   }
 
+  function showResult(data: RunResponse) {
+    setCurrent(data);
+    const status = data.run.state;
+    setMessage(status === 'awaiting-approval' ? 'Collection ready for review.' :
+      status === 'needs-clarification' ? 'Walt has a follow-up question.' :
+      status === 'abstained' ? 'Walt needs a clearer request or more catalog evidence.' :
+        'The run could not finish. Try again or open the inspector.');
+  }
+
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy || !request.trim()) return;
     setBusy('run');
     setMessage('Walt is checking the reference catalog.');
     setCurrent(null);
+    setQuestion(null);
     setApprovalEvents([]);
     setView('collection');
-    const context = useSavedPreferences ? { preferences: signals } : {};
+    const context: RequestContext = { request, ...(useSavedPreferences ? { preferences: signals } : {}) };
     setUseSavedPreferences(false);
     try {
-      const result = await submitToWalt({ action: 'run', request, ...context });
+      const result = await submitToWalt({ action: 'run', ...context });
       if (!result.ok) throw new Error('Run request failed.');
       const data: RunResponse = await result.json();
-      setCurrent(data);
-      setMessage(data.run.state === 'awaiting-approval' ? 'Collection ready for review.' :
-        data.run.state === 'abstained' ? 'Walt needs a clearer request or more catalog evidence.' :
-          'The run could not finish. Try again or open the inspector.');
+      showResult(data);
+      if (data.run.state === 'needs-clarification') setQuestion({ ...context, continuation: data.continuation });
     } catch {
       setMessage('Walt could not complete the request. Try again.');
     } finally {
@@ -90,9 +118,32 @@ export function WaltRequest({ state, dispatch, commitApproval, onOpenCollection 
     }
   }
 
+  async function clarify(durationScope: WaltDurationScope) {
+    if (busy || !question?.continuation) return;
+    setBusy('run');
+    setMessage('Walt is checking the clarified request.');
+    setView('collection');
+    try {
+      const result = await submitToWalt({ action: 'clarify', ...question, durationScope });
+      if (result.status === 403 || result.status === 409) {
+        setQuestion({ ...question, continuation: undefined });
+        setMessage('This follow-up is no longer available. Run the request again.');
+        return;
+      }
+      if (!result.ok) throw new Error('Clarification request failed.');
+      const data: RunResponse = await result.json();
+      setQuestion(null);
+      showResult(data);
+    } catch {
+      setMessage('Walt could not finish the follow-up. Try again.');
+    } finally {
+      setBusy(null);
+    }
+  }
+
   async function approve() {
     const proposal = current?.run.proposal;
-    if (busy || !proposal || !current?.token) return;
+    if (busy || current?.run.state !== 'awaiting-approval' || !proposal || !current.token) return;
     setBusy('save');
     setMessage('Checking your approval.');
     let authorized = false;
@@ -138,6 +189,7 @@ export function WaltRequest({ state, dispatch, commitApproval, onOpenCollection 
 
   const run = current?.run;
   const proposal = run?.proposal;
+  const clarification = run?.state === 'needs-clarification' ? run.clarification : null;
   const lastEvent = approvalEvents.at(-1);
   const last = lastEvent?.outcome;
   const approval = last === 'saved' || last === 'already-saved' ? 'saved' :
@@ -205,7 +257,9 @@ export function WaltRequest({ state, dispatch, commitApproval, onOpenCollection 
 
       {view === 'collection' && run && (
         <section className="walt-review" aria-labelledby="walt-review-title">
-          <h3 id="walt-review-title">{proposal ? 'Proposed collection' : 'Request outcome'}</h3>
+          <h3 id="walt-review-title" ref={reviewHeading} tabIndex={-1} aria-describedby={clarification ? 'walt-scope-question' : undefined}>
+            {proposal ? 'Proposed collection' : clarification ? 'Walt’s follow-up' : 'Request outcome'}
+          </h3>
           {proposal ? <>
             <p>{proposal.items.length} recordings · {formatRecordingDuration(proposal.durationMs)} total</p>
             <ol>
@@ -221,7 +275,16 @@ export function WaltRequest({ state, dispatch, commitApproval, onOpenCollection 
               disabled={busy !== null || approval === 'saved'} onClick={approve}>Approve and save in this browser</button>
               : <p>Saving is unavailable on this deployment.</p>}
             {approval === 'saved' && <p><a href="#checkout" onClick={(event) => onOpenCollection(event, proposal.draftId)}>Open in Checkout</a></p>}
-          </> : <p>{run.reason ? outcomeMessage[run.reason] : 'No validated collection is available.'}</p>}
+          </> : clarification ? <>
+            {question && <p><strong>Original request</strong> · {question.request}</p>}
+            <p id="walt-scope-question">Does that time limit apply to each recording or the whole collection?</p>
+            {question?.continuation ? <div className="comparison-actions" role="group" aria-label="Duration limit scope">
+              <button type="button" className="button button-dark" disabled={busy !== null}
+                onClick={() => void clarify('recording')}>Each recording</button>
+              <button type="button" className="button button-outline" disabled={busy !== null}
+                onClick={() => void clarify('collection')}>Whole collection</button>
+            </div> : <p>Run the request again with “per track” or “total” to specify the duration.</p>}
+          </> : <p>{describeOutcome(run)}</p>}
         </section>
       )}
       {view === 'inspector' && run && <WaltInspector run={run} executionMs={current.executionMs} approval={approval} approvalEvents={approvalEvents} />}

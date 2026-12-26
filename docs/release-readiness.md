@@ -1,0 +1,25 @@
+# Release readiness
+
+**Decision: go for a protected portfolio demonstration. No-go for public release.** The reference workflow is functional in an authenticated preview. Public access requires the owner's explicit approval and a deliberate control for the anonymous execution surface described below.
+
+| Gate | Result |
+| --- | --- |
+| Source and deployment | Private GitHub repository. Vercel preview uses authentication. No public deployment, domain or DNS change requested. |
+| Secret handling | Hosted Walt imports the mock execution path only. The preview uses a server-only approval signing key. Environment files, raw provider output, trial ledger and local probes are excluded from Git. A targeted history scan found no common credential signatures. |
+| API safety | Same-origin JSON requests, bounded body read and interpretation, closed action shapes and no-store responses. No paid or external write paths. Origin checks protect browser requests. An arbitrary HTTP client can still set Origin, so protection currently comes from the Vercel gate. |
+| Clarification and approval | A scoped, expiring capability binds the original request, owner and canonical preference context. A follow-up is bounded and cannot supply a candidate or authorize a save. A separate exact-record approval can only be issued after a validated proposal. |
+| Browser persistence | Exact IDs, order, migration and idempotent receipt handling are regression-tested. Preferences and drafts stay in the current browser. Approved collections remain editable and export as JSON or CSV. |
+| Visitor flow | Crates, Booth, Staff Picks, Walt and Checkout covered on desktop and mobile, including follow-up focus, keyboard navigation, reduced motion and scoped axe scans. The Booth explicitly describes metadata comparisons and its playback limit. |
+| Assets | Eight local WebP images total 110,978 bytes. The scene is original generated art with derived effect layers and documented provenance. The shipped plate passed a visual spot-check. No audio, commercial cover images or remote fonts were found in the shipped assets. [Asset provenance](pixel-art-direction.md) |
+| Data rights | The catalog uses core MusicBrainz CC0 metadata and selected AcousticBrainz CC0 historical estimates. Per-record evidence and version uncertainty are visible. Metadata evidence does not authorize redistribution of audio or cover art. [MusicBrainz licensing](https://musicbrainz.org/doc/MusicBrainz_Database/Download) · [AcousticBrainz](https://acousticbrainz.org/) |
+| Performance and errors | Static room assets and CSS-controlled motion. Bounded server work and generic failure responses. Browser checks enforce the scene asset budget. No production load or capacity claim. The npm production dependency advisory scan returned zero advisories at review time. |
+| Verification | Lint, strict TypeScript, the optimized production build, 149 automated checks and 28 desktop/mobile browser checks passed. The 21 held-out reference checks are included in the automated total. |
+| Claims and evaluation | Hosted inference is labeled mock. The case study separates historical Terra measurements from offline 3D results and retains the frozen scorer and fixture. The supplementary clarification count has its own label. |
+
+## Scope of release fixes
+
+The audit reproduced two parsing defects. A comma in an exclusion list could turn the second excluded artist into a preference, including after a duration answer. A one-sided comparator attached to a two-endpoint range could be discarded. The fix preserves comma-separated exclusions and declines unsupported combinations of ranges and comparators. The continuation regression checks artists, versions, exclusions, count, preference context, stale text, unexpected candidate fields and approval separation. The catalog and trial ledger were preserved.
+
+## Public-demo gate
+
+An unrestricted public copy would expose a stateless, compute-backed Walt endpoint to arbitrary callers. It has bounded work per request and no provider billing path, but no anonymous traffic quota or shared rate policy. Before approving a public deployment, decide whether to keep Walt behind protected access, omit its server interaction from a public walkthrough, or add and test a deployment-level abuse control. Review the exact public URL and any additional public assets or copy before authorizing release. A public source repository would also be a separate licensing decision. The protected demo and case study already support private portfolio review.

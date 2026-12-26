@@ -7,7 +7,15 @@ if (rest.length || !['--mock', '--live'].includes(mode)) {
   process.stderr.write('Usage: node scripts/evaluation/walt.mjs --mock | --live\n');
   process.exitCode = 2;
 } else if (mode === '--mock') {
-  process.stdout.write(JSON.stringify(await runMockBenchmark(), null, 2) + '\n');
+  const report = await runMockBenchmark();
+  const clarifications = report.cases.filter(({ state }) => state === 'needs-clarification');
+  const clarificationObservations = {
+    evaluatedRuns: report.returnedRuns,
+    requestsForClarification: clarifications.length,
+    caseIds: clarifications.map(({ id }) => id),
+    onLegacyAbstentionCases: clarifications.filter(({ appropriateAbstention }) => appropriateAbstention !== null).length,
+  };
+  process.stdout.write(JSON.stringify({ ...report, clarificationObservations }, null, 2) + '\n');
 } else if (!process.env.CRATE_LIVE_TRIAL_APPROVAL) {
   process.stderr.write('Live evaluation requires explicit owner activation. No requests were sent.\n');
   process.exitCode = 1;
