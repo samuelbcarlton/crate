@@ -104,7 +104,9 @@ function checkedOutcome(outcome: ReferenceCase['outcome'], run: WaltRun) {
     case 'instrument-evidence': {
       const { items } = validatedProposal(run);
       assert.equal(items.length, 1);
-      const [{ recording, evidenceIds, reasons }] = items;
+      const item = items[0];
+      assert.ok(item);
+      const { recording, evidenceIds, reasons } = item;
       assert.equal(recording.id, referenceEvaluationIdentities.travelingAlone);
       assert.ok(recording.instruments?.value.includes('fiddle'));
       assert.ok(evidenceIds.includes(recording.instruments.sourceId));
@@ -133,7 +135,8 @@ function checkedOutcome(outcome: ReferenceCase['outcome'], run: WaltRun) {
   }
 }
 
-const scopeRequest = referenceEvaluationCases[0].request;
+const scopeRequest = referenceEvaluationCases.find(({ id }) => id === 'ref01')?.request;
+assert.ok(scopeRequest);
 
 test(`${referenceEvaluationVersion} matches the frozen reference snapshot`, () => {
   assert.equal(libraryCatalog.length, referenceEvaluationCatalog.recordings);
