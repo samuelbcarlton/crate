@@ -79,3 +79,27 @@ test('duration alternatives stay unresolved and explicit per-recording limits ex
   assert.deepEqual(explicit.intent?.trackDurationMs, { min: 0, max: 239_999 });
   assert.ok(explicit.proposal);
 });
+
+test('ranges with conflicting single-bound comparators never reach proposal', async () => {
+  for (const request of [
+    'Build a live collection under 2 to 5 minutes each',
+    'Build a live collection at least 80 to 100 BPM',
+  ]) {
+    const run = await runWalt(request, { catalog: syntheticCatalog });
+    assert.equal(run.state, 'abstained', request);
+    assert.equal(run.proposal, null, request);
+  }
+});
+
+test('a comma-separated exclusion list survives duration clarification', async () => {
+  const request = 'Build a collection under 8 minutes; exclude Juniper Bell, Hollow Road';
+  const pending = await runWalt(request, { catalog: syntheticCatalog });
+  assert.equal(pending.state, 'needs-clarification');
+  assert.equal(pending.proposal, null);
+  assert.deepEqual(pending.intent?.excludedArtistIds, ['synthetic:artist:juniper-bell', 'synthetic:artist:hollow-road']);
+  const resumed = await runWalt(request, { catalog: syntheticCatalog, durationScope: 'recording' });
+  assert.deepEqual(resumed.intent?.excludedArtistIds, pending.intent?.excludedArtistIds);
+  assert.ok(resumed.proposal?.items.length);
+  assert.ok(resumed.proposal.items.every(({ recording }) =>
+    !pending.intent?.excludedArtistIds.includes(recording.artistId?.value ?? '')));
+});

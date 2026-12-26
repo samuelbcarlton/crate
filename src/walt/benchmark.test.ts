@@ -109,7 +109,12 @@ test('the CLI defaults to mock and live mode remains inert without approval', ()
   const command = new URL('../../scripts/evaluation/walt.mjs', import.meta.url);
   const mock = spawnSync(process.execPath, [fileURLToPath(command)], { env, encoding: 'utf8' });
   assert.equal(mock.status, 0, mock.stderr);
-  assert.equal(JSON.parse(mock.stdout).mode, 'mock');
+  const report = JSON.parse(mock.stdout);
+  assert.equal(report.mode, 'mock');
+  assert.deepEqual(report.metrics.appropriateAbstention, { passed: 11, evaluated: 12 });
+  assert.deepEqual(report.clarificationObservations, {
+    evaluatedRuns: 30, requestsForClarification: 1, caseIds: ['w19'], onLegacyAbstentionCases: 1,
+  });
   const live = spawnSync(process.execPath, [fileURLToPath(command), '--live'], { env, encoding: 'utf8' });
   assert.equal(live.status, 1);
   assert.equal(live.stdout, '');

@@ -15,7 +15,7 @@ import { Checkout, Counter, Crates, ListeningBooth, StaffPicks } from './workspa
 const areas = [
   { id: 'shop', name: 'The Shop', nav: 'Shop', icon: 'record', description: '' },
   { id: 'crates', name: 'The Crates', nav: 'Crates', icon: 'crates', description: 'Flip through the bins and make a collection.' },
-  { id: 'listening-booth', name: 'Listening Booth', nav: 'Listening Booth', icon: 'headphones', description: 'Compare two takes and pick what moves you.' },
+  { id: 'listening-booth', name: 'Listening Booth', nav: 'Listening Booth', icon: 'headphones', description: 'Compare recording metadata and save your preference. Audio playback is unavailable.' },
   { id: 'counter', name: 'The Counter', nav: 'Counter', icon: 'speech', description: 'Ask Walt about a deep cut or a great live take.' },
   { id: 'staff-picks', name: 'Staff Picks', nav: 'Staff Picks', icon: 'board', description: 'Browse collections assembled from the reference bins.' },
   { id: 'checkout', name: 'Checkout', nav: 'Checkout', icon: 'receipt', description: 'Sequence a draft and take your list home.' },

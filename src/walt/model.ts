@@ -47,7 +47,10 @@ function getRange(
   const first = Math.round(parseAmount(match[2] ?? '') * scale / precision) * precision;
   const second = match[3] === undefined ? null : Math.round(parseAmount(match[3]) * scale / precision) * precision;
   if (match[1] && second === null) return null;
-  if (second !== null) return { min: first, max: second };
+  if (second !== null) {
+    if (beforeMaximum.test(before) || inclusiveMaximum.test(before) || beforeMinimum.test(before) || inclusiveMinimum.test(before)) return null;
+    return { min: first, max: second };
+  }
   if (beforeMaximum.test(before)) return { min: lower, max: Number((first - precision).toFixed(3)) };
   if (inclusiveMaximum.test(before)) return { min: lower, max: first };
   if (beforeMinimum.test(before)) return { min: Number((first + precision).toFixed(3)), max: upper };
@@ -120,7 +123,9 @@ function splitExclusions(text: string): { positive: string; negative: readonly s
   for (const [index, marker] of constrained.entries()) {
     const start = (marker.index ?? 0) + marker[0].length;
     const remaining = text.slice(start, constrained[index + 1]?.index ?? text.length);
-    const stop = /[;,]/.exec(remaining)?.index ?? remaining.length;
+    // A comma can separate excluded names. Only a new clause may end the exclusion.
+    const stop = /;|,(?=\s*(?:(?:only|verified)\s+(?:studio|live|remaster)|prefer|include|at most|up to|total)\b)/
+      .exec(remaining)?.index ?? remaining.length;
     positive.push(remaining.slice(stop));
     negative.push(remaining.slice(0, stop));
   }
