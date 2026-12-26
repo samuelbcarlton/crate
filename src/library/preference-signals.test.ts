@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { runWalt } from '../walt/engine.ts';
-import { libraryCatalog } from './catalog.ts';
+import { normalizeTerm } from '../walt/intent.ts';
+import { libraryCatalog, libraryInstrumentOptions } from './catalog.ts';
 import { emptyLibraryPreferences } from './contracts.ts';
 import { libraryPreferenceSignals, parseWaltPreferenceSignals } from './preference-signals.ts';
 
@@ -17,6 +18,15 @@ test('preference context accepts only reference IDs, normalized credits, and clo
   assert.equal(parseWaltPreferenceSignals({ ...valid, instruments: ['guessed instrument'] }, libraryCatalog), null);
   assert.equal(parseWaltPreferenceSignals({ ...valid, artistIds: [bbKing, bbKing] }, libraryCatalog), null);
   assert.equal(parseWaltPreferenceSignals({ ...valid, listeningHistory: ['private'] }, libraryCatalog), null);
+});
+
+test('larger saved preference lists project to a valid bounded payload', () => {
+  const all = libraryInstrumentOptions.map(normalizeTerm);
+  const signals = libraryPreferenceSignals({
+    collections: [], comparisons: [], preferences: { ...emptyLibraryPreferences, instruments: [...all, ...all] },
+  });
+  assert.equal(signals.instruments.length, 12);
+  assert.deepEqual(parseWaltPreferenceSignals(signals, libraryCatalog), signals);
 });
 
 test('comparison choices require opt-in and net positive wins; neutral pairs add no signal', () => {

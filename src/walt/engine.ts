@@ -206,7 +206,7 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
 
     const searchArgs = { query: 'independent catalog', versions: interpreted.versions, limit: 50 };
     const signals = model.mode === 'mock' ? options.preferenceSignals : undefined;
-    const preferenceSummary = signals ? {
+    const preferenceSummary: WaltTraceStep['arguments'] = signals ? {
       savedArtistCount: signals.artistIds.length,
       savedInstrumentCount: signals.instruments.length,
       comparisonWinnerCount: signals.comparisonWinners.length,

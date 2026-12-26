@@ -2,7 +2,7 @@
 
 The real Crates, Listening Booth, Staff Picks, Walt and Checkout use the same 56-record reference catalog. Exact MusicBrainz recording IDs identify all tracks, comparison choices and approvals. Recording titles and release names are display labels. Unknown versions stay unknown.
 
-The reference browser key is `crate-reference-library-v1`. It stores editable ordered collections, the latest choice per unordered pair, explicit artist and instrument preferences, and an opt-in switch for using comparison choices. All preference choices and comparisons use the current vetted catalog. Comparison choices stay local until Walt receives them for a request under the enabled preferences workflow.
+The reference browser key is `crate-reference-library-v1`. It stores editable ordered collections, the latest choice per unordered pair, explicit artist and instrument preferences, and an opt-in switch for using comparison choices. All preference choices and comparisons use the current vetted catalog. Comparison choices stay local. An opted-in Walt request can include a bounded list of the preferred recording IDs derived from those choices.
 
 ## Existing records
 

@@ -24,7 +24,11 @@ export function libraryPreferenceSignals(state: LibraryState): WaltPreferenceSig
   const comparisonWinners = [...net].filter(([, votes]) => votes > 0)
     .sort(([a, aVotes], [b, bVotes]) => bVotes - aVotes || a.localeCompare(b, 'en'))
     .slice(0, preferenceSignalLimit).map(([id]) => id);
-  return { artistIds: state.preferences.artistIds, instruments: state.preferences.instruments, comparisonWinners };
+  return {
+    artistIds: [...new Set(state.preferences.artistIds)].slice(0, preferenceSignalLimit),
+    instruments: [...new Set(state.preferences.instruments)].slice(0, preferenceSignalLimit),
+    comparisonWinners,
+  };
 }
 
 export function parseWaltPreferenceSignals(
