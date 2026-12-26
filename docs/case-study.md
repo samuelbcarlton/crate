@@ -61,7 +61,7 @@ The 56-record catalog and existing deterministic rules are small enough to execu
 
 ## Verification
 
-The final build passed ESLint, strict TypeScript, 152 automated checks and 42 Playwright checks across desktop Chrome and tablet and mobile Chromium profiles. The anonymous static test completes clarification, evidence inspection, approval, persistence and ordered export without a Walt network request or cookie. It checks keyboard navigation and reduced-motion behavior. The built demo returns 404 for Walt API requests. [Portfolio screenshots](portfolio/README.md)
+The final build passed ESLint, strict TypeScript, 152 automated checks and 42 Playwright checks across desktop Chrome and tablet and mobile Chromium profiles. The anonymous static test completes clarification, evidence inspection, approval, persistence and ordered export without a Walt network request or cookie. It checks keyboard navigation and reduced-motion behavior. The same 42 checks passed against the public Vercel hostname in fresh, signed-out contexts. Production returned 404 for GET and POST to the former Walt API. [Portfolio screenshots](portfolio/README.md)
 
 ## What I would measure next
 

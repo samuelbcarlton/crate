@@ -4,11 +4,13 @@
 
 [Crate After Hours](https://crate-after-hours.vercel.app/) serves the static demo from a dedicated Vercel Hobby project. The older server-backed previews remain on the separate authenticated project. The public release adds a favicon, canonical URL and social card using the existing lounge art. The app workflow is the approved Milestone 4 implementation.
 
-The production route is intended for anonymous browsing. User requests and approval stay in the browser. The OpenAI adapter and historical evaluation remain operator-only. [Static demo architecture](public-demo.md)
+The production build was deployed from `30284e2`, which retains the app workflow in `1f86b15`. The deployment was verified on December 26, 2026 in fresh, signed-out Chromium contexts. All 42 Playwright checks passed across desktop, tablet and mobile profiles. They covered all five stations, keyboard and reduced motion, clarification, source evidence, the Inspector, explicit approval, persistence after reload and ordered export.
+
+Production returned 404 for GET and POST to `/api/walt` and for checked repository, environment and operator file paths. The public HTML served the canonical URL and social metadata. The favicon and social image matched the release files byte-for-byte. The production project had zero configured environment variables. The private repository and authentication on the legacy preview project were independently checked. User requests and approval stay in the browser, and the historical live trial remains finalized. [Static demo architecture](public-demo.md)
 
 ## Milestone 4 decision
 
-The static build removes the earlier public API exposure blocker. Walt executes the deterministic workflow in the browser. The live adapter and harness remain operator-only. The final artifact is available for review through an authenticated Vercel preview. Public hosting still requires explicit approval of that artifact and its destination. Use a static-only public deployment or a public alias whose protection settings leave older server-backed previews gated. Do not remove authentication across the existing preview project to publish this demo. [Static demo architecture and walkthrough](public-demo.md)
+The static build removes the earlier public API exposure blocker. Walt executes the deterministic workflow in the browser. The live adapter and harness remain operator-only. At the end of Milestone 4, the artifact was available through an authenticated preview pending explicit approval. This audit required a static-only public deployment or protection settings that would keep older server-backed previews gated. [Static demo architecture and walkthrough](public-demo.md)
 
 | Final demo check | Result |
 | --- | --- |
