@@ -1,0 +1,33 @@
+# Roadmap
+
+## Milestone 0A
+
+Establish the private repository, validate public-provider coverage, document Spotify restrictions, and design an independent recommendation and presentation path. Review the documentation and the probe's limitations before application work.
+
+## Milestone 1
+
+Build a narrow TypeScript/Next.js prototype with a small cleared fixture and a static shop composition. Use synthetic labels and preferences and a simulated Walt. Persist demo drafts and feedback in browser-local storage with a reset control. Keep the domain interfaces independent of persistence so Postgres can be added when account sync matters.
+
+Acceptance criteria:
+
+- The Shop links to The Crates, The Listening Booth, The Counter and Checkout through keyboard-accessible navigation and equivalent hotspots. Mobile and reduced-motion layouts support the same workflow.
+- Browse at least 20 seed recordings using approved factual metadata or fully fictional fixtures, with missing fields and provenance visible. Distinguish at least one studio/live pairing and detect an exact duplicate.
+- Add the same recording to more than one collection. After refresh, restore draft order and explicit preferences. Export an independent ordered JSON or CSV draft. The baseline seed list remains immutable.
+- Compare two recordings, choose one or record a tie or skip, and see one deterministic recommendation with an evidence-backed explanation. Automated checks cover duplicate IDs, missing data, stable ranking and preservation of source order.
+- Simulated Walt returns typed results from the same approved fixture and abstains from unsupported factual claims. Run the full organization flow with the Counter disabled.
+- Document test, typecheck and build commands. Verify a protected Vercel preview when a functional build exists, including expected access behavior in an unauthenticated session. Use no personal listening data, paid API calls or live Spotify credentials.
+
+## Risks and prototype contingencies
+
+| Risk | Contingency |
+| --- | --- |
+| Spotify terms or quota block the intended integration | Complete independent drafts, explanations and file export first. Use fixture-based UI for demonstrations |
+| Identity collisions between live, studio and remastered tracks | Queue uncertain candidates for evidence-based review. Keep versions independently addressable |
+| Sparse session credits, meter or acoustic features | Use original labels, explicit preferences and sourced relationships. Expose unknowns and feature support instead of filling values |
+| Provider throttling or unavailable endpoints | Keep a small approved offline fixture and retry outside rendering. Honor rate controls and expand coverage incrementally |
+| Walt generates unsupported claims or exceeds spend | Simulate first, validate evidence at render time, cap requests at the application layer and preserve the Walt-free flow |
+| Shop assets hurt mobile performance or accessibility | Start with a still image, conventional navigation and optional animation. Validate keyboard, motion preferences, focus and logged-out preview access |
+
+## Later milestones
+
+Add Postgres and app authentication for persistent preferences when cross-device use becomes necessary. Expand independent catalog coverage and improve ranking with measured feedback. Develop layered shop art and motion. Consider paid Walt only after approval of spend and model input policy. A Spotify integration needs separate account authorization and a narrowly scoped, policy-cleared use case before implementation. Public release requires approval.
