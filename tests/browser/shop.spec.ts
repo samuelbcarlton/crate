@@ -18,6 +18,11 @@ test('shop hero, keyboard, reduced motion and responsive accessibility', async (
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Crate After Hours' })).toBeAttached();
+  const portfolioDir = process.env.CRATE_PORTFOLIO_SCREENSHOTS;
+  if (portfolioDir && testInfo.project.name === 'desktop') {
+    await expect(page.getByRole('link', { name: 'Record crates' })).toBeVisible();
+    await page.screenshot({ path: join(portfolioDir, 'crate-lounge.png'), animations: 'disabled' });
+  }
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
@@ -226,21 +231,43 @@ test('the independent catalog builds evidence-backed collections and saves separ
   await expect(catalog.getByText('No catalog entries meet the known constraints.')).toBeVisible();
 });
 
-test('Walt reviews a real proposal, shows the mock trace, and saves after approval', async ({ page }) => {
-  await page.goto('/#counter');
+test('Walt reviews a reference proposal, shows the browser trace, and saves after approval', async ({ page }, testInfo) => {
+  const portfolioDir = testInfo.project.name === 'desktop' ? process.env.CRATE_PORTFOLIO_SCREENSHOTS : undefined;
+  const executionRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() !== 'GET' || new URL(request.url()).pathname.startsWith('/api/')) {
+      executionRequests.push(request.url());
+    }
+  });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Shop hotspots' }).getByRole('link', { name: 'Walt’s counter' }).click();
   await page.getByRole('button', { name: 'Use sample request' }).click();
   await page.getByRole('button', { name: 'Run request' }).click();
+  const followUp = page.getByRole('region', { name: 'Walt’s follow-up' });
+  await expect(followUp).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Approve and save in this browser' })).toHaveCount(0);
+  if (portfolioDir) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: join(portfolioDir, 'crate-walt-counter.png'), animations: 'disabled', fullPage: true });
+  }
+  await followUp.getByRole('button', { name: 'Whole collection' }).click();
+
   const review = page.getByRole('region', { name: 'Proposed collection' });
   await expect(review).toBeVisible();
   await expect(review.getByText('B.B. King').first()).toBeVisible();
+  await review.getByText('Metadata and sources for Please Love Me', { exact: true }).click();
+  await expect(review.getByRole('link', { name: 'MusicBrainz recording', exact: true })).toHaveAttribute('href',
+    'https://musicbrainz.org/recording/15fb7b37-bde3-46cb-9bb9-6b96b68fce9e');
   await page.getByRole('button', { name: 'Saved Walt collections', exact: true }).click();
   const saved = page.getByRole('region', { name: 'Saved Walt collections' });
   await expect(saved).toBeVisible();
   await expect(saved.getByRole('link', { name: 'Open in Checkout' })).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Execution inspector' }).click();
+  await page.getByRole('button', { name: 'Collection review', exact: true }).click();
+  await review.getByRole('button', { name: 'Inspect this run' }).click();
   const inspector = page.getByRole('region', { name: 'Execution inspector' });
-  await expect(inspector.getByText('Mock run with a deterministic adapter.')).toBeVisible();
+  await expect(inspector.getByText('Browser run with a deterministic adapter.')).toBeVisible();
   await expect(inspector.getByText('validate_collection', { exact: true })).toBeVisible();
   await expect(inspector.getByText('Awaiting your review')).toBeVisible();
   await expect(inspector.getByText('11 min 28 sec (688506 ms)', { exact: true })).toBeVisible();
@@ -249,11 +276,29 @@ test('Walt reviews a real proposal, shows the mock trace, and saves after approv
   await expect(step.locator('..').getByText('Recording count', { exact: true })).toBeVisible();
   const scan = await new AxeBuilder({ page }).include('.walt-request').analyze();
   expect(scan.violations).toEqual([]);
+  if (portfolioDir) {
+    await inspector.screenshot({ path: join(portfolioDir, 'crate-execution-inspector.png'), animations: 'disabled' });
+  }
 
-  await page.getByRole('button', { name: 'Collection review' }).click();
+  await inspector.getByRole('button', { name: 'Back to collection review', exact: true }).click();
   await review.getByRole('button', { name: 'Approve and save in this browser' }).click();
   await expect(page.getByText('Approved collection saved in this browser.')).toBeVisible();
   await expect(review.getByRole('button', { name: 'Approve and save in this browser' })).toBeDisabled();
+  await review.getByRole('link', { name: 'Open in Checkout' }).click();
+  await expect(page.getByRole('heading', { name: 'Checkout', exact: true })).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export JSON', exact: true }).click();
+  const exported = JSON.parse(await readFile(await (await pending).path(), 'utf8')) as {
+    origin: string; tracks: { position: number; version: string; recordingId: string }[];
+  };
+  expect(exported.origin).toBe('walt');
+  expect(exported.tracks.map(({ position }) => position)).toEqual([1, 2, 3, 4]);
+  expect(exported.tracks[0]?.recordingId).toBe('15fb7b37-bde3-46cb-9bb9-6b96b68fce9e');
+  expect(exported.tracks.every(({ version }) => version === 'live')).toBe(true);
+  expect(executionRequests).toEqual([]);
+  expect(await page.context().cookies()).toEqual([]);
+
+  await page.goto('/#counter');
   await page.reload();
   await page.getByRole('button', { name: 'Saved Walt collections', exact: true }).click();
   await expect(saved.locator('summary')).toHaveCount(1);
@@ -261,56 +306,27 @@ test('Walt reviews a real proposal, shows the mock trace, and saves after approv
   await expect(saved.getByRole('link', { name: 'Open in Checkout' })).toBeVisible();
 });
 
-test('Walt abstains on impossible constraints and blocks foreign-origin approval', async ({ page, request, baseURL }) => {
+test('Walt executes verified studio requests and abstains on impossible constraints', async ({ page }) => {
   await page.goto('/#counter');
-  const studio = await page.request.post('/api/walt', {
-    headers: { origin: baseURL! },
-    data: { action: 'run', request: 'Build a verified studio collection' },
-  });
-  expect(studio.ok()).toBeTruthy();
-  const { run } = await studio.json();
-  expect(run.proposal.items.length).toBeGreaterThan(0);
-  expect(run.proposal.items.every(({ recording }: { recording: { version: { value: string } } }) =>
-    recording.version.value === 'studio')).toBeTruthy();
-  await page.getByLabel('Your request').fill('Build a verified studio collection, each track under 1 second');
-  await page.getByRole('button', { name: 'Run request' }).click();
+  const input = page.getByLabel('Your request');
+  const run = page.getByRole('button', { name: 'Run request' });
+  await input.fill('Build a verified studio collection');
+  await run.click();
+  const review = page.getByRole('region', { name: 'Proposed collection' });
+  await expect(review).toBeVisible();
+  const items = review.getByRole('listitem');
+  expect(await items.count()).toBeGreaterThan(0);
+  for (const item of await items.all()) await expect(item.getByText('Requested version: studio')).toBeVisible();
+
+  await input.fill('Build a verified studio collection, each track under 1 second');
+  await run.click();
   await expect(page.getByText('The reference catalog has no recordings with evidence for these constraints.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Approve and save in this browser' })).toHaveCount(0);
-  const denied = await request.post('/api/walt', {
-    headers: { origin: 'https://invalid.example' },
-    data: { action: 'approve' },
-  });
-  expect(denied.status()).toBe(403);
-  const noApproval = await request.post('/api/walt', {
-    headers: { origin: baseURL! },
-    data: { action: 'approve', token: 'fake', draftId: 'unknown', revision: 1, recordingIds: ['fake'], confirm: true },
-  });
-  expect(noApproval.status()).toBe(403);
 });
 
-test('Walt API receipts are exact, repeatable and isolated by browser session', async ({ page, request, baseURL }) => {
-  const headers = { origin: baseURL! };
-  const runResponse = await page.request.post('/api/walt', {
-    headers, data: { action: 'run', request: 'Build a live B.B. King collection under 12 minutes total' },
-  });
-  expect(runResponse.ok()).toBeTruthy();
-  const { token, run } = await runResponse.json();
-  const input = {
-    action: 'approve', confirm: true, token, draftId: run.proposal.draftId, revision: 1,
-    recordingIds: run.proposal.items.map(({ recording }: { recording: { id: string } }) => recording.id),
-  };
-  const foreignSession = await request.post('/api/walt', { headers, data: input });
-  expect(foreignSession.status()).toBe(403);
-
-  const modified = await page.request.post('/api/walt', {
-    headers, data: { ...input, recordingIds: [...input.recordingIds].reverse() },
-  });
-  expect(modified.status()).toBe(400);
-  const approvals = await Promise.all([input, input].map((data) => page.request.post('/api/walt', { headers, data })));
-  for (const result of approvals) expect(result.ok()).toBeTruthy();
-  const receipts = await Promise.all(approvals.map((result) => result.json()));
-  expect(receipts[0]).toEqual(receipts[1]);
-  expect(receipts[0].receipt.recordingIds).toEqual(input.recordingIds);
+test('the static export contains no server Walt route', async ({ request }) => {
+  expect((await request.get('/api/walt')).status()).toBe(404);
+  expect((await request.post('/api/walt', { data: { action: 'run', request: 'Build a collection' } })).status()).toBe(404);
 });
 
 test('reference Crates and Booth feed opt-in Walt recommendations and editable Checkout exports', async ({ page }) => {

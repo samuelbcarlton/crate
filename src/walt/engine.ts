@@ -1,6 +1,4 @@
 import { rankWithSavedPreferences } from '../library/preference-signals.ts';
-import { randomUUID } from 'node:crypto';
-import { isDeepStrictEqual } from 'node:util';
 import {
   authorizeWaltCall, hasTrustedEvidence, sanitizeWaltTrace, validateWaltOutput, waltLimits, waltTools,
   type WaltInput, type WaltOutput, type WaltToolName,
@@ -12,6 +10,7 @@ import {
 import { catalogVocabulary } from './intent.ts';
 import { validateWaltCandidate } from './intent-validation.ts';
 import { mockWaltModel } from './model.ts';
+import { equalPlainData } from './plain-data.ts';
 import {
   constructWaltCollection, matchesWaltIntent, projectRanked, rankWaltCatalog, searchWaltCatalog,
   uniqueWaltCatalog, validateWaltCollection, waltRankRequest,
@@ -84,7 +83,8 @@ function elapsed(start: number, cap: number): number {
 }
 
 export async function runWalt(request: string, options: WaltRunOptions): Promise<WaltRun> {
-  const runId = options.runId && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,80}$/.test(options.runId) ? options.runId : randomUUID();
+  const runId = options.runId && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,80}$/.test(options.runId)
+    ? options.runId : globalThis.crypto.randomUUID();
   const limits = executionLimits(options.limits);
   const deadline = performance.now() + limits.runTimeoutMs;
   const model = options.model ?? mockWaltModel;
@@ -155,7 +155,7 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
       if (permission !== 'allow') throw new WaltFailure('invalid-arguments');
       const trusted = hostOutput();
       const output = options.invokeTool ? await options.invokeTool(tool, structuredClone(args), () => structuredClone(trusted), signal) : trusted;
-      if (!validateWaltOutput(tool, output) || !isDeepStrictEqual(output, trusted)) throw new WaltFailure('invalid-output');
+      if (!validateWaltOutput(tool, output) || !equalPlainData(output, trusted)) throw new WaltFailure('invalid-output');
       return trusted;
     }, count);
   }

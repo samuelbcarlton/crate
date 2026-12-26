@@ -1,6 +1,20 @@
 # Release readiness
 
-**Decision: go for a protected portfolio demonstration. No-go for public release.** The reference workflow is functional in an authenticated preview. Public access requires the owner's explicit approval and a deliberate control for the anonymous execution surface described below.
+## Milestone 4 decision
+
+The static build removes the earlier public API exposure blocker. Walt executes the deterministic workflow in the browser. The live adapter and harness remain operator-only. The final artifact is available for review through an authenticated Vercel preview. Public hosting still requires explicit approval of that artifact and its destination. Use a static-only public deployment or a public alias whose protection settings leave older server-backed previews gated. Do not remove authentication across the existing preview project to publish this demo. [Static demo architecture and walkthrough](public-demo.md)
+
+| Final demo check | Result |
+| --- | --- |
+| Static delivery | Next.js production export contains no Walt route, live-adapter or credential markers. GET and POST to the former Walt endpoint returned 404 in the anonymous static test environment. |
+| Local workflow | The sample clarification keeps the original constraints and preferences. Explicit approval precedes the local write, and Checkout exports the proposed recording order. Pending inputs and approval clear on reload. |
+| Regression suite | ESLint, strict TypeScript, production build, 152 automated checks and 42 Playwright checks passed. Playwright covered desktop, tablet and mobile Chromium profiles, keyboard entry and reduced motion. |
+| Historical controls | The frozen fingerprint and offline scores, the 56-record catalog, the live adapter and trial harness, and the finalized 30-generation ledger were preserved. No live requests were sent. |
+| Review assets | All three screenshots show the built demo using a sample request. The lounge and catalog files are unchanged from Milestone 3D. [Portfolio screenshots](portfolio/README.md) |
+
+## Milestone 3D audit record
+
+**Historical decision: go for a protected portfolio demonstration. No-go for the former server-backed public deployment.** The reference workflow is functional in an authenticated preview. Public access requires the owner's explicit approval and a deliberate control for the anonymous execution surface described below.
 
 | Gate | Result |
 | --- | --- |

@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/serve-demo.mjs",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test src/domain/*.test.ts src/intelligence/*.test.ts src/library/*.test.ts src/walt/*.test.ts",

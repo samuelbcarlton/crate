@@ -1,6 +1,6 @@
-import { isDeepStrictEqual } from 'node:util';
 import { parseWaltIntent, consumeTerms, normalizeTerm } from './intent.ts';
 import { inspectWaltRequest } from './model.ts';
+import { equalPlainData } from './plain-data.ts';
 import type { WaltIntent, WaltVocabulary } from './contracts.ts';
 
 const entityFields = {
@@ -63,8 +63,8 @@ function agreesWithRequest(candidate: WaltIntent, recognized: WaltIntent): boole
     const expected = recognized[field];
     const actual = candidate[field];
     return Array.isArray(expected) && Array.isArray(actual)
-      ? isDeepStrictEqual([...expected].sort(), [...actual].sort())
-      : isDeepStrictEqual(expected, actual);
+      ? equalPlainData([...expected].sort(), [...actual].sort())
+      : equalPlainData(expected, actual);
   });
 }
 

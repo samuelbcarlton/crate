@@ -12,3 +12,4 @@ coverage/
 *.pfx
 assets/private/
 docs/
+out/
