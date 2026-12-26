@@ -5,7 +5,7 @@ import {
   type WaltInput, type WaltOutput, type WaltToolName,
 } from '../intelligence/agent-tools.ts';
 import {
-  maxWaltRequestLength, type WaltExecutionLimits, type WaltIntent, type WaltReason,
+  emptyIntent, maxWaltRequestLength, type WaltExecutionLimits, type WaltIntent, type WaltReason,
   type WaltRun, type WaltRunOptions, type WaltTraceStep,
 } from './contracts.ts';
 import { catalogVocabulary, parseWaltIntent } from './intent.ts';
@@ -79,6 +79,17 @@ function modelId(id: string): string {
 
 function elapsed(start: number, cap: number): number {
   return Math.min(cap, Math.max(0, Math.round(performance.now() - start)));
+}
+
+function sameRecognizedIntent(baseline: WaltIntent, proposed: WaltIntent): boolean {
+  return (Object.keys(emptyIntent) as (keyof WaltIntent)[]).every((field) => {
+    const expected = baseline[field];
+    const actual = proposed[field];
+    if (Array.isArray(expected)) {
+      return Array.isArray(actual) && isDeepStrictEqual([...expected].sort(), [...actual].sort());
+    }
+    return isDeepStrictEqual(expected, actual);
+  });
 }
 
 export async function runWalt(request: string, options: WaltRunOptions): Promise<WaltRun> {
@@ -180,6 +191,17 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
     intent = interpreted;
     if (intent.kind === 'ambiguous') return result('abstained', 'ambiguous-request');
     if (intent.kind === 'unsupported') return result('abstained', 'unsupported-request');
+
+    // Keep the validated model interpretation visible to the evaluator, including rejected proposals.
+    if (model.mode === 'live') {
+      const baseline = await within(deadline - performance.now(), (signal) => mockWaltModel.interpret(request, vocabulary, signal));
+      const recognized = parseWaltIntent(baseline.intent, vocabulary);
+      if (recognized?.kind === 'unsupported') return result('abstained', 'unsupported-request');
+      if (recognized?.kind === 'collection' && !sameRecognizedIntent(recognized, interpreted)) {
+        validation = { verdict: 'invalid', issues: ['recognized-intent-mismatch'], durationMs: null };
+        return result('abstained', 'constraint-mismatch');
+      }
+    }
 
     const searchArgs = { query: 'independent catalog', versions: interpreted.versions, limit: 50 };
     const retrieved = await invoke('search_catalog', searchArgs, argsSummary(interpreted, searchArgs.limit),

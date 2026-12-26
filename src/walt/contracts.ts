@@ -48,7 +48,7 @@ export interface WaltModel {
 
 export type WaltReason =
   | 'invalid-request' | 'ambiguous-request' | 'unsupported-request' | 'no-matches'
-  | 'constraints-unsatisfied' | 'invalid-arguments' | 'invalid-output'
+  | 'constraints-unsatisfied' | 'constraint-mismatch' | 'invalid-arguments' | 'invalid-output'
   | 'provider-unavailable' | 'timeout' | 'step-limit';
 
 type ArgumentSummary = Readonly<Record<string, string | number | null | readonly string[]>>;

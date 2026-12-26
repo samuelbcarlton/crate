@@ -249,3 +249,28 @@ test('Walt abstains on unknown studio versions and blocks foreign-origin approva
   });
   expect(noApproval.status()).toBe(403);
 });
+
+test('Walt API receipts are exact, repeatable and isolated by browser session', async ({ page, request, baseURL }) => {
+  const headers = { origin: baseURL! };
+  const runResponse = await page.request.post('/api/walt', {
+    headers, data: { action: 'run', request: 'Build a live B.B. King collection under 12 minutes total' },
+  });
+  expect(runResponse.ok()).toBeTruthy();
+  const { token, run } = await runResponse.json();
+  const input = {
+    action: 'approve', confirm: true, token, draftId: run.proposal.draftId, revision: 1,
+    recordingIds: run.proposal.items.map(({ recording }: { recording: { id: string } }) => recording.id),
+  };
+  const foreignSession = await request.post('/api/walt', { headers, data: input });
+  expect(foreignSession.status()).toBe(403);
+
+  const modified = await page.request.post('/api/walt', {
+    headers, data: { ...input, recordingIds: [...input.recordingIds].reverse() },
+  });
+  expect(modified.status()).toBe(400);
+  const approvals = await Promise.all([input, input].map((data) => page.request.post('/api/walt', { headers, data })));
+  for (const result of approvals) expect(result.ok()).toBeTruthy();
+  const receipts = await Promise.all(approvals.map((result) => result.json()));
+  expect(receipts[0]).toEqual(receipts[1]);
+  expect(receipts[0].receipt.recordingIds).toEqual(input.recordingIds);
+});

@@ -3,7 +3,11 @@ import type { WaltRun, WaltTraceStep } from '../walt/contracts.ts';
 
 type InspectableRun = Pick<WaltRun, 'runId' | 'state' | 'intent' | 'model' | 'steps' | 'validation' | 'reason'>;
 type ApprovalState = 'pending' | 'approved' | 'saved' | 'denied' | 'unavailable';
-type ApprovalEvent = Exclude<ApprovalState, 'pending'> | 'already-saved';
+export type WaltApprovalEvent = Readonly<{
+  phase: 'authorization' | 'local save';
+  outcome: Exclude<ApprovalState, 'pending'> | 'already-saved';
+  durationMs: number;
+}>;
 
 const stateLabels = {
   'awaiting-approval': 'Awaiting approval',
@@ -18,7 +22,7 @@ const approvalLabels = {
   denied: 'Approval denied',
   unavailable: 'Unavailable',
   'already-saved': 'This proposal was already saved',
-} satisfies Record<ApprovalState | ApprovalEvent, string>;
+} satisfies Record<ApprovalState | WaltApprovalEvent['outcome'], string>;
 
 function range(unit: string, constraint: { min: number; max: number } | null) {
   return constraint ? `${constraint.min}–${constraint.max} ${unit}` : 'Any';
@@ -49,12 +53,14 @@ function ToolStep({ step }: { step: WaltTraceStep }) {
   );
 }
 
-export function WaltInspector({ run, approval, approvalEvents = [] }: {
+export function WaltInspector({ run, executionMs, approval, approvalEvents = [] }: {
   run: InspectableRun;
+  executionMs: number;
   approval: ApprovalState;
-  approvalEvents?: readonly ApprovalEvent[];
+  approvalEvents?: readonly WaltApprovalEvent[];
 }) {
   const { runId, state, model, validation, intent, steps, reason } = run;
+  const retries = steps.filter(({ attempt }) => attempt > 1).length;
   const executionState = approval === 'saved' ? 'Completed' : approval === 'approved' ? 'Approved' : stateLabels[state];
   return (
     <section className="counter-board" aria-labelledby="walt-inspector-title" style={{ overflowWrap: 'anywhere' }}>
@@ -64,6 +70,8 @@ export function WaltInspector({ run, approval, approvalEvents = [] }: {
         <dl>
           <dt>Run ID</dt><dd><code>{runId}</code></dd>
           <dt>State</dt><dd>{executionState}</dd>
+          <dt>Server execution</dt><dd>{executionMs} ms</dd>
+          <dt>Tool retries</dt><dd>{retries}</dd>
           <dt>Model</dt><dd><code>{model.id}</code></dd>
           <dt>Input tokens</dt><dd>{model.usage?.inputTokens ?? 'Unavailable'}</dd>
           <dt>Output tokens</dt><dd>{model.usage?.outputTokens ?? 'Unavailable'}</dd>
@@ -80,7 +88,9 @@ export function WaltInspector({ run, approval, approvalEvents = [] }: {
       </div>
       {approvalEvents.length > 0 && (
         <ol aria-label="Approval events" className="suggestions">
-          {approvalEvents.map((event, index) => <li key={`${event}-${index}`}>{approvalLabels[event]}</li>)}
+          {approvalEvents.map(({ phase, outcome, durationMs }, index) => (
+            <li key={`${phase}-${index}`}>{phase} · {approvalLabels[outcome]} · {durationMs} ms</li>
+          ))}
         </ol>
       )}
       <details className="metadata">
