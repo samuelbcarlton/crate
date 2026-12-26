@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './shop.css';
 import './after-hours.css';
+import './walt-dialogue.css';
 
 export const metadata: Metadata = {
   title: 'Crate | After Hours',

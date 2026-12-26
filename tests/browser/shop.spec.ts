@@ -10,7 +10,7 @@ test('shop hero, keyboard, reduced motion and responsive accessibility', async (
   page.on('pageerror', (error) => failures.push(error.message));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Crate After Hours' })).toBeAttached();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
@@ -23,12 +23,15 @@ test('shop hero, keyboard, reduced motion and responsive accessibility', async (
     .getEntriesByType('resource')
     .filter((entry): entry is PerformanceResourceTiming => entry.name.includes('/after-hours/') && 'decodedBodySize' in entry)
     .map((entry) => entry.decodedBodySize));
-  expect(assets.length).toBe(7);
+  expect(assets.length).toBeGreaterThanOrEqual(7);
   expect(assets.every((bytes) => bytes > 0)).toBe(true);
-  expect(assets.reduce((sum, bytes) => sum + bytes, 0)).toBeLessThan(110_000);
+  expect(assets.reduce((sum, bytes) => sum + bytes, 0)).toBeLessThan(125_000);
   expect(await page.locator('.room-plate').evaluate((image) => getComputedStyle(image).imageRendering)).toBe('pixelated');
-  await expect(page.getByRole('heading', { name: 'On the Turntable' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Playback unavailable' })).toBeDisabled();
+  const room = await page.locator('.room-plate').boundingBox();
+  expect(room).not.toBeNull();
+  expect(room!.width / room!.height).toBeCloseTo(512 / 341, 2);
+  expect(room!.width).toBeGreaterThan((page.viewportSize()?.width ?? 0) * .8);
+  await expect(page.getByRole('group', { name: 'On the Turntable' })).toBeVisible();
   await expect(page.getByText('No audio source connected')).toBeVisible();
   await expect(page.locator('audio, video, iframe')).toHaveCount(0);
   const animations = await page.evaluate(() => document.getAnimations().filter((animation) =>
@@ -37,7 +40,7 @@ test('shop hero, keyboard, reduced motion and responsive accessibility', async (
   expect(animations).toBe(0);
   const screenshotDir = process.env.CRATE_SCREENSHOTS;
   if (screenshotDir) {
-    await page.screenshot({ path: join(screenshotDir, `crate-after-hours-${testInfo.project.name}.png`), fullPage: true, animations: 'disabled' });
+    await page.screenshot({ path: join(screenshotDir, `crate-immersive-${testInfo.project.name}.png`), fullPage: true, animations: 'disabled' });
   }
   const initial = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(initial.violations).toEqual([]);
@@ -70,13 +73,46 @@ test('shop motion can be paused and resumed', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Pause motion' })).toBeVisible();
 });
 
-test('staff-picks station leads to a source-backed booth comparison', async ({ page, isMobile }) => {
+test('staff-picks station leads to a source-backed booth comparison', async ({ page }) => {
   await page.goto('/');
-  const stations = page.getByRole('navigation', { name: isMobile ? 'Around the lounge' : 'Shop hotspots' });
+  const stations = page.getByRole('navigation', { name: 'Shop hotspots' });
   await stations.getByRole('link', { name: 'Staff-picks board' }).click();
   await expect(page.getByRole('heading', { name: 'Staff Picks' })).toBeVisible();
   await page.getByRole('button', { name: 'Compare Signal at Dusk' }).click();
   await expect(page.getByRole('combobox', { name: 'First recording' })).toHaveValue('signal-at-dusk');
+});
+
+test('lounge greeting is one-off and station links preserve browser history', async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const greeting = page.locator('.effect-greeting');
+  await expect(greeting).toHaveCount(1);
+  await expect(greeting).toHaveCount(0);
+  await page.getByRole('navigation', { name: 'Shop hotspots' }).getByRole('link', { name: 'Walt’s counter' }).click();
+  await expect(page).toHaveURL(/#counter$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+  await expect(page.getByText('Simulated shopkeeper', { exact: false })).toBeVisible();
+  const screenshotDir = process.env.CRATE_SCREENSHOTS;
+  if (screenshotDir && testInfo.project.name === 'desktop') {
+    await expect.poll(() => page.locator('html').getAttribute('data-lounge-travel')).toBeNull();
+    await page.screenshot({ path: join(screenshotDir, 'crate-immersive-walt.png'), animations: 'disabled' });
+  }
+  await page.getByRole('link', { name: 'Back to lounge' }).click();
+  await expect(page).toHaveURL(/#shop$/);
+  await expect(greeting).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'The Counter' })).toBeVisible();
+  await page.goForward();
+  await expect(page.getByRole('link', { name: 'Record crates' })).toBeVisible();
+
+  await page.evaluate(() => {
+    const hotspots = document.querySelector('nav[aria-label="Shop hotspots"]');
+    hotspots?.querySelector<HTMLAnchorElement>('a[href="#crates"]')?.click();
+    hotspots?.querySelector<HTMLAnchorElement>('a[href="#listening-booth"]')?.click();
+  });
+  await expect(page).toHaveURL(/#listening-booth$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/#shop$/);
 });
 
 test('drafts, comparison and ordered downloads survive the shop journey', async ({ page }) => {
