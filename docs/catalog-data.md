@@ -80,7 +80,7 @@ Run the examples script for complete track lists, IDs, scores and evidence. The 
 
 | Request | Recordings | Duration | First result |
 | --- | ---: | ---: | --- |
-| Fit a short set within 16 minutes | 3 | 15:09 | Brothers in Arms |
+| Fit a short set within 18 minutes | 3 | 15:09 | Brothers in Arms |
 | Under 100 estimated BPM | 5 | 23:52 | Brothers in Arms |
 | 100–140 estimated BPM | 8 | 33:36 | Elephant |
 | Prefer Dire Straits | 8 | 36:02 | Brothers in Arms |
