@@ -329,11 +329,14 @@ test('reference Crates and Booth feed opt-in Walt recommendations and editable C
   await navigation(page).getByRole('link', { name: 'Counter' }).click();
   await page.getByText('Walt preferences', { exact: true }).click();
   await page.getByLabel('Preferred artist', { exact: true }).selectOption({ label: 'B.B. King' });
+  await page.getByLabel('Preferred instrument', { exact: true }).selectOption('piano');
   await page.getByRole('checkbox', { name: 'Include my comparison choices' }).check();
+  await expect(page.getByRole('checkbox', { name: 'Include my comparison choices' })).toBeChecked();
   await page.reload();
   await page.getByText('Walt preferences', { exact: true }).click();
   await expect(page.getByLabel('Preferred artist', { exact: true })).toHaveValue('dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3');
   await expect(page.getByRole('checkbox', { name: 'Include my comparison choices' })).toBeChecked();
+  await expect(page.getByLabel('Preferred instrument', { exact: true })).toHaveValue('piano');
 
   const optIn = page.getByRole('checkbox', { name: 'Use saved preferences for this request' });
   await expect(optIn).not.toBeChecked();
@@ -343,10 +346,11 @@ test('reference Crates and Booth feed opt-in Walt recommendations and editable C
   const review = page.getByRole('region', { name: 'Proposed collection' });
   await run.click();
   await expect(review).toBeVisible();
-  await expect(review.getByText(/saved artist preference|saved comparisons/)).toHaveCount(0);
+  await expect(review.getByText(/saved artist preference|saved instrument preference|saved comparisons/)).toHaveCount(0);
   await optIn.check();
   await run.click();
   await expect(review.getByText(/Matches a saved artist preference/).first()).toBeVisible();
+  await expect(review.getByText(/Matches a saved instrument preference/).first()).toBeVisible();
   await expect(review.getByText(/Preferred in your saved comparisons/).first()).toBeVisible();
   await review.getByRole('button', { name: 'Approve and save in this browser' }).click();
   await expect(page.getByText('Approved collection saved in this browser.')).toBeVisible();
