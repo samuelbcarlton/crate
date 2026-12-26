@@ -2,6 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { parseWaltPreferenceSignals } from '../../../library/preference-signals';
 import { createApprovalService } from '../../../walt/approval';
+import { createClarificationService } from '../../../walt/continuation';
 import { runWalt } from '../../../walt/engine';
 import { maxWaltRequestLength } from '../../../walt/contracts';
 import { libraryCatalog } from '../../../library/catalog';
@@ -24,6 +25,14 @@ function signingKey(request: NextRequest) {
     return localKey;
   }
   return null;
+}
+
+function withOwner(result: NextResponse, request: NextRequest, owner: string, ownerId: string) {
+  if (!owner) result.cookies.set(cookieName, ownerId, {
+    httpOnly: true, sameSite: 'strict', secure: request.nextUrl.protocol === 'https:',
+    path: '/api/walt', maxAge: 60 * 60 * 24,
+  });
+  return result;
 }
 
 export async function POST(request: NextRequest) {
@@ -61,32 +70,47 @@ export async function POST(request: NextRequest) {
 
   const query = typeof body.request === 'string' ? body.request.trim() : '';
   const hasPreferences = Object.hasOwn(body, 'preferences');
-  if (body.action !== 'run' || Object.keys(body).length !== (hasPreferences ? 3 : 2)
+  const isFollowUp = body.action === 'clarify';
+  const expectedKeys = 2 + Number(hasPreferences) + (isFollowUp ? 2 : 0);
+  if ((!isFollowUp && body.action !== 'run') || Object.keys(body).length !== expectedKeys
       || query.length < 1 || query.length > maxWaltRequestLength) {
     return response({ error: 'invalid' }, 400);
   }
 
   const preferenceSignals = hasPreferences ? parseWaltPreferenceSignals(body.preferences, libraryCatalog) : undefined;
   if (preferenceSignals === null) return response({ error: 'invalid' }, 400);
+  const durationScope = isFollowUp ? body.durationScope : undefined;
+  if (isFollowUp) {
+    if (durationScope !== 'recording' && durationScope !== 'collection') return response({ error: 'invalid' }, 400);
+    if (!key) return response({ error: 'unavailable' }, 503);
+    if (!owner) return response({ error: 'unauthorized' }, 403);
+    const verified = createClarificationService(key).verify({ owner, request: query, preferences: preferenceSignals }, body.continuation);
+    if (verified === 'expired') return response({ error: 'expired' }, 409);
+    if (verified !== 'valid') return response({ error: 'unauthorized' }, 403);
+  }
   try {
     // This route uses the mock adapter exclusively. Model credentials cannot change its behavior.
     const started = performance.now();
-    const run = await runWalt(query, { catalog: libraryCatalog, preferenceSignals });
+    const run = await runWalt(query, {
+      catalog: libraryCatalog, preferenceSignals,
+      durationScope: durationScope === 'recording' || durationScope === 'collection' ? durationScope : undefined,
+    });
     const executionMs = Math.round(performance.now() - started);
-    if (!key || run.state !== 'awaiting-approval' || !run.proposal) return response({ run, token: null, executionMs });
+    if (!key) return response({ run, token: null, executionMs });
 
     const ownerId = owner || randomUUID();
+    if (run.state === 'needs-clarification' && run.clarification?.kind === 'duration-scope' && !isFollowUp) {
+      const continuation = createClarificationService(key).issue({ owner: ownerId, request: query, preferences: preferenceSignals });
+      return withOwner(response({ run, token: null, continuation, executionMs }), request, owner, ownerId);
+    }
+    if (run.state !== 'awaiting-approval' || !run.proposal) return response({ run, token: null, executionMs });
+
     const token = createApprovalService(key).issue(ownerId, {
       draftId: run.proposal.draftId,
       revision: run.proposal.revision,
       recordingIds: run.proposal.items.map(({ recording }) => recording.id),
     });
-    const result = response({ run, token, executionMs });
-    if (!owner) result.cookies.set(cookieName, ownerId, {
-      httpOnly: true, sameSite: 'strict', secure: request.nextUrl.protocol === 'https:',
-      path: '/api/walt', maxAge: 60 * 60 * 24,
-    });
-    return result;
+    return withOwner(response({ run, token, executionMs }), request, owner, ownerId);
   } catch {
     return response({ error: 'unavailable' }, 503);
   }
