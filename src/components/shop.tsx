@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { flushSync } from 'react-dom';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { MouseEvent, ReactNode, RefObject } from 'react';
+import { CatalogLab } from './catalog-lab';
 import { useShopState } from './shop-state';
 import { Checkout, Counter, Crates, ListeningBooth, StaffPicks } from './workspaces';
 
@@ -272,7 +273,7 @@ export function Shop() {
                 <input type="checkbox" checked={counterEnabled} onChange={(event) => setCounterEnabled(event.target.checked)} /> Enable Walt
               </label>
             </>}
-            {current === 'staff-picks' && <StaffPicks onCompare={startComparison} />}
+            {current === 'staff-picks' && <><StaffPicks onCompare={startComparison} /><CatalogLab /></>}
             {current === 'checkout' && <Checkout {...shop} notify={setStatus} />}
           </section>
         )}

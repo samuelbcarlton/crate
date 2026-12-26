@@ -263,3 +263,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
 }
+
+.catalog-lab { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--paper-line); }
+.catalog-lab h3 { margin-top: 18px; }
+.catalog-preferences { margin-top: 16px; align-items: end; }
+.catalog-preferences .field { min-width: 0; }

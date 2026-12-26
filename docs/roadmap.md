@@ -40,3 +40,7 @@ The 100-target pilot is the decision point for moving beyond the fictional proto
 2. Expand enrichment in measured batches. Start with a rights-cleared, edition-resolved reference set, document deferred requests, and audit identity and evidence by era and live/studio cohort. Keep the preview's fictional catalog separate.
 3. Compare group suggestions with a simple era/version baseline in a blind owner review. Expand toward 1,000 only after identity, evidence, relevance and licensing gates pass. Keep optional acoustic estimates outside the required path.
 4. Treat the pixel-art upgrade as a presentation-only workstream. Review the supplied reference images and an original scene before integrating new assets. Rerun the existing functional and accessibility checks on the new build.
+
+## Milestone 2 foundation
+
+The approved visual stack is integrated. [Catalog evaluation](catalog-data.md) records the actual identification and metadata results. [Music intelligence architecture](intelligence-architecture.md) describes the local data model, deterministic workbench, Spotify boundary and ranked follow-up gates. [Walt tool evaluation](agent-evaluation.md) defines the future bounded agent and inspector. Evaluate identity and relevance with independently verified data next.
