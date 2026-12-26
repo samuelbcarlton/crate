@@ -1,0 +1,12 @@
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+node_modules/
+.next/
+.vercel/
+.probe/
+coverage/
+.DS_Store
+assets/private/
