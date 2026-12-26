@@ -229,7 +229,7 @@ export function ListeningBooth({ state, dispatch, notify, comparisonSeed }: Work
     if (!validPair) return;
     dispatch({ type: 'compare', comparison: { leftId, rightId, choice } });
     const picked = choice === 'left' ? byId.get(leftId) : choice === 'right' ? byId.get(rightId) : undefined;
-    notify(picked ? `Saved preference for ${picked.title.value}.` : choice === 'tie' ? 'Saved as a tie.' : 'Marked comparison as skipped.');
+    notify(picked ? `Saved preference for ${recordingLabel(picked)}.` : choice === 'tie' ? 'Saved as a tie.' : 'Marked comparison as skipped.');
     setShowActivity(true);
   }
 
@@ -251,8 +251,10 @@ export function ListeningBooth({ state, dispatch, notify, comparisonSeed }: Work
           <summary>Comparison history</summary>
           <ol>
             {state.comparisons.map(({ leftId, rightId, choice }, index) => {
-              const left = byId.get(leftId)?.title.value;
-              const right = byId.get(rightId)?.title.value;
+              const leftRecording = byId.get(leftId);
+              const rightRecording = byId.get(rightId);
+              const left = leftRecording ? recordingLabel(leftRecording) : 'Unknown recording';
+              const right = rightRecording ? recordingLabel(rightRecording) : 'Unknown recording';
               const outcome = choice === 'left' ? left : choice === 'right' ? right : choice === 'tie' ? 'Tie' : 'Skipped';
               return <li key={index}>{left} / {right} <small>· {outcome}</small></li>;
             })}

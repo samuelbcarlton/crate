@@ -74,8 +74,11 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function ShopFront({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
-  const [paused, setPaused] = useState(false);
+function ShopFront({ headingRef, paused, togglePause }: {
+  headingRef: RefObject<HTMLHeadingElement | null>;
+  paused: boolean;
+  togglePause: () => void;
+}) {
   const reduced = useSyncExternalStore(subscribeMotion, prefersReducedMotion, () => false);
   return (
     <>
@@ -101,7 +104,7 @@ function ShopFront({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | 
         </nav>
         <div className="scene-controls">
           <span className="scene-record" aria-hidden="true"><ShopIcon name="record" size={21} /></span>
-          <button className="motion-button" type="button" onClick={() => setPaused((value) => !value)} disabled={reduced}>
+          <button className="motion-button" type="button" onClick={togglePause} disabled={reduced}>
             <ShopIcon name={paused || reduced ? 'play' : 'pause'} size={15} />
             {reduced ? 'Reduced motion on' : paused ? 'Resume motion' : 'Pause motion'}
           </button>
@@ -132,6 +135,7 @@ export function Shop() {
   const [comparisonSeed, setComparisonSeed] = useState<string | null>(null);
   const [status, setStatus] = useState('');
   const [counterEnabled, setCounterEnabled] = useState(true);
+  const [paused, setPaused] = useState(false);
   const shop = useShopState();
 
   useEffect(() => {
@@ -168,7 +172,7 @@ export function Shop() {
         <div className="shop-sign"><ShopClock /><span>Record shop</span></div>
       </header>
       <main id="main-content" ref={mainRef} tabIndex={-1}>
-        {current === 'shop' ? <ShopFront headingRef={headingRef} /> : (
+        {current === 'shop' ? <ShopFront headingRef={headingRef} paused={paused} togglePause={() => setPaused((value) => !value)} /> : (
           <section className="workspace" aria-labelledby="area-title">
             <header className="workspace-header">
               <div>
