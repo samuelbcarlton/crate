@@ -1,9 +1,10 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
+import { parseWaltPreferenceSignals } from '../../../library/preference-signals';
 import { createApprovalService } from '../../../walt/approval';
 import { runWalt } from '../../../walt/engine';
 import { maxWaltRequestLength } from '../../../walt/contracts';
-import { referenceCatalog } from '../../../walt/reference';
+import { libraryCatalog } from '../../../library/catalog';
 import { readWaltBody } from '../../../walt/request-body';
 
 export const runtime = 'nodejs';
@@ -59,14 +60,18 @@ export async function POST(request: NextRequest) {
   }
 
   const query = typeof body.request === 'string' ? body.request.trim() : '';
-  if (body.action !== 'run' || Object.keys(body).length !== 2 || query.length < 1 || query.length > maxWaltRequestLength) {
+  const hasPreferences = Object.hasOwn(body, 'preferences');
+  if (body.action !== 'run' || Object.keys(body).length !== (hasPreferences ? 3 : 2)
+      || query.length < 1 || query.length > maxWaltRequestLength) {
     return response({ error: 'invalid' }, 400);
   }
 
+  const preferenceSignals = hasPreferences ? parseWaltPreferenceSignals(body.preferences, libraryCatalog) : undefined;
+  if (preferenceSignals === null) return response({ error: 'invalid' }, 400);
   try {
     // This route uses the mock adapter exclusively. Model credentials cannot change its behavior.
     const started = performance.now();
-    const run = await runWalt(query, { catalog: referenceCatalog });
+    const run = await runWalt(query, { catalog: libraryCatalog, preferenceSignals });
     const executionMs = Math.round(performance.now() - started);
     if (!key || run.state !== 'awaiting-approval' || !run.proposal) return response({ run, token: null, executionMs });
 

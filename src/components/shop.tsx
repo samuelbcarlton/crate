@@ -5,6 +5,9 @@ import { flushSync } from 'react-dom';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { MouseEvent, ReactNode, RefObject } from 'react';
 import { CatalogLab } from './catalog-lab';
+import { useLibraryState } from './library-state';
+import { ReferenceCheckout } from './reference-checkout';
+import { ReferenceCrates, ReferenceListeningBooth, ReferenceStaffPicks } from './reference-workspaces';
 import { WaltRequest } from './walt-request';
 import { useShopState } from './shop-state';
 import { Checkout, Counter, Crates, ListeningBooth, StaffPicks } from './workspaces';
@@ -14,7 +17,7 @@ const areas = [
   { id: 'crates', name: 'The Crates', nav: 'Crates', icon: 'crates', description: 'Flip through the bins and make a collection.' },
   { id: 'listening-booth', name: 'Listening Booth', nav: 'Listening Booth', icon: 'headphones', description: 'Compare two takes and pick what moves you.' },
   { id: 'counter', name: 'The Counter', nav: 'Counter', icon: 'speech', description: 'Ask Walt about a deep cut or a great live take.' },
-  { id: 'staff-picks', name: 'Staff Picks', nav: 'Staff Picks', icon: 'board', description: 'Browse a few records pulled from the demo bins.' },
+  { id: 'staff-picks', name: 'Staff Picks', nav: 'Staff Picks', icon: 'board', description: 'Browse collections assembled from the reference bins.' },
   { id: 'checkout', name: 'Checkout', nav: 'Checkout', icon: 'receipt', description: 'Sequence a draft and take your list home.' },
 ] as const;
 
@@ -52,6 +55,42 @@ function subscribeHash(callback: () => void) {
 
 function getArea() {
   return areas.find(({ id }) => '#' + id === window.location.hash)?.id ?? 'shop';
+}
+
+type CatalogContext = 'reference' | 'fictional' | 'research';
+const contextKey = 'crate-catalog-context';
+
+function readContext(): CatalogContext {
+  try {
+    const saved = window.sessionStorage.getItem(contextKey);
+    return saved === 'fictional' || saved === 'research' ? saved : 'reference';
+  } catch {
+    return 'reference';
+  }
+}
+
+function subscribeContext(callback: () => void) {
+  window.addEventListener(contextKey, callback);
+  return () => window.removeEventListener(contextKey, callback);
+}
+
+function CatalogContextSwitch({ context, researchAvailable, onSelect }: {
+  context: CatalogContext;
+  researchAvailable: boolean;
+  onSelect: (value: CatalogContext) => void;
+}) {
+  return <div className="catalog-context">
+    <div className="comparison-actions" role="group" aria-label="Catalog context">
+      <button type="button" className="button button-outline" aria-pressed={context === 'reference'}
+        onClick={() => onSelect('reference')}>Reference catalog</button>
+      <button type="button" className="button button-outline" aria-pressed={context === 'fictional'}
+        onClick={() => onSelect('fictional')}>Fictional demonstration</button>
+      {researchAvailable && <button type="button" className="button button-outline" aria-pressed={context === 'research'}
+        onClick={() => onSelect('research')}>Research catalog</button>}
+    </div>
+    {context === 'fictional' && <p>Fictional recordings, comparisons, and drafts are isolated from the reference library.</p>}
+    {context === 'research' && <p>Milestone 2 research catalog with provisional identities and separate drafts.</p>}
+  </div>;
 }
 
 function subscribeClock(callback: () => void) {
@@ -166,6 +205,11 @@ export function Shop() {
   const mainRef = useRef<HTMLElement>(null);
   const firstArea = useRef(true);
   const [comparisonSeed, setComparisonSeed] = useState<string | null>(null);
+  const [collectionSeed, setCollectionSeed] = useState<string | null>(null);
+  const [contextOverride, setContextOverride] = useState<CatalogContext | null>(null);
+  const savedContext = useSyncExternalStore<CatalogContext>(subscribeContext, readContext, () => 'reference');
+  const catalogContext = contextOverride ?? savedContext;
+  const context = catalogContext === 'research' && current !== 'staff-picks' ? 'reference' : catalogContext;
   const [status, setStatus] = useState('');
   const [counterEnabled, setCounterEnabled] = useState(true);
   const [paused, setPaused] = useState(false);
@@ -174,6 +218,17 @@ export function Shop() {
   const activeTransition = useRef<ViewTransition | null>(null);
   const navigationVersion = useRef(0);
   const shop = useShopState();
+  const library = useLibraryState();
+
+  function setContext(value: CatalogContext) {
+    try {
+      window.sessionStorage.setItem(contextKey, value);
+      setContextOverride(null);
+      window.dispatchEvent(new Event(contextKey));
+    } catch {
+      setContextOverride(value);
+    }
+  }
 
   useEffect(() => {
     if (firstArea.current && !window.location.hash) {
@@ -234,6 +289,13 @@ export function Shop() {
     window.location.hash = 'listening-booth';
   }
 
+  function openCollection(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    setCollectionSeed(id);
+    setContext('reference');
+    navigate(event, 'checkout');
+  }
+
   return (
     <div className="site immersive-site">
       <a href="#main-content" className="skip-link" onClick={(event) => {
@@ -266,17 +328,36 @@ export function Shop() {
               </div>
               <div className="station-closeup" aria-hidden="true" />
             </header>
-            {current === 'crates' && <Crates {...shop} notify={setStatus} onCompare={startComparison} />}
-            {current === 'listening-booth' && <ListeningBooth {...shop} notify={setStatus} comparisonSeed={comparisonSeed} />}
+            <CatalogContextSwitch context={context} researchAvailable={current === 'staff-picks'} onSelect={setContext} />
+            {context === 'reference' && library.storageError && <p role="status">{library.storageError}</p>}
+            {current === 'crates' && (context === 'fictional'
+              ? <Crates {...shop} notify={setStatus} onCompare={startComparison} />
+              : <ReferenceCrates {...library} notify={setStatus} onCompare={startComparison} />)}
+            {current === 'listening-booth' && (context === 'fictional'
+              ? <ListeningBooth {...shop} notify={setStatus} comparisonSeed={comparisonSeed} />
+              : <ReferenceListeningBooth {...library} notify={setStatus} comparisonSeed={comparisonSeed} />)}
             {current === 'counter' && <>
-              <Counter state={shop.state} enabled={counterEnabled} />
+              {context === 'fictional' ? <Counter state={shop.state} enabled={counterEnabled} /> :
+                <section className="walt-dialogue" aria-labelledby="reference-walt-speaker">
+                  <div className="walt-portrait" aria-hidden="true" />
+                  <div className="walt-dialogue-body">
+                    <div className="walt-speaker">
+                      <h2 id="reference-walt-speaker">Walt</h2><span>Mock execution</span>
+                    </div>
+                    <p className="walt-line">Evening. What are you digging for?</p>
+                  </div>
+                </section>}
               <label className="counter-control">
                 <input type="checkbox" checked={counterEnabled} onChange={(event) => setCounterEnabled(event.target.checked)} /> Enable Walt
               </label>
-              {counterEnabled && <WaltRequest />}
+              {counterEnabled && context !== 'fictional' && <WaltRequest {...library} notify={setStatus} onOpenCollection={openCollection} />}
             </>}
-            {current === 'staff-picks' && <><StaffPicks onCompare={startComparison} /><CatalogLab /></>}
-            {current === 'checkout' && <Checkout {...shop} notify={setStatus} />}
+            {current === 'staff-picks' && (context === 'fictional' ? <StaffPicks onCompare={startComparison} /> :
+              context === 'research' ? <CatalogLab /> :
+                <ReferenceStaffPicks {...library} notify={setStatus} onCompare={startComparison} />)}
+            {current === 'checkout' && (context === 'fictional'
+              ? <Checkout {...shop} notify={setStatus} />
+              : <ReferenceCheckout {...library} notify={setStatus} collectionSeed={collectionSeed} />)}
           </section>
         )}
       </main>

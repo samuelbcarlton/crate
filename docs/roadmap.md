@@ -52,3 +52,8 @@ Bounded Walt execution, a 12-record adjudicated reference set, an explicit revie
 ## Milestone 3B
 
 The countertop preview stays in mock mode. An independent 30-case benchmark reports exact intent, hard constraints, abstention, grounding and approval separately. An isolated, locally metered trial is ready for separate owner approval. Walt's reference catalog expands to 56 corroborated identities, and the inspector shows server and approval timings. [Benchmark](live-evaluation.md) · [Reference evidence](walt-reference.md) · [Live trial and credit eligibility](live-trial-setup.md)
+
+
+## Milestone 3C
+
+The five reference stations use one recording identity and collection model. Checkout can edit and export approved Walt collections, saved preferences are opt-in per run, and legacy fictional and research contexts stay isolated. [Unified library and migration](unified-library.md)

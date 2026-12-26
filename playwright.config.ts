@@ -14,6 +14,10 @@ export default defineConfig({
   webServer: {
     command: 'npm run start -- --hostname 127.0.0.1 --port 3911',
     url: baseURL,
-    env: { CRATE_APPROVAL_SECRET: randomBytes(32).toString('hex') },
+    env: {
+      CRATE_APPROVAL_SECRET: randomBytes(32).toString('hex'),
+      OPENAI_API_KEY: '',
+      CRATE_LIVE_TRIAL_APPROVAL: '',
+    },
   },
 });

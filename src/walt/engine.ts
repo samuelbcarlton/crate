@@ -1,3 +1,4 @@
+import { rankWithSavedPreferences } from '../library/preference-signals.ts';
 import { randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import {
@@ -204,8 +205,14 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
     }
 
     const searchArgs = { query: 'independent catalog', versions: interpreted.versions, limit: 50 };
+    const signals = model.mode === 'mock' ? options.preferenceSignals : undefined;
+    const preferenceSummary = signals ? {
+      savedArtistCount: signals.artistIds.length,
+      savedInstrumentCount: signals.instruments.length,
+      comparisonWinnerCount: signals.comparisonWinners.length,
+    } : {};
     const retrieved = await invoke('search_catalog', searchArgs, argsSummary(interpreted, searchArgs.limit),
-      () => searchWaltCatalog(catalog, interpreted, searchArgs), ({ matches }) => matches.length);
+      () => searchWaltCatalog(catalog, interpreted, searchArgs, signals), ({ matches }) => matches.length);
     if (!retrieved.matches.length) return result('abstained', 'no-matches');
     const candidates = retrieved.matches.flatMap(({ id }) => {
       const recording = catalog.get(id);
@@ -214,8 +221,9 @@ export async function runWalt(request: string, options: WaltRunOptions): Promise
 
     const rankArgs = waltRankRequest(interpreted, 50);
     let ranked: ReturnType<typeof rankWaltCatalog> = [];
-    await invoke('rank_candidates', rankArgs, argsSummary(interpreted, rankArgs.limit), () => {
-      ranked = rankWaltCatalog(candidates, interpreted);
+    await invoke('rank_candidates', rankArgs, { ...argsSummary(interpreted, rankArgs.limit), ...preferenceSummary }, () => {
+      const base = rankWaltCatalog(candidates, interpreted);
+      ranked = signals ? rankWithSavedPreferences(base, interpreted, signals) : base;
       const matches = ranked.map(projectRanked);
       if (!matches.every((match) => hasTrustedEvidence(match, catalog))) throw new WaltFailure('invalid-output');
       return { matches };
