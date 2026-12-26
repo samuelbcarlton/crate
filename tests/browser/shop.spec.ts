@@ -7,7 +7,9 @@ const navigation = (page: Page) => page.getByRole('navigation', { name: 'Main na
 
 async function openDemo(page: Page) {
   const button = page.getByRole('button', { name: 'Fictional demonstration', exact: true });
-  if (await button.isVisible() && await button.getAttribute('aria-pressed') !== 'true') await button.click();
+  await expect(button).toBeVisible();
+  if (await button.getAttribute('aria-pressed') !== 'true') await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
 }
 
 test('shop hero, keyboard, reduced motion and responsive accessibility', async ({ page }, testInfo) => {
