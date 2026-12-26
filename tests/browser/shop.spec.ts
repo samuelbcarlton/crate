@@ -15,26 +15,33 @@ test('shop hero, keyboard, reduced motion and responsive accessibility', async (
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
-  await expect(navigation(page).getByRole('link')).toHaveCount(5);
+  await expect(navigation(page).getByRole('link')).toHaveCount(6);
   await expect.poll(() => page.evaluate(() =>
     document.documentElement.scrollWidth <= window.innerWidth,
   )).toBe(true);
   const assets = await page.evaluate(() => performance
     .getEntriesByType('resource')
-    .filter((entry): entry is PerformanceResourceTiming => entry.name.includes('shop-interior') && 'decodedBodySize' in entry)
+    .filter((entry): entry is PerformanceResourceTiming => entry.name.includes('/after-hours/') && 'decodedBodySize' in entry)
     .map((entry) => entry.decodedBodySize));
-  expect(assets.some((bytes) => bytes > 0 && bytes < (testInfo.project.name === 'mobile' ? 110_000 : 250_000))).toBe(true);
+  expect(assets.length).toBe(7);
+  expect(assets.every((bytes) => bytes > 0)).toBe(true);
+  expect(assets.reduce((sum, bytes) => sum + bytes, 0)).toBeLessThan(110_000);
+  expect(await page.locator('.room-plate').evaluate((image) => getComputedStyle(image).imageRendering)).toBe('pixelated');
+  await expect(page.getByRole('heading', { name: 'On the Turntable' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Playback unavailable' })).toBeDisabled();
+  await expect(page.getByText('No audio source connected')).toBeVisible();
+  await expect(page.locator('audio, video, iframe')).toHaveCount(0);
   const animations = await page.evaluate(() => document.getAnimations().filter((animation) =>
     animation.playState === 'running' && animation.effect?.getTiming().iterations === Infinity,
   ).length);
   expect(animations).toBe(0);
   const screenshotDir = process.env.CRATE_SCREENSHOTS;
   if (screenshotDir) {
-    await page.screenshot({ path: join(screenshotDir, `crate-${testInfo.project.name}.png`), fullPage: true, animations: 'disabled' });
+    await page.screenshot({ path: join(screenshotDir, `crate-after-hours-${testInfo.project.name}.png`), fullPage: true, animations: 'disabled' });
   }
   const initial = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(initial.violations).toEqual([]);
-  for (const area of ['Crates', 'Listening Booth', 'Counter', 'Checkout']) {
+  for (const area of ['Crates', 'Listening Booth', 'Counter', 'Staff Picks', 'Checkout']) {
     const link = navigation(page).getByRole('link', { name: area, exact: true });
     await link.click();
     await expect(link).toHaveAttribute('aria-current', 'page');
@@ -49,6 +56,9 @@ test('shop hero, keyboard, reduced motion and responsive accessibility', async (
 test('shop motion can be paused and resumed', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
+  await expect.poll(() => page.evaluate(() => document.getAnimations()
+    .filter((animation) => animation.playState === 'running' && animation.effect?.getTiming().iterations === Infinity)
+    .length)).toBeGreaterThanOrEqual(5);
   await page.getByRole('button', { name: 'Pause motion' }).click();
   await expect(page.getByRole('button', { name: 'Resume motion' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.getAnimations()
@@ -58,6 +68,15 @@ test('shop motion can be paused and resumed', async ({ page }) => {
   await navigation(page).getByRole('link', { name: 'Shop', exact: true }).click();
   await page.getByRole('button', { name: 'Resume motion' }).click();
   await expect(page.getByRole('button', { name: 'Pause motion' })).toBeVisible();
+});
+
+test('staff-picks station leads to a source-backed booth comparison', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const stations = page.getByRole('navigation', { name: isMobile ? 'Around the lounge' : 'Shop hotspots' });
+  await stations.getByRole('link', { name: 'Staff-picks board' }).click();
+  await expect(page.getByRole('heading', { name: 'Staff Picks' })).toBeVisible();
+  await page.getByRole('button', { name: 'Compare Signal at Dusk' }).click();
+  await expect(page.getByRole('combobox', { name: 'First recording' })).toHaveValue('signal-at-dusk');
 });
 
 test('drafts, comparison and ordered downloads survive the shop journey', async ({ page }) => {
