@@ -2,7 +2,9 @@ import { Fragment } from 'react';
 import type { WaltRun, WaltTraceStep } from '../walt/contracts.ts';
 import styles from './walt-inspector.module.css';
 
-type InspectableRun = Pick<WaltRun, 'runId' | 'state' | 'intent' | 'model' | 'steps' | 'validation' | 'reason'>;
+type InspectableRun = Pick<WaltRun, 'runId' | 'state' | 'intent' | 'model' | 'steps' | 'validation' | 'reason'
+  | 'diagnostic' | 'clarification'>;
+type Diagnostic = NonNullable<InspectableRun['diagnostic']>;
 type ApprovalState = 'pending' | 'approved' | 'saved' | 'denied' | 'unavailable';
 export type WaltApprovalEvent = Readonly<{
   phase: 'authorization' | 'local save';
@@ -12,9 +14,31 @@ export type WaltApprovalEvent = Readonly<{
 
 const stateLabels = {
   'awaiting-approval': 'Awaiting approval',
+  'needs-clarification': 'Awaiting clarification',
   abstained: 'Abstained',
   failed: 'Failed',
-} as const;
+} satisfies Record<InspectableRun['state'], string>;
+
+const diagnosticStages = {
+  interpretation: 'Interpretation',
+  validation: 'Intent validation',
+  catalog: 'Catalog and evidence',
+  execution: 'Tool execution',
+} satisfies Record<Diagnostic['stage'], string>;
+
+const diagnosticLabels = {
+  'model-ambiguous': 'The adapter marked the intent ambiguous.',
+  'model-unsupported': 'The adapter marked the request unsupported.',
+  'entity-unresolved': 'A catalog entity could not be resolved uniquely.',
+  'schema-rejected': 'The candidate did not conform to the intent contract.',
+  'host-policy-rejected': 'The host blocked the interpretation under request and tool policy.',
+  'contradictory-constraints': 'The requested constraints conflict.',
+  'clarification-required': 'The duration cap needs a scope before execution.',
+  'evidence-insufficient': 'Available catalog evidence could not support a collection within the constraints.',
+  'execution-failed': 'A deterministic ranking or execution step did not complete successfully.',
+  'provider-failure': 'The provider call failed.',
+  timeout: 'Execution exceeded its time limit.',
+} satisfies Record<Diagnostic['code'], string>;
 
 const toolOutcomes = {
   ok: 'Completed',
@@ -118,7 +142,7 @@ export function WaltInspector({ run, executionMs, approval, approvalEvents = [] 
   approval: ApprovalState;
   approvalEvents?: readonly WaltApprovalEvent[];
 }) {
-  const { runId, state, model, validation, intent, steps, reason } = run;
+  const { runId, state, model, validation, intent, steps, reason, diagnostic, clarification } = run;
   const retries = steps.filter(({ attempt }) => attempt > 1).length;
   const executionState = approval === 'saved' ? 'Completed' : approval === 'approved' ? 'Approved' : stateLabels[state];
   return (
@@ -148,8 +172,14 @@ export function WaltInspector({ run, executionMs, approval, approvalEvents = [] 
               </time>
             )}
           </dd>
-          <dt>Approval state</dt><dd>{approvalLabels[approval]}</dd>
-          {reason && <><dt>Outcome</dt><dd>{reason}</dd></>}
+          <dt>Approval state</dt><dd>{state === 'awaiting-approval' ? approvalLabels[approval] : 'Not requested'}</dd>
+          {diagnostic ? (
+            <>
+              <dt>Stopped at</dt><dd>{diagnosticStages[diagnostic.stage]}</dd>
+              <dt>Reason code</dt><dd><code>{diagnostic.code}</code> · {diagnosticLabels[diagnostic.code]}</dd>
+            </>
+          ) : reason && <><dt>Outcome</dt><dd>{reason}</dd></>}
+          {clarification && <><dt>Pending duration cap</dt><dd>{durationLabel(clarification.limitMs)} ({clarification.limitMs} ms)</dd></>}
         </dl>
       </div>
       {approvalEvents.length > 0 && (
@@ -160,7 +190,7 @@ export function WaltInspector({ run, executionMs, approval, approvalEvents = [] 
         </ol>
       )}
       <details className="metadata">
-        <summary>Validated structured intent</summary>
+        <summary>{clarification ? 'Resolved constraints' : 'Structured intent'}</summary>
         {intent ? (
           <dl>
             <dt>Intent</dt><dd>{intent.kind}</dd>
