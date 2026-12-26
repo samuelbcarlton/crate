@@ -31,3 +31,12 @@ Acceptance criteria:
 ## Later milestones
 
 Add Postgres and app authentication for persistent preferences when cross-device use becomes necessary. Expand independent catalog coverage and improve ranking with measured feedback. Develop layered shop art and motion. Consider paid Walt only after approval of spend and model input policy. A Spotify integration needs separate account authorization and a narrowly scoped, policy-cleared use case before implementation. Public release requires approval.
+
+## Independent data milestone
+
+The 100-target pilot is the decision point for moving beyond the fictional prototype. Use the [pilot report](pilot-results.md) and the [data rights and acceptance gates](pilot-decision.md) to choose the next scope.
+
+1. Build the next useful increment as a source-declared, independent collection workspace. Support manual entries and a small approved metadata import, preserve source order, allow manual resolution, and let the owner label and export overlapping groups.
+2. Expand enrichment in measured batches. Start with a rights-cleared, edition-resolved reference set, document deferred requests, and audit identity and evidence by era and live/studio cohort. Keep the preview's fictional catalog separate.
+3. Compare group suggestions with a simple era/version baseline in a blind owner review. Expand toward 1,000 only after identity, evidence, relevance and licensing gates pass. Keep optional acoustic estimates outside the required path.
+4. Treat the pixel-art upgrade as a presentation-only workstream. Review the supplied reference images and an original scene before integrating new assets. Rerun the existing functional and accessibility checks on the new build.

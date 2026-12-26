@@ -1,0 +1,22 @@
+[
+  ["classic-rock", "Dire Straits", "Brothers in Arms", ["So Far Away","Money for Nothing","Walk of Life","Your Latest Trick","Brothers in Arms"]],
+  ["classic-rock", "The Band", "Music From Big Pink", ["Tears of Rage","To Kingdom Come","In a Station","Caledonia Mission","The Weight"]],
+  ["classic-rock", "Steely Dan", "Aja", ["Black Cow","Aja","Deacon Blues","Peg","Josie"]],
+  ["classic-rock", "Bob Seger & the Silver Bullet Band", "Night Moves", ["Rock and Roll Never Forgets","Night Moves","The Fire Down Below","Sunburst","Mainstreet"]],
+  ["southern-rock", "The Allman Brothers Band", "Eat a Peach", ["Ain’t Wastin’ Time No More","Les Brers in A Minor","Melissa","Blue Sky","Little Martha"]],
+  ["southern-rock", "Lynyrd Skynyrd", "Second Helping", ["Sweet Home Alabama","I Need You","Don’t Ask Me No Questions","Workin’ for MCA","The Ballad of Curtis Loew"]],
+  ["southern-rock", "Little Feat", "Dixie Chicken", ["Dixie Chicken","Two Trains","Roll Um Easy","On Your Way Down","Juliette"]],
+  ["southern-rock", "The Marshall Tucker Band", "Carolina Dreams", ["Fly Like an Eagle","Heard It in a Love Song","I Should Have Never Started Lovin’ You","Life in a Song","Desert Skies"]],
+  ["americana", "Sturgill Simpson", "Metamodern Sounds in Country Music", ["Turtles All the Way Down","Life of Sin","Living the Dream","Voices","Long White Line"]],
+  ["americana", "Jason Isbell", "Southeastern", ["Cover Me Up","Stockholm","Traveling Alone","Elephant","Flying Over Water"]],
+  ["americana", "Gillian Welch", "Time (The Revelator)", ["Revelator","My First Lover","Dear Someone","Red Clay Halo","April the 14th Part I"]],
+  ["recent", "Pearl Jam", "Dark Matter", ["Scared of Fear","React, Respond","Wreckage","Dark Matter","Won’t Tell"]],
+  ["recent", "Johnny Blue Skies", "Passage du Desir", ["Swamp of Sadness","If the Sun Never Rises Again","Scooter Blues","Jupiter’s Faerie","Right Kind of Dream"]],
+  ["recent", "Bonnie Raitt", "Just Like That…", ["Made Up Mind","Something’s Got a Hold of My Heart","Livin’ for the Ones","Just Like That","When We Say Goodnight"]],
+  ["recent", "Charley Crockett", "$10 Cowboy", ["$10 Cowboy","America","Hard Luck & Circumstances","Good at Losing","Gettin’ Tired Again"]],
+  ["blues", "Muddy Waters", "Hard Again", ["Mannish Boy","Bus Driver","I Want to Be Loved","Jealous Hearted Man","I Can’t Be Satisfied"]],
+  ["blues", "Buddy Guy", "Damn Right, I’ve Got the Blues", ["Damn Right, I’ve Got the Blues","Where Is the Next One Coming From","Five Long Years","Mustang Sally","There Is Something on Your Mind"]],
+  ["live-blues", "B.B. King", "Live at the Regal", ["Every Day I Have the Blues","Sweet Little Angel","It’s My Own Fault","How Blue Can You Get?","Please Love Me"]],
+  ["live-jam", "Grateful Dead", "Europe ’72", ["Cumberland Blues","He’s Gone","One More Saturday Night","Jack Straw","Tennessee Jed"]],
+  ["live-jam", "Phish", "A Live One", ["Bouncing Around the Room","Stash","Gumbo","Montana","You Enjoy Myself"]]
+]
