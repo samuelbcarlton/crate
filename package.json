@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test src/domain/*.test.ts src/intelligence/*.test.ts",
+    "test": "node --test src/domain/*.test.ts src/intelligence/*.test.ts src/walt/*.test.ts",
     "test:browser": "playwright test"
   },
   "dependencies": {

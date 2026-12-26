@@ -205,3 +205,47 @@ test('the independent catalog builds evidence-backed collections and saves separ
   await catalog.getByRole('button', { name: 'Build independent collection' }).click();
   await expect(catalog.getByText('No catalog entries meet the known constraints.')).toBeVisible();
 });
+
+test('Walt reviews a real proposal, shows the mock trace, and saves after approval', async ({ page }) => {
+  await page.goto('/#counter');
+  await page.getByRole('button', { name: 'Use sample request' }).click();
+  await page.getByRole('button', { name: 'Run request' }).click();
+  const review = page.getByRole('region', { name: 'Proposed collection' });
+  await expect(review).toBeVisible();
+  await expect(review.getByText('B.B. King').first()).toBeVisible();
+  await expect(page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('crate-walt-draft-v1:')).length)).resolves.toBe(0);
+
+  await page.getByRole('button', { name: 'Execution inspector' }).click();
+  const inspector = page.getByRole('region', { name: 'Execution inspector' });
+  await expect(inspector.getByText('Mock run with a deterministic adapter.')).toBeVisible();
+  await expect(inspector.getByText('validate_collection', { exact: true })).toBeVisible();
+  await expect(inspector.getByText('Awaiting your review')).toBeVisible();
+  const scan = await new AxeBuilder({ page }).include('.walt-request').analyze();
+  expect(scan.violations).toEqual([]);
+
+  await page.getByRole('button', { name: 'Collection review' }).click();
+  await review.getByRole('button', { name: 'Approve and save in this browser' }).click();
+  await expect(page.getByText('Approved collection saved in this browser.')).toBeVisible();
+  await expect(review.getByRole('button', { name: 'Approve and save in this browser' })).toBeDisabled();
+  await page.reload();
+  await page.getByRole('button', { name: 'Saved Walt collections', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Saved Walt collections' }).locator('summary')).toHaveCount(1);
+});
+
+test('Walt abstains on unknown studio versions and blocks foreign-origin approval', async ({ page, request, baseURL }) => {
+  await page.goto('/#counter');
+  await page.getByLabel('Your request').fill('Build a verified studio collection');
+  await page.getByRole('button', { name: 'Run request' }).click();
+  await expect(page.getByText('The reference catalog has no recordings with evidence for these constraints.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Approve and save in this browser' })).toHaveCount(0);
+  const denied = await request.post('/api/walt', {
+    headers: { origin: 'https://invalid.example' },
+    data: { action: 'approve' },
+  });
+  expect(denied.status()).toBe(403);
+  const noApproval = await request.post('/api/walt', {
+    headers: { origin: baseURL! },
+    data: { action: 'approve', token: 'fake', draftId: 'unknown', revision: 1, recordingIds: ['fake'], confirm: true },
+  });
+  expect(noApproval.status()).toBe(403);
+});

@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { MouseEvent, ReactNode, RefObject } from 'react';
 import { CatalogLab } from './catalog-lab';
+import { WaltRequest } from './walt-request';
 import { useShopState } from './shop-state';
 import { Checkout, Counter, Crates, ListeningBooth, StaffPicks } from './workspaces';
 
@@ -272,6 +273,7 @@ export function Shop() {
               <label className="counter-control">
                 <input type="checkbox" checked={counterEnabled} onChange={(event) => setCounterEnabled(event.target.checked)} /> Enable Walt
               </label>
+              {counterEnabled && <WaltRequest />}
             </>}
             {current === 'staff-picks' && <><StaffPicks onCompare={startComparison} /><CatalogLab /></>}
             {current === 'checkout' && <Checkout {...shop} notify={setStatus} />}

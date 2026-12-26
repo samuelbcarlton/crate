@@ -44,3 +44,7 @@ The 100-target pilot is the decision point for moving beyond the fictional proto
 ## Milestone 2 foundation
 
 The approved visual stack is integrated. [Catalog evaluation](catalog-data.md) records the actual identification and metadata results. [Music intelligence architecture](intelligence-architecture.md) describes the local data model, deterministic workbench, Spotify boundary and ranked follow-up gates. [Walt tool evaluation](agent-evaluation.md) defines the future bounded agent and inspector. Evaluate identity and relevance with independently verified data next.
+
+## Milestone 3A
+
+Bounded Walt execution, a 12-record adjudicated reference set, an explicit review and browser-local save, and a sanitized execution inspector. The protected review build runs with the deterministic mock. A separately approved live-model trial can exercise the same intent schema and expectations under explicit request and spend limits. [Walt architecture and trial setup](walt-architecture.md) · [Evaluation results](walt-evaluation.md) · [Reference evidence](walt-reference.md)
