@@ -6,10 +6,9 @@ import type { WaltDraft } from '../walt/approval';
 import { listWaltDrafts, persistWaltDraft } from '../walt/browser-drafts';
 import { maxWaltRequestLength, type WaltReason, type WaltRun } from '../walt/contracts';
 import { referenceCatalog, referenceIdentityEvidence } from '../walt/reference';
-import { WaltInspector } from './walt-inspector';
+import { WaltInspector, type WaltApprovalEvent } from './walt-inspector';
 
-type RunResponse = { run: WaltRun; token: string | null };
-type ApprovalEvent = 'approved' | 'saved' | 'denied' | 'unavailable' | 'already-saved';
+type RunResponse = { run: WaltRun; token: string | null; executionMs: number };
 
 const example = 'Build a live B.B. King collection under 12 minutes total';
 const outcomeMessage: Record<WaltReason, string> = {
@@ -18,6 +17,7 @@ const outcomeMessage: Record<WaltReason, string> = {
   'unsupported-request': 'Try a collection request using these artists or instruments, a tempo range or a duration.',
   'no-matches': 'The reference catalog has no recordings with evidence for these constraints.',
   'constraints-unsatisfied': 'No collection fits the requested limits.',
+  'constraint-mismatch': 'The interpretation did not preserve the recognized request constraints.',
   'invalid-arguments': 'A catalog step received invalid input.',
   'invalid-output': 'A catalog step returned an invalid result.',
   'provider-unavailable': 'A catalog step was unavailable.',
@@ -54,7 +54,7 @@ export function WaltRequest() {
   const [current, setCurrent] = useState<RunResponse | null>(null);
   const [busy, setBusy] = useState<'run' | 'save' | null>(null);
   const [message, setMessage] = useState('');
-  const [approvalEvents, setApprovalEvents] = useState<ApprovalEvent[]>([]);
+  const [approvalEvents, setApprovalEvents] = useState<WaltApprovalEvent[]>([]);
   const [saved, setSaved] = useState<WaltDraft[]>([]);
   const [view, setView] = useState<'collection' | 'inspector' | 'saved'>('collection');
 
@@ -87,24 +87,32 @@ export function WaltRequest() {
     setBusy('save');
     setMessage('Checking your approval.');
     let authorized = false;
+    const started = performance.now();
+    let stageStarted = started;
+    const recordEvent = (phase: WaltApprovalEvent['phase'], outcome: WaltApprovalEvent['outcome']) => {
+      const durationMs = Math.round(performance.now() - stageStarted);
+      setApprovalEvents((events) => [...events.slice(-15), { phase, outcome, durationMs }]);
+    };
     try {
       const result = await submitToWalt({
         action: 'approve', token: current.token, confirm: true, draftId: proposal.draftId, revision: proposal.revision,
         recordingIds: proposal.items.map(({ recording }) => recording.id),
       });
       if (!result.ok) {
-        setApprovalEvents((events) => [...events, 'denied']);
+        recordEvent('authorization', result.status === 503 ? 'unavailable' : 'denied');
         setMessage(result.status === 409 ? 'This approval expired. Run the request again.' : 'Approval could not be verified. Run the request again.');
         return;
       }
       const { receipt }: { receipt: WaltDraft } = await result.json();
       authorized = true;
+      recordEvent('authorization', 'approved');
+      stageStarted = performance.now();
       const outcome = persistWaltDraft(window.localStorage, receipt);
-      setApprovalEvents((events) => [...events, 'approved', outcome]);
+      recordEvent('local save', outcome);
       setSaved(savedInBrowser());
       setMessage(outcome === 'saved' ? 'Approved collection saved in this browser.' : 'This approved collection is already saved.');
     } catch {
-      setApprovalEvents((events) => [...events, ...(authorized ? ['approved', 'unavailable'] as const : ['unavailable'] as const)]);
+      recordEvent(authorized ? 'local save' : 'authorization', 'unavailable');
       setMessage(authorized ? 'Approved, but this browser could not save the collection. Try again.' :
         'Approval could not be checked. Try again.');
     } finally {
@@ -114,15 +122,17 @@ export function WaltRequest() {
 
   const run = current?.run;
   const proposal = run?.proposal;
-  const last = approvalEvents.at(-1);
+  const lastEvent = approvalEvents.at(-1);
+  const last = lastEvent?.outcome;
   const approval = last === 'saved' || last === 'already-saved' ? 'saved' :
+    lastEvent?.phase === 'local save' ? 'approved' :
     last === 'approved' || last === 'denied' || last === 'unavailable' ? last : current?.token ? 'pending' : 'unavailable';
 
   return (
     <section className="catalog-lab walt-request" aria-labelledby="walt-request-title">
       <div className="shelf-heading">
         <h2 id="walt-request-title">Build a collection with Walt</h2>
-        <p>Mock execution with 12 adjudicated recordings. Ask for live takes, artist or instrument preferences, tempo or duration limits, and exclusions.</p>
+        <p>Mock execution with {referenceCatalog.length} adjudicated recordings. Ask for live takes, artist or instrument preferences, tempo or duration limits, and exclusions.</p>
       </div>
       <form className="walt-request-form" onSubmit={create}>
         <label className="field" htmlFor="walt-request"><span>Your request</span></label>
@@ -182,7 +192,7 @@ export function WaltRequest() {
           </> : <p>{run.reason ? outcomeMessage[run.reason] : 'No validated collection is available.'}</p>}
         </section>
       )}
-      {view === 'inspector' && run && <WaltInspector run={run} approval={approval} approvalEvents={approvalEvents} />}
+      {view === 'inspector' && run && <WaltInspector run={run} executionMs={current.executionMs} approval={approval} approvalEvents={approvalEvents} />}
       {view === 'saved' && <section className="walt-review" aria-labelledby="walt-saved-title">
         <h3 id="walt-saved-title">Saved Walt collections</h3>
         {saved.length === 0 ? <p>No approved Walt collections in this browser.</p> :

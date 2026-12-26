@@ -30,3 +30,11 @@ test('the mock can enforce two distinct duration ranges and multiple explicit ex
     assert.ok(recording.durationMs && recording.durationMs.value >= 180_000 && recording.durationMs.value <= 300_000);
   }
 });
+
+test('an exclusive artist or instrument cannot silently become a soft preference', async () => {
+  for (const request of ['Build a collection only by Juniper Bell', 'Build a collection with piano only']) {
+    const run = await runWalt(request, { catalog: syntheticCatalog });
+    assert.equal(run.reason, 'unsupported-request');
+    assert.equal(run.proposal, null);
+  }
+});

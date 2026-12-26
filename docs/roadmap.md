@@ -48,3 +48,7 @@ The approved visual stack is integrated. [Catalog evaluation](catalog-data.md) r
 ## Milestone 3A
 
 Bounded Walt execution, a 12-record adjudicated reference set, an explicit review and browser-local save, and a sanitized execution inspector. The protected review build runs with the deterministic mock. A separately approved live-model trial can exercise the same intent schema and expectations under explicit request and spend limits. [Walt architecture and trial setup](walt-architecture.md) · [Evaluation results](walt-evaluation.md) · [Reference evidence](walt-reference.md)
+
+## Milestone 3B
+
+The countertop preview stays in mock mode. An independent 30-case benchmark reports exact intent, hard constraints, abstention, grounding and approval separately. An isolated, locally metered trial is ready for separate owner approval. Walt's reference catalog expands to 56 corroborated identities, and the inspector shows server and approval timings. [Benchmark](live-evaluation.md) · [Reference evidence](walt-reference.md) · [Live trial and credit eligibility](live-trial-setup.md)

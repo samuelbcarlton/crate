@@ -22,6 +22,10 @@ function fakeReply(args: unknown = modelArgs, inputTokens = 200, outputTokens = 
   });
 }
 
+test('real transport cannot be constructed without a metered policy', () => {
+  assert.throws(() => createOpenAIWaltModel('test-key'), /metered trial policy/);
+});
+
 test('OpenAI adapter offers one bounded intent tool and omits catalog contents and provider reasoning', async () => {
   const request = 'Build 1 track by Juniper Bell';
   let callCount = 0;

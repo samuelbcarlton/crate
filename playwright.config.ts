@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { defineConfig, devices } from '@playwright/test';
 
 const baseURL = 'http://127.0.0.1:3911';
@@ -13,5 +14,6 @@ export default defineConfig({
   webServer: {
     command: 'npm run start -- --hostname 127.0.0.1 --port 3911',
     url: baseURL,
+    env: { CRATE_APPROVAL_SECRET: randomBytes(32).toString('hex') },
   },
 });

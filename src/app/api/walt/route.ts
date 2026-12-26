@@ -4,13 +4,13 @@ import { createApprovalService } from '../../../walt/approval';
 import { runWalt } from '../../../walt/engine';
 import { maxWaltRequestLength } from '../../../walt/contracts';
 import { referenceCatalog } from '../../../walt/reference';
+import { readWaltBody } from '../../../walt/request-body';
 
 export const runtime = 'nodejs';
 
 const cookieName = 'crate-walt-owner';
 const localKey = randomBytes(32);
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
-const maxBodyBytes = 15000;
 
 function response(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -19,35 +19,10 @@ function response(body: unknown, status = 200) {
 function signingKey(request: NextRequest) {
   const configured = process.env.CRATE_APPROVAL_SECRET;
   if (configured && /^[a-f0-9]{64}$/i.test(configured)) return Buffer.from(configured, 'hex');
-  if (process.env.VERCEL !== '1' && ['localhost', '127.0.0.1', '[::1]'].includes(request.nextUrl.hostname)) {
+  if (process.env.NODE_ENV === 'development' && process.env.VERCEL !== '1' && ['localhost', '127.0.0.1', '[::1]'].includes(request.nextUrl.hostname)) {
     return localKey;
   }
   return null;
-}
-
-async function readBody(request: NextRequest): Promise<unknown> {
-  const reader = request.body?.getReader();
-  if (!reader) return null;
-  const decoder = new TextDecoder('utf-8', { fatal: true });
-  let length = 0;
-  let body = '';
-  try {
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) return JSON.parse(body + decoder.decode());
-      length += value.byteLength;
-      if (length > maxBodyBytes) {
-        await reader.cancel();
-        return null;
-      }
-      body += decoder.decode(value, { stream: true });
-    }
-  } catch {
-    await reader.cancel().catch(() => undefined);
-    return null;
-  } finally {
-    reader.releaseLock();
-  }
 }
 
 export async function POST(request: NextRequest) {
@@ -60,7 +35,9 @@ export async function POST(request: NextRequest) {
   if (request.headers.get('content-type')?.split(';')[0]?.trim() !== 'application/json') {
     return response({ error: 'invalid' }, 415);
   }
-  const payload = await readBody(request);
+  const parsed = await readWaltBody(request);
+  if (!parsed.ok) return response({ error: parsed.status === 408 ? 'timeout' : 'invalid' }, parsed.status);
+  const payload = parsed.body;
   if (typeof payload !== 'object' || payload === null || Array.isArray(payload)) {
     return response({ error: 'invalid' }, 400);
   }
@@ -88,8 +65,10 @@ export async function POST(request: NextRequest) {
 
   try {
     // This route uses the mock adapter exclusively. Model credentials cannot change its behavior.
+    const started = performance.now();
     const run = await runWalt(query, { catalog: referenceCatalog });
-    if (!key || run.state !== 'awaiting-approval' || !run.proposal) return response({ run, token: null });
+    const executionMs = Math.round(performance.now() - started);
+    if (!key || run.state !== 'awaiting-approval' || !run.proposal) return response({ run, token: null, executionMs });
 
     const ownerId = owner || randomUUID();
     const token = createApprovalService(key).issue(ownerId, {
@@ -97,7 +76,7 @@ export async function POST(request: NextRequest) {
       revision: run.proposal.revision,
       recordingIds: run.proposal.items.map(({ recording }) => recording.id),
     });
-    const result = response({ run, token });
+    const result = response({ run, token, executionMs });
     if (!owner) result.cookies.set(cookieName, ownerId, {
       httpOnly: true, sameSite: 'strict', secure: request.nextUrl.protocol === 'https:',
       path: '/api/walt', maxAge: 60 * 60 * 24,
