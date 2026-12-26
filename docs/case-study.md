@@ -26,7 +26,7 @@ flowchart LR
     F -.-> J
 ```
 
-The hosted adapter is deterministic. The separate operator-only Terra adapter used a strict structured intent call. The candidate has no write authority. The host verifies hard constraints, resolves identity, and inspects evidence before running bounded read-only tools. Unresolved duration scope produces one question with a ten-minute owner-bound continuation. The server re-derives constraints from the authenticated original context. A separate approval capability binds the exact ordered IDs and draft revision. The inspector reports stage, reason, latency and counts without provider payloads, private reasoning, or tokens that authorize actions. [Implementation and limits](intent-validation.md)
+The hosted adapter is deterministic. The separate operator-only Terra adapter used a strict structured intent call. The candidate has no write authority. The host resolves identity and verifies intent before running bounded read-only tools. It checks retrieved evidence and proposed results before offering a draft. Unresolved duration scope produces one question with a ten-minute owner-bound continuation. The server re-derives constraints from the authenticated original context. A separate approval capability binds the exact ordered IDs and draft revision. The inspector reports stage, reason, latency and counts without provider payloads, private reasoning, or tokens that authorize actions. [Implementation and limits](intent-validation.md)
 
 ## What the evaluations showed
 

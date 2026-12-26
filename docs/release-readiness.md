@@ -13,6 +13,7 @@
 | Assets | Eight local WebP images total 110,978 bytes. The scene is original generated art with derived effect layers and documented provenance. The shipped plate passed a visual spot-check. No audio, commercial cover images or remote fonts were found in the shipped assets. [Asset provenance](pixel-art-direction.md) |
 | Data rights | The catalog uses core MusicBrainz CC0 metadata and selected AcousticBrainz CC0 historical estimates. Per-record evidence and version uncertainty are visible. Metadata evidence does not authorize redistribution of audio or cover art. [MusicBrainz licensing](https://musicbrainz.org/doc/MusicBrainz_Database/Download) · [AcousticBrainz](https://acousticbrainz.org/) |
 | Performance and errors | Static room assets and CSS-controlled motion. Bounded server work and generic failure responses. Browser checks enforce the scene asset budget. No production load or capacity claim. The npm production dependency advisory scan returned zero advisories at review time. |
+| Verification | Lint, strict TypeScript, the optimized production build, 149 automated checks and 28 desktop/mobile browser checks passed. The 21 held-out reference checks are included in the automated total. |
 | Claims and evaluation | Hosted inference is labeled mock. The case study separates historical Terra measurements from offline 3D results and retains the frozen scorer and fixture. The supplementary clarification count has its own label. |
 
 ## Scope of release fixes
