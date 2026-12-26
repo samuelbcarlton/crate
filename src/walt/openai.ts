@@ -1,7 +1,6 @@
 import { Buffer } from 'node:buffer';
 import { waltLimits } from '../intelligence/agent-tools.ts';
-import { emptyIntent, maxWaltRequestLength, type WaltIntent, type WaltModel, type WaltVocabulary } from './contracts.ts';
-import { normalizeTerm } from './intent.ts';
+import { maxWaltRequestLength, type WaltModel } from './contracts.ts';
 
 export const openAIWaltModelId = 'gpt-6.1-terra';
 const endpoint = 'https://api.openai.com/v1/responses';
@@ -106,48 +105,16 @@ async function readResponse(reply: Response): Promise<unknown> {
   }
 }
 
-function literalLabels(value: unknown, vocabulary: ReadonlyMap<string, string>, request: string): string[] | null {
-  if (!Array.isArray(value) || value.length > 12) return null;
-  const result = new Set<string>();
-  const original = normalizeTerm(request);
-  for (const label of value) {
-    if (typeof label !== 'string' || label.length > 150) return null;
-    const term = normalizeTerm(label);
-    const target = vocabulary.get(term);
-    if (!target || !original.includes(term)) return null;
-    result.add(target);
-  }
-  return [...result];
-}
-
-function decodeIntent(args: unknown, vocabulary: WaltVocabulary, request: string): unknown {
-  if (!object(args) || Object.keys(args).length !== Object.keys(properties).length
-    || !Object.keys(properties).every((key) => Object.hasOwn(args, key))) return null;
-  if (args.kind === 'ambiguous' || args.kind === 'unsupported') return { ...emptyIntent, kind: args.kind };
-
-  const artistIds = literalLabels(args.artistNames, vocabulary.artists, request);
-  const instruments = literalLabels(args.instrumentNames, vocabulary.instruments, request);
-  const excludedArtistIds = literalLabels(args.excludedArtistNames, vocabulary.artists, request);
-  const excludedRecordingIds = literalLabels(args.excludedRecordingNames, vocabulary.recordings, request);
-  const excludedInstruments = literalLabels(args.excludedInstrumentNames, vocabulary.instruments, request);
-  if (!artistIds || !instruments || !excludedArtistIds || !excludedRecordingIds || !excludedInstruments) {
-    return { ...emptyIntent, kind: 'ambiguous' } satisfies WaltIntent;
-  }
-  return {
-    kind: args.kind, artistIds, instruments, excludedArtistIds, excludedInstruments, excludedRecordingIds,
-    versions: args.versions, tempo: args.tempo, trackDurationMs: args.trackDurationMs,
-    durationLimitMs: args.durationLimitMs, limit: args.limit,
-  };
-}
-
-function responseIntent(reply: unknown, vocabulary: WaltVocabulary, request: string): unknown {
+function responseIntent(reply: unknown): unknown {
   if (!object(reply) || reply.status !== 'completed' || !Array.isArray(reply.output)) return null;
   const deliveries = reply.output.filter((entry) => !object(entry) || entry.type !== 'reasoning');
   const action: unknown = deliveries[0];
   if (deliveries.length !== 1 || !object(action) || action.type !== 'function_call'
     || action.name !== intentTool || typeof action.arguments !== 'string' || action.arguments.length > 8192) return null;
   try {
-    return decodeIntent(JSON.parse(action.arguments), vocabulary, request);
+    const args: unknown = JSON.parse(action.arguments);
+    return object(args) && Object.keys(args).length === Object.keys(properties).length
+      && Object.keys(properties).every((key) => Object.hasOwn(args, key)) ? args : null;
   } catch {
     return null;
   }
@@ -190,7 +157,7 @@ export function createOpenAIWaltModel(apiKey: string, fetcher: typeof fetch = fe
   return {
     mode: 'live',
     id: openAIWaltModelId,
-    async interpret(request, vocabulary, signal) {
+    async interpret(request, _vocabulary, signal) {
       if (request.length > maxWaltRequestLength) throw new OpenAIWaltError('input-budget');
       const context = {
         model: openAIWaltModelId, instructions, input: request,
@@ -232,12 +199,14 @@ export function createOpenAIWaltModel(apiKey: string, fetcher: typeof fetch = fe
         else if (reply.status === 'failed') outcome = 'provider-error';
         else if (isRefusal(reply)) outcome = 'refusal';
         else {
-          intent = responseIntent(reply, vocabulary, request);
+          intent = responseIntent(reply);
           if (intent === null) outcome = 'invalid-response';
         }
         policy?.onOutcome(outcome);
         return {
           intent, modelId, usage,
+          failure: outcome === 'completed' ? undefined
+            : outcome === 'invalid-response' ? 'schema-rejected' as const : 'provider-failure' as const,
           estimatedCostUsd: outcome === 'usage-unverified' ? null : estimatedCostUsd,
         };
       } catch (error) {
