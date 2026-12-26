@@ -1,6 +1,35 @@
 # Walt's reference catalog
 
-Walt's request workflow uses 12 manually adjudicated MusicBrainz recording identities. Staff Picks keeps the original 27-row Milestone 2 projection and its original confidence labels. The earlier 115-target experiment yielded two cross-edition agreements and missed the 80% target. This focused review adds evidence for known editions and does not estimate broader recall or accuracy. [Milestone 2 data report](catalog-data.md)
+Walt's request workflow uses 56 manually adjudicated MusicBrainz recording identities across seven artists. Staff Picks keeps the original 27-row Milestone 2 projection and its original confidence labels. The earlier 115-target experiment yielded two cross-edition agreements and missed the 80% target. This focused review adds evidence for selected editions and leaves broader recall and accuracy unmeasured. [Milestone 2 data report](catalog-data.md)
+
+## Milestone 3B additions
+
+Review the primary and alternate track listings side by side. Accept a title when normalized title, credited artist and recording MBID agree across both editions. Compare track position where both tracklists are available. For *Southeastern*, the archived pilot gives title and recording MBID for five tracks on the alternate edition, so only those five enter the reference catalog. For the expanded Buddy Guy reissue, compare the original ten slots and omit the two bonus tracks. The release pages confirm identity within MusicBrainz. They do not establish independent fingerprint or mastering agreement.
+
+| Artist and release | Accepted | Studio | Version unknown | Evidence |
+| --- | ---: | ---: | ---: | --- |
+| Lynyrd Skynyrd, *Second Helping* | 8 | 7 | 1 | [1987 CD](https://musicbrainz.org/release/d8782628-0d8b-4df0-96b4-3a3cb277977e) · [2009 release](https://musicbrainz.org/release/c3f3b67a-ef8f-4ee1-aa7a-4cf1a723cffe) |
+| The Band, *Music From Big Pink* | 11 | 2 | 9 | [1989 CD](https://musicbrainz.org/release/bda0dff7-e959-3057-a7ab-b0846c25ab2b) · [2018 CD](https://musicbrainz.org/release/88739fcb-b0d3-4666-b450-d2044602863f) |
+| Jason Isbell, *Southeastern* | 5 | 5 | 0 | [2013 CD](https://musicbrainz.org/release/8a3be0f3-c237-4e0d-bdba-f82b3329a974) · [2013 vinyl, saved pilot](https://musicbrainz.org/release/68687279-e748-4ee8-8f3d-e940462d8929) |
+| Buddy Guy, *Damn Right, I’ve Got the Blues* | 9 | 2 | 7 | [1991 CD](https://musicbrainz.org/release/faaecb22-8efe-4341-8183-988ed1bd4548) · [2005 CD](https://musicbrainz.org/release/0fdfb426-c2f4-41b0-adc9-04c52f897d4a) |
+| Pearl Jam, *Dark Matter* | 11 | 0 | 11 | [2024 digibook CD](https://musicbrainz.org/release/6e79a063-d987-412c-b554-5f32056b5c8a) · [alternate CD listing](https://musicbrainz.org/release/d5a7920e-963d-4643-a721-e8b2e0a5aaa2) |
+
+Each new row records the primary edition track position, title, recording MBID, displayed duration, and named studio when the selected track has an explicit recording-place credit. The application uses edition dates and whole-second durations from these listings. Historical tempo, key and instrument evidence comes from the frozen projection only when the recording MBID agrees. Although Pearl Jam describes *Dark Matter* as a studio album, the inspected MusicBrainz entries lack track-linked studio evidence. Its eleven tracks therefore retain unknown versions. [Adjudication manifest](../src/walt/reference-editions.json) · [Pearl Jam album announcement](https://pearljam.com/news/new-album-dark-matter-out-april-19-2024/)
+
+The original Buddy Guy slot for “Mustang Sally” pointed to different recording IDs in the [1991 CD](https://musicbrainz.org/recording/97f92f44-f699-4622-9ee6-450beecb6be1) and the [2005 CD](https://musicbrainz.org/recording/726a6c8c-5908-429b-ac5b-85cf5649cdc9). Both IDs remain outside Walt's catalog. The three Dire Straits ambiguity cases from Milestone 2 also remain outside the catalog.
+
+One paced exact MusicBrainz API release lookup on December 26, 2026 returned HTTP 503 with a one-second `Retry-After`. The batch stopped there. One subsequent public release-page request returned a browser-verification page. Adjudication used indexed copies of the public release pages and the saved pilot without automating that verification or resuming the API batch. The 50–100 reference-size target is met at its lower end. Verified live material still comes from a single concert and there are no verified remaster entries. [MusicBrainz service limits](https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting)
+
+| Combined field coverage | Count |
+| --- | ---: |
+| Two MusicBrainz editions, recording ID, artist, title and duration | 56/56 |
+| Track-linked studio evidence | 16/56 |
+| Performance-linked live evidence | 10/56 |
+| Unknown version | 30/56 |
+| Historical estimated tempo and key | 25/56 each |
+| Instrument credits | 22/56 |
+
+## Milestone 3A starting set
 
 For Dire Straits, compare the saved pilot and follow-up checkpoints for two original *Brothers in Arms* editions. Each of the two selected titles resolves to the same recording MBID on both editions. Both recording versions remain unknown. Omit the three conflicting titles and retain the pilot's quarantine. [Original edition](https://musicbrainz.org/release/0ab9aaef-5fa3-48f6-b109-a596d1114ac9) · [Alternate edition](https://musicbrainz.org/release/42147fee-c976-45ab-bff6-70f603221eb2)
 
@@ -21,4 +50,4 @@ For B.B. King, use the two saved release identifiers and fetch each release by I
 | You Done Lost Your Good Thing Now | 555e061f-e281-4e64-962b-2f6948953f8a | Live, Regal track 9 |
 | Help the Poor | 20963dcb-4c15-4228-b8bc-2dd5b822a116 | Live, Regal track 10 |
 
-All 12 have a duration and CC0 metadata. The seven previously reviewed entries have attributed historical AcousticBrainz estimates. The five new entries carry null tempo, key and instrument values. There are no verified studio, remaster or recent entries. The concentrated catalog is suitable for exercising exact constraints and abstention with real evidence. Broader stylistic coverage and the 50–100 target remain open. Synthetic records for deliberately met or broken constraints belong exclusively to the evaluation suite. [MusicBrainz core license](https://musicbrainz.org/doc/About/Data_License) · [AcousticBrainz](https://musicbrainz.org/doc/AcousticBrainz)
+All 12 starting entries have a duration and CC0 metadata. Seven retain attributed historical AcousticBrainz estimates. Walt's full reference catalog contains core MusicBrainz data and existing estimates with source identifiers. Test fixtures contain deliberately met or broken constraints and belong exclusively to the evaluation suite. [MusicBrainz core license](https://musicbrainz.org/doc/About/Data_License) · [AcousticBrainz](https://musicbrainz.org/doc/AcousticBrainz)

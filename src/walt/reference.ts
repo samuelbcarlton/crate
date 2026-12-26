@@ -1,5 +1,6 @@
 import frozen from '../intelligence/catalog.json' with { type: 'json' };
 import type { CatalogRecording, Evidence } from '../intelligence/contracts.ts';
+import editionPairs from './reference-editions.json' with { type: 'json' };
 
 const regalEdition = '4c884d96-8e0e-34cf-8f75-b6db47687d5f';
 const regalAlternate = '0364504e-544d-43c1-ae8b-8d905a48c0d6';
@@ -46,9 +47,32 @@ export const referenceCatalog: readonly CatalogRecording[] = [
       relatedArtistIds: null, relatedRecordingIds: null,
     };
   }),
+  ...editionPairs.flatMap((edition) => edition.tracks.map((track): CatalogRecording => {
+    const prior = byId.get(track.id);
+    const source = edition.primaryEdition;
+    return {
+      id: track.id,
+      confidence: 'corroborated',
+      title: assertion(track.title, source),
+      artist: assertion(edition.artist, source),
+      artistId: assertion(edition.artistId, edition.artistId),
+      release: assertion(edition.release, source),
+      editionId: assertion(source, source),
+      year: assertion(edition.year, source),
+      version: track.studio === null ? null : assertion('studio', track.id),
+      durationMs: assertion(track.durationMs, source),
+      bpm: prior?.bpm ?? null,
+      key: prior?.key ?? null,
+      instruments: prior?.instruments ?? null,
+      relatedArtistIds: null,
+      relatedRecordingIds: null,
+    };
+  })),
 ];
 
 export const referenceIdentityEvidence: Readonly<Record<string, readonly string[]>> = Object.fromEntries([
   ...direStraitsIds.map((id) => [id, [brothersEdition, brothersAlternate]]),
   ...regalTracks.map(([id]) => [id, [regalEdition, regalAlternate]]),
+  ...editionPairs.flatMap(({ primaryEdition, alternateEdition, tracks }) =>
+    tracks.map(({ id }) => [id, [primaryEdition, alternateEdition]])),
 ]);
