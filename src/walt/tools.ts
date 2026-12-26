@@ -1,3 +1,4 @@
+import { savedPreferenceReasons, type WaltPreferenceSignals } from '../library/preference-signals.ts';
 import type { WaltInput, WaltOutput } from '../intelligence/agent-tools.ts';
 import type { CatalogRecording, RankedRecording, RankRequest } from '../intelligence/contracts.ts';
 import { buildCollection, rankCatalog } from '../intelligence/rank.ts';
@@ -30,12 +31,18 @@ export function uniqueWaltCatalog(source: readonly CatalogRecording[]): Readonly
 
 export function searchWaltCatalog(
   catalog: ReadonlyMap<string, CatalogRecording>, intent: WaltIntent, args: WaltInput<'search_catalog'>,
+  signals?: WaltPreferenceSignals,
 ): WaltOutput<'search_catalog'> {
   const preferred = (row: CatalogRecording) => Number(intent.artistIds.includes(row.artistId?.value ?? ''))
     + Number(row.instruments?.value.some((instrument) => intent.instruments.includes(normalizeTerm(instrument))) ?? false);
+  const fitting = (row: CatalogRecording) => Number(intent.durationLimitMs === null
+    || row.durationMs !== null && row.durationMs.value <= intent.durationLimitMs);
+  const context = (row: CatalogRecording) => signals
+    ? savedPreferenceReasons(row, intent, signals).reduce((sum, { weight }) => sum + weight, 0) : 0;
   const matches = [...catalog.values()]
     .filter((recording) => matchesWaltIntent(recording, intent))
-    .sort((left, right) => preferred(right) - preferred(left) || left.id.localeCompare(right.id, 'en'))
+    .sort((left, right) => fitting(right) - fitting(left) || preferred(right) - preferred(left)
+      || context(right) - context(left) || left.id.localeCompare(right.id, 'en'))
     .slice(0, args.limit)
     .map((recording) => ({
       id: recording.id, title: recording.title.value, artist: recording.artist.value, release: recording.release.value,

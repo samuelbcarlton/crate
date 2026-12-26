@@ -1,3 +1,4 @@
+import type { WaltPreferenceSignals } from '../library/preference-signals.ts';
 import type { SafeWaltTrace, WaltToolName } from '../intelligence/agent-tools.ts';
 import type { CatalogRecording, RankedRecording, Version } from '../intelligence/contracts.ts';
 
@@ -94,6 +95,7 @@ export type WaltToolInterceptor = (
 export type WaltRunOptions = Readonly<{
   catalog: readonly CatalogRecording[];
   model?: WaltModel;
+  preferenceSignals?: WaltPreferenceSignals;
   runId?: string;
   limits?: Partial<WaltExecutionLimits>;
   invokeTool?: WaltToolInterceptor;
