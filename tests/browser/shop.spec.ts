@@ -264,7 +264,8 @@ test('Walt reviews a reference proposal, shows the browser trace, and saves afte
   await expect(saved).toBeVisible();
   await expect(saved.getByRole('link', { name: 'Open in Checkout' })).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Execution inspector' }).click();
+  await page.getByRole('button', { name: 'Collection review', exact: true }).click();
+  await review.getByRole('button', { name: 'Inspect this run' }).click();
   const inspector = page.getByRole('region', { name: 'Execution inspector' });
   await expect(inspector.getByText('Browser run with a deterministic adapter.')).toBeVisible();
   await expect(inspector.getByText('validate_collection', { exact: true })).toBeVisible();
@@ -276,11 +277,10 @@ test('Walt reviews a reference proposal, shows the browser trace, and saves afte
   const scan = await new AxeBuilder({ page }).include('.walt-request').analyze();
   expect(scan.violations).toEqual([]);
   if (portfolioDir) {
-    await inspector.scrollIntoViewIfNeeded();
-    await page.screenshot({ path: join(portfolioDir, 'crate-execution-inspector.png'), animations: 'disabled', fullPage: true });
+    await inspector.screenshot({ path: join(portfolioDir, 'crate-execution-inspector.png'), animations: 'disabled' });
   }
 
-  await page.getByRole('button', { name: 'Collection review' }).click();
+  await inspector.getByRole('button', { name: 'Back to collection review', exact: true }).click();
   await review.getByRole('button', { name: 'Approve and save in this browser' }).click();
   await expect(page.getByText('Approved collection saved in this browser.')).toBeVisible();
   await expect(review.getByRole('button', { name: 'Approve and save in this browser' })).toBeDisabled();

@@ -6,6 +6,8 @@ The Counter runs the shared deterministic intent, validation, search, ranking an
 
 The live OpenAI adapter, local trial harness, historical server-side approval primitives, frozen benchmark, held-out reference tests and sanitized historical report remain in the repository. The site imports the deterministic workflow. The live provider code and private operator files are outside the deployed artifact. The historical signed continuation describes the earlier protected server path. The portfolio version uses in-memory state and needs no signing secret.
 
+To inspect the production artifact locally, run `npm run build` and `npm start`, then open `http://127.0.0.1:3000/`. The preview binds to loopback. The app supports modern browsers on HTTPS and loopback.
+
 ## Recruiter walkthrough
 
 1. Open the Counter and choose **Use sample request**, then **Run request**.

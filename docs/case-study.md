@@ -57,6 +57,10 @@ The third column is a historical live measurement. The fourth is offline and dem
 
 The 56-record catalog and existing deterministic rules are small enough to execute on the device. Keeping one engine preserves the evaluation path and the interactive demo without duplicating ranking logic. Static hosting removes server execution and model spending from the anonymous path. The tradeoff is device-local storage, a constrained grammar, and no live interpretation in the demo. A refresh clears pending clarification and approval state.
 
+## Verification
+
+The final build passed ESLint, strict TypeScript, 152 automated checks and 42 Playwright checks across desktop Chrome and tablet and mobile Chromium profiles. The anonymous static test completes clarification, evidence inspection, approval, persistence and ordered export without a Walt network request or cookie. It checks keyboard navigation and reduced-motion behavior. The built demo returns 404 for Walt API requests. [Portfolio screenshots](portfolio/README.md)
+
 ## What I would measure next
 
 The host currently limits successful language to what it can verify. A future live evaluation should separate candidate accuracy, host acceptance and clarification quality, using held-out requests and the same constrained tool interface. A separate blind listener study would test musical usefulness. Public deployment, new provider experiments and broader catalog scope are independent decisions. [Release decision](release-readiness.md) · [Future roadmap](future-roadmap.md)

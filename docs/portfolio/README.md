@@ -2,7 +2,7 @@
 
 [Project case study](../case-study.md) · [Walkthrough](../public-demo.md) · [Engineering validation](../release-readiness.md)
 
-The screenshots show the actual deterministic portfolio build with its bundled reference catalog and a sample request. They contain no private listening information, operator output, credentials or external artwork. Review before posting on a public site.
+The screenshots show the actual deterministic portfolio build with its bundled reference catalog and a sample request. They contain no private listening information, operator output, credentials or external artwork. Review before posting on a public site. To recapture the set from a built export, run `CRATE_PORTFOLIO_SCREENSHOTS=docs/portfolio/screenshots npm run test:browser -- --project=desktop --grep "shop hero|Walt reviews"`.
 
 | Screenshot | Suggested alt text |
 | --- | --- |
