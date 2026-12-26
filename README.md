@@ -44,3 +44,7 @@ See [Milestone 1 implementation notes](docs/milestone-1.md) for the integration.
 ## Music intelligence
 
 Open Staff Picks in the protected preview to inspect the independent catalog and build a local draft. Use the [catalog evaluation](docs/catalog-data.md) for reproduction and measured coverage, the [architecture](docs/intelligence-architecture.md) for storage and licensing boundaries, and the [Walt evaluation plan](docs/agent-evaluation.md) for future agent work. Run `node scripts/catalog/examples.mjs` to print the five example collections with evidence and ordered recording IDs.
+
+### Agentic Walt foundation
+
+At the Counter, submit a collection request, review Walt's evidence, and approve a browser-local save. The Execution Inspector shows validated intent, tool attempts and outcomes. This preview runs the deterministic mock adapter. See the [architecture and secure live-trial setup](docs/walt-architecture.md), [reference catalog](docs/walt-reference.md) and [evaluation results](docs/walt-evaluation.md).
