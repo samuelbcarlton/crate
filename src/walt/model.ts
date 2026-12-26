@@ -114,7 +114,7 @@ function splitExclusions(text: string): { positive: string; negative: readonly s
   for (const [index, marker] of constrained.entries()) {
     const start = (marker.index ?? 0) + marker[0].length;
     const remaining = text.slice(start, constrained[index + 1]?.index ?? text.length);
-    const stop = /[;]|\b(?:with|prefer|include|total|each|between|under|above|over|at most|up to)\b/.exec(remaining)?.index ?? remaining.length;
+    const stop = /[;]|\b(?:with|prefer|include|only|verified|total|each|between|under|above|over|at most|up to)\b/.exec(remaining)?.index ?? remaining.length;
     positive.push(remaining.slice(stop));
     negative.push(remaining.slice(0, stop));
   }

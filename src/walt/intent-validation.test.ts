@@ -77,6 +77,15 @@ test('host duration clarification supersedes a schema-valid guess and retains ve
   assert.equal(total.intent.trackDurationMs, null);
 });
 
+test('a positive version qualifier after an exclusion does not become a version exclusion', async () => {
+  const request = 'Make a set; skip Amber, only live recordings';
+  const candidate = await mockWaltModel.interpret(request, synthetic, new AbortController().signal);
+  const result = validateWaltCandidate(request, candidate.intent, synthetic);
+  assert.ok(!('code' in result));
+  assert.deepEqual(result.intent.versions, ['live']);
+  assert.deepEqual(result.intent.excludedRecordingIds, ['synthetic:amber']);
+});
+
 test('there is no clarification for unsupported operations, contradictory filters or conflicting scope markers', () => {
   const attempts = [
     ['Export a playlist under 4 minutes to Spotify', 'host-policy-rejected'],
