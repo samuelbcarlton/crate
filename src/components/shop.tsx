@@ -91,7 +91,7 @@ function ShopFront({ headingRef, paused, togglePause }: {
         <div className="scene-glow" aria-hidden="true" />
         <div className="scene-content">
           <p className="eyebrow scene-eyebrow"><span /> Independent record shop <span className="scene-year">Est. 1984</span></p>
-          <h1 id="area-title" ref={headingRef} tabIndex={-1}>There’s always<br />another record.</h1>
+          <h1 id="area-title" ref={headingRef} tabIndex={-1}>There’s always <br />another record.</h1>
           <p>Flip through the bins, compare a couple of takes, and leave with a collection of your own.</p>
           <a className="button button-brass" href="#crates">Browse the crates <ShopIcon name="arrow" size={19} /></a>
         </div>
