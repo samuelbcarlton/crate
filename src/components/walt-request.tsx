@@ -211,7 +211,7 @@ export function WaltRequest({ state, dispatch, commitApproval, onOpenCollection 
             <ol>
               {proposal.items.map(({ recording, reasons }) => (
                 <li key={recording.id}>
-                  <strong>{recording.title.value}</strong> · {recording.artist.value}
+                  <strong>{recording.title.value}</strong> · <span>{recording.artist.value}</span>
                   <p>{reasons.join(' · ')}</p>
                   <ReferenceEvidence recording={recording} />
                 </li>

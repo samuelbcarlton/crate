@@ -244,7 +244,7 @@ test('Walt reviews a real proposal, shows the mock trace, and saves after approv
   await expect(inspector.getByText('11 min 28 sec (688506 ms)', { exact: true })).toBeVisible();
   const step = inspector.locator('summary').filter({ hasText: 'validate_collection' });
   await step.click();
-  await expect(inspector.getByText('Recording count', { exact: true })).toBeVisible();
+  await expect(step.locator('..').getByText('Recording count', { exact: true })).toBeVisible();
   const scan = await new AxeBuilder({ page }).include('.walt-request').analyze();
   expect(scan.violations).toEqual([]);
 
@@ -328,15 +328,15 @@ test('reference Crates and Booth feed opt-in Walt recommendations and editable C
 
   await navigation(page).getByRole('link', { name: 'Counter' }).click();
   await page.getByText('Walt preferences', { exact: true }).click();
-  await page.getByLabel('Preferred artist', { exact: true }).selectOption({ label: 'B.B. King' });
-  await page.getByLabel('Preferred instrument', { exact: true }).selectOption('piano');
-  await page.getByRole('checkbox', { name: 'Include my comparison choices' }).check();
+  await page.getByRole('combobox', { name: 'Preferred artist', exact: true }).selectOption({ label: 'B.B. King' });
+  await page.getByRole('combobox', { name: 'Preferred instrument', exact: true }).selectOption('piano');
+  await page.getByRole('checkbox', { name: 'Include my comparison choices' }).click();
   await expect(page.getByRole('checkbox', { name: 'Include my comparison choices' })).toBeChecked();
   await page.reload();
   await page.getByText('Walt preferences', { exact: true }).click();
-  await expect(page.getByLabel('Preferred artist', { exact: true })).toHaveValue('dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3');
+  await expect(page.getByRole('combobox', { name: 'Preferred artist', exact: true })).toHaveValue('dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3');
   await expect(page.getByRole('checkbox', { name: 'Include my comparison choices' })).toBeChecked();
-  await expect(page.getByLabel('Preferred instrument', { exact: true })).toHaveValue('piano');
+  await expect(page.getByRole('combobox', { name: 'Preferred instrument', exact: true })).toHaveValue('piano');
 
   const optIn = page.getByRole('checkbox', { name: 'Use saved preferences for this request' });
   await expect(optIn).not.toBeChecked();
