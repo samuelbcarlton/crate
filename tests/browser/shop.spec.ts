@@ -234,7 +234,7 @@ test('Walt reviews a real proposal, shows the mock trace, and saves after approv
 
 test('Walt abstains on impossible constraints and blocks foreign-origin approval', async ({ page, request, baseURL }) => {
   await page.goto('/#counter');
-  const studio = await request.post('/api/walt', {
+  const studio = await page.request.post('/api/walt', {
     headers: { origin: baseURL! },
     data: { action: 'run', request: 'Build a verified studio collection' },
   });
