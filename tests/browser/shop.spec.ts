@@ -184,3 +184,24 @@ test('drafts, comparison and ordered downloads survive the shop journey', async 
   await navigation(page).getByRole('link', { name: 'Listening Booth' }).click();
   await expect(page.getByText('0 saved comparisons', { exact: true })).toBeVisible();
 });
+
+test('the independent catalog builds evidence-backed collections and saves separate drafts', async ({ page }) => {
+  await page.goto('/#staff-picks');
+  const catalog = page.getByRole('region', { name: 'Independent catalog' });
+  await expect(catalog).toBeVisible();
+  await catalog.getByRole('button', { name: 'Short set · 18 minutes' }).click();
+  await expect(catalog.getByRole('heading', { name: 'Short set · 18 minutes' })).toBeVisible();
+  await catalog.getByRole('button', { name: 'Save independent draft' }).click();
+  await expect(catalog.getByText('Saved in this browser.')).toBeVisible();
+  await catalog.getByRole('button', { name: 'Under 100 estimated BPM' }).click();
+  await expect(catalog.getByText(/Estimated tempo in range/).first()).toBeVisible();
+  await catalog.getByRole('button', { name: 'Save independent draft' }).click();
+  await page.reload();
+  await expect(catalog.getByText('Saved independent drafts (2)')).toBeVisible();
+  await catalog.getByLabel('Recording version').selectOption('live');
+  await catalog.getByRole('button', { name: 'Build independent collection' }).click();
+  await expect(catalog.getByText('Requested version: live').first()).toBeVisible();
+  await catalog.getByLabel('Recording version').selectOption('remaster');
+  await catalog.getByRole('button', { name: 'Build independent collection' }).click();
+  await expect(catalog.getByText('No catalog entries meet the known constraints.')).toBeVisible();
+});

@@ -40,3 +40,7 @@ npm run test:browser
 ```
 
 See [Milestone 1 implementation notes](docs/milestone-1.md) for the integration. [After Hours art and asset provenance](docs/pixel-art-direction.md) and [Spotify playback feasibility](docs/spotify-playback.md) cover the revised lounge and the future listening options.
+
+## Music intelligence
+
+Open Staff Picks in the protected preview to inspect the independent catalog and build a local draft. Use the [catalog evaluation](docs/catalog-data.md) for reproduction and measured coverage, the [architecture](docs/intelligence-architecture.md) for storage and licensing boundaries, and the [Walt evaluation plan](docs/agent-evaluation.md) for future agent work. Run `node scripts/catalog/examples.mjs` to print the five example collections with evidence and ordered recording IDs.

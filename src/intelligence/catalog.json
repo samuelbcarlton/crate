@@ -1,0 +1,2496 @@
+[
+  {
+    "id": "00e80381-2362-485c-aa47-942ff63f0ac0",
+    "confidence": "corroborated",
+    "title": {
+      "value": "Brothers in Arms",
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Dire Straits",
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "614e3804-7d34-41ba-857f-811bad7c2b7a",
+      "provider": "MusicBrainz",
+      "sourceId": "614e3804-7d34-41ba-857f-811bad7c2b7a",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Brothers in Arms",
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1985,
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 419426,
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 79.194,
+      "provider": "AcousticBrainz",
+      "sourceId": "00e80381-2362-485c-aa47-942ff63f0ac0",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "G# minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "00e80381-2362-485c-aa47-942ff63f0ac0",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass guitar",
+        "drums (drum set)",
+        "guitar",
+        "keyboard"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "00e80381-2362-485c-aa47-942ff63f0ac0",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "026b0e66-b793-4798-812a-83d50e9c168a",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "There Is Something on Your Mind",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Buddy Guy",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "provider": "MusicBrainz",
+      "sourceId": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Damn Right, I’ve Got the Blues",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 287066,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 162.72,
+      "provider": "AcousticBrainz",
+      "sourceId": "026b0e66-b793-4798-812a-83d50e9c168a",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "F minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "026b0e66-b793-4798-812a-83d50e9c168a",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass guitar",
+        "drums (drum set)",
+        "electric guitar",
+        "guitar",
+        "organ",
+        "piano",
+        "saxophone",
+        "trombone",
+        "trumpet"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "026b0e66-b793-4798-812a-83d50e9c168a",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "033c8981-ed78-431d-aadd-729d03817dec",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "To Kingdom Come",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "The Band",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "provider": "MusicBrainz",
+      "sourceId": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Music From Big Pink",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "f7f64279-b192-4858-a222-e318ec67f455",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1982,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 202400,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 163.45,
+      "provider": "AcousticBrainz",
+      "sourceId": "033c8981-ed78-431d-aadd-729d03817dec",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "F minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "033c8981-ed78-431d-aadd-729d03817dec",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": null,
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "07f0ba2c-f37f-409d-9a76-217fee7fd072",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Elephant",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Jason Isbell",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "provider": "MusicBrainz",
+      "sourceId": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Southeastern",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 2013,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 217786,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 123.134,
+      "provider": "AcousticBrainz",
+      "sourceId": "07f0ba2c-f37f-409d-9a76-217fee7fd072",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "G major",
+      "provider": "AcousticBrainz",
+      "sourceId": "07f0ba2c-f37f-409d-9a76-217fee7fd072",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass",
+        "drums (drum set)",
+        "guitar",
+        "keyboard",
+        "mellotron",
+        "percussion"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "07f0ba2c-f37f-409d-9a76-217fee7fd072",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "0ae6cfd4-eed5-4a3c-9493-e2dcf48e7b5f",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "I Need You",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Lynyrd Skynyrd",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "provider": "MusicBrainz",
+      "sourceId": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Second Helping",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 414680,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 119.53,
+      "provider": "AcousticBrainz",
+      "sourceId": "0ae6cfd4-eed5-4a3c-9493-e2dcf48e7b5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "D minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "0ae6cfd4-eed5-4a3c-9493-e2dcf48e7b5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass",
+        "drums (drum set)",
+        "guitar"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "0ae6cfd4-eed5-4a3c-9493-e2dcf48e7b5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "14aa051a-051f-4faf-8a08-ed46dc32c65b",
+    "confidence": "corroborated",
+    "title": {
+      "value": "Walk of Life",
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Dire Straits",
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "614e3804-7d34-41ba-857f-811bad7c2b7a",
+      "provider": "MusicBrainz",
+      "sourceId": "614e3804-7d34-41ba-857f-811bad7c2b7a",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Brothers in Arms",
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1985,
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 250093,
+      "provider": "MusicBrainz",
+      "sourceId": "42147fee-c976-45ab-bff6-70f603221eb2",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 172.266,
+      "provider": "AcousticBrainz",
+      "sourceId": "14aa051a-051f-4faf-8a08-ed46dc32c65b",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "E major",
+      "provider": "AcousticBrainz",
+      "sourceId": "14aa051a-051f-4faf-8a08-ed46dc32c65b",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass guitar",
+        "drums (drum set)",
+        "guitar",
+        "keyboard"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "14aa051a-051f-4faf-8a08-ed46dc32c65b",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "15fb7b37-bde3-46cb-9bb9-6b96b68fce9e",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Please Love Me",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "B.B. King",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "provider": "MusicBrainz",
+      "sourceId": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Live at the Regal",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1965,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": {
+      "value": "live",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "durationMs": {
+      "value": 181000,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 83.405,
+      "provider": "AcousticBrainz",
+      "sourceId": "15fb7b37-bde3-46cb-9bb9-6b96b68fce9e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "D# major",
+      "provider": "AcousticBrainz",
+      "sourceId": "15fb7b37-bde3-46cb-9bb9-6b96b68fce9e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "drums (drum set)",
+        "electric bass guitar",
+        "guitar",
+        "piano",
+        "tenor saxophone",
+        "trumpet"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "15fb7b37-bde3-46cb-9bb9-6b96b68fce9e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "18cfa4b0-61a1-4a11-a121-3df3cadeee52",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "It's My Own Fault",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "B.B. King",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "provider": "MusicBrainz",
+      "sourceId": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Live at the Regal",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1965,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": {
+      "value": "live",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "durationMs": {
+      "value": 189333,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 106.005,
+      "provider": "AcousticBrainz",
+      "sourceId": "18cfa4b0-61a1-4a11-a121-3df3cadeee52",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "C# major",
+      "provider": "AcousticBrainz",
+      "sourceId": "18cfa4b0-61a1-4a11-a121-3df3cadeee52",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "drums (drum set)",
+        "electric bass guitar",
+        "guitar",
+        "piano",
+        "tenor saxophone",
+        "trumpet"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "18cfa4b0-61a1-4a11-a121-3df3cadeee52",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "1bc3eb53-4236-45a8-bd22-5002e2987380",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Damn Right, I've Got the Blues",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Buddy Guy",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "provider": "MusicBrainz",
+      "sourceId": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Damn Right, I’ve Got the Blues",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 271000,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 98.234,
+      "provider": "AcousticBrainz",
+      "sourceId": "1bc3eb53-4236-45a8-bd22-5002e2987380",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "D minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "1bc3eb53-4236-45a8-bd22-5002e2987380",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass guitar",
+        "drums (drum set)",
+        "electric guitar",
+        "guitar",
+        "piano"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "1bc3eb53-4236-45a8-bd22-5002e2987380",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "22db3d58-8359-4e9b-92ac-6f925fa44754",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Don't Ask Me No Questions",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Lynyrd Skynyrd",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "provider": "MusicBrainz",
+      "sourceId": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Second Helping",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 205786,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 130.056,
+      "provider": "AcousticBrainz",
+      "sourceId": "22db3d58-8359-4e9b-92ac-6f925fa44754",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "F minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "22db3d58-8359-4e9b-92ac-6f925fa44754",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "guitar",
+        "horn"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "22db3d58-8359-4e9b-92ac-6f925fa44754",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "2747a721-470c-4788-970c-2e07535bdcb0",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Where Is the Next One Coming From?",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Buddy Guy",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "provider": "MusicBrainz",
+      "sourceId": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Damn Right, I’ve Got the Blues",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 277000,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 82.912,
+      "provider": "AcousticBrainz",
+      "sourceId": "2747a721-470c-4788-970c-2e07535bdcb0",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "F minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "2747a721-470c-4788-970c-2e07535bdcb0",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass guitar",
+        "drums (drum set)",
+        "electric guitar",
+        "guitar",
+        "piano",
+        "saxophone",
+        "trombone",
+        "trumpet"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "2747a721-470c-4788-970c-2e07535bdcb0",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "2b2f23a7-3ee0-4fc0-991c-c0e327ffbb1e",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Sweet Home Alabama",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Lynyrd Skynyrd",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "provider": "MusicBrainz",
+      "sourceId": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Second Helping",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 283973,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 97.732,
+      "provider": "AcousticBrainz",
+      "sourceId": "2b2f23a7-3ee0-4fc0-991c-c0e327ffbb1e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "F minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "2b2f23a7-3ee0-4fc0-991c-c0e327ffbb1e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "drums (drum set)",
+        "electric bass guitar",
+        "electric guitar",
+        "keyboard"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "2b2f23a7-3ee0-4fc0-991c-c0e327ffbb1e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "31c9d3d9-a35a-4a17-9cfe-0c113b49a83e",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "The Weight",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "The Band",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "provider": "MusicBrainz",
+      "sourceId": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Music From Big Pink",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "f7f64279-b192-4858-a222-e318ec67f455",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1982,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 275226,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 143.807,
+      "provider": "AcousticBrainz",
+      "sourceId": "31c9d3d9-a35a-4a17-9cfe-0c113b49a83e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "F minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "31c9d3d9-a35a-4a17-9cfe-0c113b49a83e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "acoustic guitar",
+        "bass guitar",
+        "drums (drum set)",
+        "piano"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "31c9d3d9-a35a-4a17-9cfe-0c113b49a83e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "3c82a9db-9c99-4787-bca6-6551ec01b6b1",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Sweet Little Angel",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "B.B. King",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "provider": "MusicBrainz",
+      "sourceId": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Live at the Regal",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1965,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": {
+      "value": "live",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "durationMs": {
+      "value": 249640,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 100.437,
+      "provider": "AcousticBrainz",
+      "sourceId": "3c82a9db-9c99-4787-bca6-6551ec01b6b1",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "C# major",
+      "provider": "AcousticBrainz",
+      "sourceId": "3c82a9db-9c99-4787-bca6-6551ec01b6b1",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "drums (drum set)",
+        "electric bass guitar",
+        "guitar",
+        "piano",
+        "tenor saxophone",
+        "trumpet"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "3c82a9db-9c99-4787-bca6-6551ec01b6b1",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "4c5611a3-f7be-4811-a7e5-6cdfe50ffee7",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Cover Me Up",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Jason Isbell",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "provider": "MusicBrainz",
+      "sourceId": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Southeastern",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 2013,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 291973,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 129.662,
+      "provider": "AcousticBrainz",
+      "sourceId": "4c5611a3-f7be-4811-a7e5-6cdfe50ffee7",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "D# major",
+      "provider": "AcousticBrainz",
+      "sourceId": "4c5611a3-f7be-4811-a7e5-6cdfe50ffee7",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass",
+        "drums (drum set)",
+        "guitar",
+        "keyboard",
+        "mellotron",
+        "percussion"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "4c5611a3-f7be-4811-a7e5-6cdfe50ffee7",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "590f69c9-c8dd-4d19-9b61-51906457f7b6",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Traveling Alone",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Jason Isbell",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "provider": "MusicBrainz",
+      "sourceId": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Southeastern",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 2013,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 267693,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 128.07,
+      "provider": "AcousticBrainz",
+      "sourceId": "590f69c9-c8dd-4d19-9b61-51906457f7b6",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "D major",
+      "provider": "AcousticBrainz",
+      "sourceId": "590f69c9-c8dd-4d19-9b61-51906457f7b6",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass",
+        "drums (drum set)",
+        "fiddle",
+        "guitar",
+        "keyboard",
+        "mellotron",
+        "percussion"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "590f69c9-c8dd-4d19-9b61-51906457f7b6",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "5a64f065-aad9-4bb4-8185-039ad2d889ef",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Caledonia Mission",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "The Band",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "provider": "MusicBrainz",
+      "sourceId": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Music From Big Pink",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "f7f64279-b192-4858-a222-e318ec67f455",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1982,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 179000,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 122.795,
+      "provider": "AcousticBrainz",
+      "sourceId": "5a64f065-aad9-4bb4-8185-039ad2d889ef",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "F minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "5a64f065-aad9-4bb4-8185-039ad2d889ef",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": null,
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "643d24f5-a8f5-408a-9d7a-779501a6c716",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Workin' for MCA",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Lynyrd Skynyrd",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "provider": "MusicBrainz",
+      "sourceId": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Second Helping",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 287133,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 172.265,
+      "provider": "AcousticBrainz",
+      "sourceId": "643d24f5-a8f5-408a-9d7a-779501a6c716",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "A# minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "643d24f5-a8f5-408a-9d7a-779501a6c716",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass guitar",
+        "drums (drum set)",
+        "guitar",
+        "keyboard"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "643d24f5-a8f5-408a-9d7a-779501a6c716",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "817608d4-0012-4acb-b917-d4d50fa6d131",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Flying Over Water",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Jason Isbell",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "provider": "MusicBrainz",
+      "sourceId": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Southeastern",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 2013,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 238480,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 155.19,
+      "provider": "AcousticBrainz",
+      "sourceId": "817608d4-0012-4acb-b917-d4d50fa6d131",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "A major",
+      "provider": "AcousticBrainz",
+      "sourceId": "817608d4-0012-4acb-b917-d4d50fa6d131",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass",
+        "drums (drum set)",
+        "guitar",
+        "keyboard",
+        "mellotron",
+        "percussion"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "817608d4-0012-4acb-b917-d4d50fa6d131",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "865d01f9-4810-4543-83a4-eda236c1481a",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "How Blue Can You Get?",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "B.B. King",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "provider": "MusicBrainz",
+      "sourceId": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Live at the Regal",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1965,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": {
+      "value": "live",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "durationMs": {
+      "value": 214960,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 104.283,
+      "provider": "AcousticBrainz",
+      "sourceId": "865d01f9-4810-4543-83a4-eda236c1481a",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "G major",
+      "provider": "AcousticBrainz",
+      "sourceId": "865d01f9-4810-4543-83a4-eda236c1481a",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "drums (drum set)",
+        "electric bass guitar",
+        "guitar",
+        "piano",
+        "tenor saxophone",
+        "trumpet"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "865d01f9-4810-4543-83a4-eda236c1481a",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "8c920de2-6d28-4193-a9e3-16e16c52f849",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Five Long Years",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Buddy Guy",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "provider": "MusicBrainz",
+      "sourceId": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Damn Right, I’ve Got the Blues",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 506493,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 162.623,
+      "provider": "AcousticBrainz",
+      "sourceId": "8c920de2-6d28-4193-a9e3-16e16c52f849",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "F minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "8c920de2-6d28-4193-a9e3-16e16c52f849",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass guitar",
+        "drums (drum set)",
+        "electric guitar",
+        "guitar",
+        "organ",
+        "piano"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "8c920de2-6d28-4193-a9e3-16e16c52f849",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "97f92f44-f699-4622-9ee6-450beecb6be1",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Mustang Sally",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Buddy Guy",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "provider": "MusicBrainz",
+      "sourceId": "4336a134-d091-4e54-9967-c7c433db6d4e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Damn Right, I’ve Got the Blues",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 282400,
+      "provider": "MusicBrainz",
+      "sourceId": "22122a56-5537-466c-b1e6-c87ba80d34fe",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 107.553,
+      "provider": "AcousticBrainz",
+      "sourceId": "97f92f44-f699-4622-9ee6-450beecb6be1",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "C major",
+      "provider": "AcousticBrainz",
+      "sourceId": "97f92f44-f699-4622-9ee6-450beecb6be1",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass guitar",
+        "drums (drum set)",
+        "electric guitar",
+        "guitar",
+        "organ",
+        "saxophone",
+        "trombone",
+        "trumpet"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "97f92f44-f699-4622-9ee6-450beecb6be1",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "a2d35d15-2a13-44de-a397-87ca3602539f",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Tears of Rage",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "The Band",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "provider": "MusicBrainz",
+      "sourceId": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Music From Big Pink",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "f7f64279-b192-4858-a222-e318ec67f455",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1982,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 321800,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": null,
+    "key": null,
+    "instruments": null,
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "b8d52e27-a7c8-48ff-8981-717deff58afb",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "The Ballad of Curtis Loew",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Lynyrd Skynyrd",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "provider": "MusicBrainz",
+      "sourceId": "c544ed4d-2390-4442-a83e-1ea2883b09c8",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Second Helping",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1991,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 291773,
+      "provider": "MusicBrainz",
+      "sourceId": "8af28186-4b5f-307b-9f96-4b2e563ad9f4",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 147.017,
+      "provider": "AcousticBrainz",
+      "sourceId": "b8d52e27-a7c8-48ff-8981-717deff58afb",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "A# minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "b8d52e27-a7c8-48ff-8981-717deff58afb",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "acoustic guitar",
+        "drums (drum set)",
+        "electric bass guitar",
+        "electric guitar",
+        "keyboard",
+        "piano",
+        "slide guitar"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "b8d52e27-a7c8-48ff-8981-717deff58afb",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "be8ee467-1f4a-41a8-9891-84c488c43fbf",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Stockholm",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "Jason Isbell",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "provider": "MusicBrainz",
+      "sourceId": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Southeastern",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 2013,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 171000,
+      "provider": "MusicBrainz",
+      "sourceId": "68687279-e748-4ee8-8f3d-e940462d8929",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 129.476,
+      "provider": "AcousticBrainz",
+      "sourceId": "be8ee467-1f4a-41a8-9891-84c488c43fbf",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "A major",
+      "provider": "AcousticBrainz",
+      "sourceId": "be8ee467-1f4a-41a8-9891-84c488c43fbf",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "bass",
+        "drums (drum set)",
+        "guitar",
+        "keyboard",
+        "mellotron",
+        "percussion"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "be8ee467-1f4a-41a8-9891-84c488c43fbf",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-25",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "e87236ae-1a47-4646-b605-e5d6a7fe468e",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "Every Day I Have the Blues",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "B.B. King",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "provider": "MusicBrainz",
+      "sourceId": "dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Live at the Regal",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1965,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": {
+      "value": "live",
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "durationMs": {
+      "value": 189133,
+      "provider": "MusicBrainz",
+      "sourceId": "4c884d96-8e0e-34cf-8f75-b6db47687d5f",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 163.723,
+      "provider": "AcousticBrainz",
+      "sourceId": "e87236ae-1a47-4646-b605-e5d6a7fe468e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "A# major",
+      "provider": "AcousticBrainz",
+      "sourceId": "e87236ae-1a47-4646-b605-e5d6a7fe468e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": {
+      "value": [
+        "drums (drum set)",
+        "electric bass guitar",
+        "guitar",
+        "piano",
+        "tenor saxophone",
+        "trumpet"
+      ],
+      "provider": "MusicBrainz",
+      "sourceId": "e87236ae-1a47-4646-b605-e5d6a7fe468e",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  },
+  {
+    "id": "ed029f60-2196-4f65-a2be-3e991314100c",
+    "confidence": "edition-linked",
+    "title": {
+      "value": "In a Station",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artist": {
+      "value": "The Band",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "artistId": {
+      "value": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "provider": "MusicBrainz",
+      "sourceId": "8c90ad8c-9150-4c51-a1eb-342232e99d06",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "release": {
+      "value": "Music From Big Pink",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "editionId": {
+      "value": "f7f64279-b192-4858-a222-e318ec67f455",
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "year": {
+      "value": 1982,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "version": null,
+    "durationMs": {
+      "value": 214533,
+      "provider": "MusicBrainz",
+      "sourceId": "f7f64279-b192-4858-a222-e318ec67f455",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "catalog"
+    },
+    "bpm": {
+      "value": 138.948,
+      "provider": "AcousticBrainz",
+      "sourceId": "ed029f60-2196-4f65-a2be-3e991314100c",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "key": {
+      "value": "F minor",
+      "provider": "AcousticBrainz",
+      "sourceId": "ed029f60-2196-4f65-a2be-3e991314100c",
+      "license": "CC0-1.0",
+      "observedAt": "2026-12-26",
+      "kind": "estimate"
+    },
+    "instruments": null,
+    "relatedRecordingIds": null,
+    "relatedArtistIds": null
+  }
+]
