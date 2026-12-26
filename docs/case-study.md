@@ -1,5 +1,7 @@
 # Crate · From a music request to an approved collection
 
+[Open the public Crate demo](https://crate-after-hours.vercel.app/)
+
 I built Crate to make the path from “find me a few live takes” to a collection I could inspect, edit and export. The record lounge gives the workflow a clear place to start. The engineering problem was deciding which parts of a request a model could interpret and which decisions needed catalog evidence, deterministic code or explicit approval. I wanted to practice structured API integration, TypeScript domain design, evaluation and debugging on a workflow with visible consequences when an interpretation is wrong.
 
 ## A small catalog with visible evidence

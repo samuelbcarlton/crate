@@ -1,5 +1,11 @@
 # Release readiness
 
+## Public portfolio release
+
+[Crate After Hours](https://crate-after-hours.vercel.app/) serves the static demo from a dedicated Vercel Hobby project. The older server-backed previews remain on the separate authenticated project. The public release adds a favicon, canonical URL and social card using the existing lounge art. The app workflow is the approved Milestone 4 implementation.
+
+The production route is intended for anonymous browsing. User requests and approval stay in the browser. The OpenAI adapter and historical evaluation remain operator-only. [Static demo architecture](public-demo.md)
+
 ## Milestone 4 decision
 
 The static build removes the earlier public API exposure blocker. Walt executes the deterministic workflow in the browser. The live adapter and harness remain operator-only. The final artifact is available for review through an authenticated Vercel preview. Public hosting still requires explicit approval of that artifact and its destination. Use a static-only public deployment or a public alias whose protection settings leave older server-backed previews gated. Do not remove authentication across the existing preview project to publish this demo. [Static demo architecture and walkthrough](public-demo.md)
