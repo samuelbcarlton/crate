@@ -97,6 +97,9 @@ test('a comma-separated exclusion list survives duration clarification', async (
   assert.equal(pending.state, 'needs-clarification');
   assert.equal(pending.proposal, null);
   assert.deepEqual(pending.intent?.excludedArtistIds, ['synthetic:artist:juniper-bell', 'synthetic:artist:hollow-road']);
+  const unknown = await runWalt('Build a collection under 8 minutes; exclude Juniper Bell, Total', { catalog: syntheticCatalog });
+  assert.equal(unknown.diagnostic?.code, 'entity-unresolved');
+  assert.equal(unknown.proposal, null);
   const resumed = await runWalt(request, { catalog: syntheticCatalog, durationScope: 'recording' });
   assert.deepEqual(resumed.intent?.excludedArtistIds, pending.intent?.excludedArtistIds);
   assert.ok(resumed.proposal?.items.length);

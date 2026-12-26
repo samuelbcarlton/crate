@@ -124,10 +124,10 @@ function splitExclusions(text: string): { positive: string; negative: readonly s
     const start = (marker.index ?? 0) + marker[0].length;
     const remaining = text.slice(start, constrained[index + 1]?.index ?? text.length);
     // A comma can separate excluded names. Only a new clause may end the exclusion.
-    const stop = /;|,(?=\s*(?:(?:only|verified)\s+(?:studio|live|remaster)|prefer|include|at most|up to|total)\b)/
+    const stop = /;|,(?=\s*(?:only|verified)\s+(?:studio|live|remaster(?:ed)?)\s+(?:versions?|recordings?|tracks?|songs?)\b)/
       .exec(remaining)?.index ?? remaining.length;
     positive.push(remaining.slice(stop));
-    negative.push(remaining.slice(0, stop));
+    negative.push(...remaining.slice(0, stop).split(','));
   }
   return { positive: positive.join(' '), negative };
 }
