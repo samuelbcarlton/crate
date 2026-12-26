@@ -5,8 +5,27 @@ import { normalizeTerm } from './intent.ts';
 
 export const openAIWaltModelId = 'gpt-6.1-terra';
 const endpoint = 'https://api.openai.com/v1/responses';
+const tokenCountEndpoint = 'https://api.openai.com/v1/responses/input_tokens';
 const intentTool = 'interpret_collection_request';
 const maxResponseBytes = 65_536;
+const maxBodyBytes = 8192;
+export type OpenAITrialOutcome =
+  | 'completed' | 'refusal' | 'incomplete' | 'invalid-response' | 'input-budget'
+  | 'usage-unverified' | 'model-or-tier-mismatch' | 'rate-limited' | 'authentication' | 'provider-error' | 'timeout';
+
+type OpenAITrialPolicy = Readonly<{
+  beforeCount(): Promise<void>;
+  beforeGenerate(inputTokens: number): Promise<void>;
+  onOutcome(outcome: OpenAITrialOutcome): void;
+}>;
+
+class OpenAIWaltError extends Error {
+  readonly outcome: OpenAITrialOutcome;
+  constructor(outcome: OpenAITrialOutcome) {
+    super(outcome);
+    this.outcome = outcome;
+  }
+}
 const estimatedPricesPerMillion = { input: 1, output: 5 } as const;
 
 const labels = { type: 'array', items: { type: 'string' } };
@@ -53,7 +72,16 @@ function object(value: unknown): value is Record<string, unknown> {
 }
 
 async function readResponse(reply: Response): Promise<unknown> {
-  if (!reply.ok || !reply.body || Number(reply.headers.get('content-length')) > maxResponseBytes) throw new Error('Model unavailable');
+  if (!reply.ok) {
+    await reply.body?.cancel().catch(() => undefined);
+    const outcome = reply.status === 429 ? 'rate-limited'
+      : reply.status === 401 || reply.status === 403 ? 'authentication' : 'provider-error';
+    throw new OpenAIWaltError(outcome);
+  }
+  if (!reply.body || Number(reply.headers.get('content-length')) > maxResponseBytes) {
+    await reply.body?.cancel().catch(() => undefined);
+    throw new OpenAIWaltError('invalid-response');
+  }
   const reader = reply.body.getReader();
   const chunks: Buffer[] = [];
   let size = 0;
@@ -64,11 +92,15 @@ async function readResponse(reply: Response): Promise<unknown> {
       size += value.byteLength;
       if (size > maxResponseBytes) {
         await reader.cancel();
-        throw new Error('Model response exceeded the byte limit');
+        throw new OpenAIWaltError('invalid-response');
       }
       chunks.push(Buffer.from(value));
     }
-    return JSON.parse(Buffer.concat(chunks, size).toString('utf8')) as unknown;
+    try {
+      return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks, size))) as unknown;
+    } catch {
+      throw new OpenAIWaltError('invalid-response');
+    }
   } finally {
     reader.releaseLock();
   }
@@ -129,35 +161,89 @@ function usageFrom(reply: unknown) {
   return { inputTokens, outputTokens };
 }
 
-/** Unwired preview adapter. Construction requires a private server credential supplied by the host. */
-export function createOpenAIWaltModel(apiKey: string, fetcher: typeof fetch = fetch): WaltModel {
+function isRefusal(reply: Record<string, unknown>): boolean {
+  return Array.isArray(reply.output) && reply.output.some((item: unknown) =>
+    object(item) && item.type === 'message' && Array.isArray(item.content)
+    && item.content.some((part: unknown) => object(part) && part.type === 'refusal'));
+}
+
+/** Operator-side adapter. No preview or application route imports it. */
+export function createOpenAIWaltModel(apiKey: string, fetcher: typeof fetch = fetch, policy?: OpenAITrialPolicy): WaltModel {
   if (typeof window !== 'undefined') throw new Error('The Walt model adapter is server-only');
   if (!apiKey.trim() || /\s/.test(apiKey)) throw new Error('A server API key is required');
+
+  async function post(url: string, payload: object, signal: AbortSignal) {
+    const body = JSON.stringify(payload);
+    if (Buffer.byteLength(body) > maxBodyBytes) throw new OpenAIWaltError('input-budget');
+    signal.throwIfAborted();
+    return readResponse(await fetcher(url, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body,
+      signal,
+      redirect: 'error',
+      cache: 'no-store',
+    }));
+  }
+
   return {
     mode: 'live',
     id: openAIWaltModelId,
     async interpret(request, vocabulary, signal) {
-      if (request.length > maxWaltRequestLength) throw new Error('Request exceeds the adapter input limit');
-      const response = await fetcher(endpoint, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: openAIWaltModelId, instructions, input: request,
-          tools: [tool], tool_choice: { type: 'function', name: intentTool },
-          parallel_tool_calls: false, reasoning: { effort: 'none' },
+      if (request.length > maxWaltRequestLength) throw new OpenAIWaltError('input-budget');
+      const context = {
+        model: openAIWaltModelId, instructions, input: request,
+        tools: [tool], tool_choice: { type: 'function', name: intentTool },
+        parallel_tool_calls: false, reasoning: { effort: 'none' }, truncation: 'disabled',
+      };
+      try {
+        let counted: number | undefined;
+        if (policy) {
+          await policy.beforeCount();
+          const count = await post(tokenCountEndpoint, context, signal);
+          if (!object(count) || count.object !== 'response.input_tokens' || typeof count.input_tokens !== 'number'
+            || !Number.isSafeInteger(count.input_tokens) || count.input_tokens < 1) {
+            throw new OpenAIWaltError('invalid-response');
+          }
+          counted = count.input_tokens;
+          if (counted > waltLimits.inputTokensPerRun) throw new OpenAIWaltError('input-budget');
+          await policy.beforeGenerate(counted);
+        }
+
+        const reply = await post(endpoint, {
+          ...context, service_tier: 'default', background: false,
           max_output_tokens: waltLimits.outputTokensPerRun, store: false,
-        }),
-        signal,
-        redirect: 'error',
-        cache: 'no-store',
-      });
-      const reply = await readResponse(response);
-      const usage = usageFrom(reply);
-      const modelId = object(reply) && typeof reply.model === 'string' ? reply.model : undefined;
-      const estimatedCostUsd = usage
-        ? (usage.inputTokens * estimatedPricesPerMillion.input + usage.outputTokens * estimatedPricesPerMillion.output) / 1e6
-        : null;
-      return { intent: responseIntent(reply, vocabulary, request), modelId, usage, estimatedCostUsd };
+        }, signal);
+        if (!object(reply)) throw new OpenAIWaltError('invalid-response');
+        const usage = usageFrom(reply);
+        const modelId = reply.model === openAIWaltModelId ? openAIWaltModelId : undefined;
+        const meterUsable = !policy || (modelId !== undefined && reply.service_tier === 'default');
+        const estimatedCostUsd = usage && meterUsable
+          ? (usage.inputTokens * estimatedPricesPerMillion.input + usage.outputTokens * estimatedPricesPerMillion.output) / 1e6
+          : null;
+
+        let outcome: OpenAITrialOutcome = 'completed';
+        let intent: unknown = null;
+        if (!meterUsable) outcome = 'model-or-tier-mismatch';
+        else if (policy && (!usage || usage.inputTokens !== counted || usage.outputTokens > waltLimits.outputTokensPerRun)) {
+          outcome = 'usage-unverified';
+        } else if (reply.status === 'incomplete') outcome = 'incomplete';
+        else if (reply.status === 'failed') outcome = 'provider-error';
+        else if (isRefusal(reply)) outcome = 'refusal';
+        else {
+          intent = responseIntent(reply, vocabulary, request);
+          if (intent === null) outcome = 'invalid-response';
+        }
+        policy?.onOutcome(outcome);
+        return {
+          intent, modelId, usage,
+          estimatedCostUsd: outcome === 'usage-unverified' ? null : estimatedCostUsd,
+        };
+      } catch (error) {
+        const outcome = signal.aborted ? 'timeout' : error instanceof OpenAIWaltError ? error.outcome : 'provider-error';
+        policy?.onOutcome(outcome);
+        throw new OpenAIWaltError(outcome);
+      }
     },
   };
 }
