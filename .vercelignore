@@ -1,0 +1,14 @@
+.probe/
+.git/
+node_modules/
+.next/
+test-results/
+playwright-report/
+coverage/
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+assets/private/
+docs/

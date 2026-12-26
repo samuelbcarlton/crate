@@ -19,3 +19,24 @@ node scripts/summarize.mjs
 The probe performs sequential, throttled requests per provider, writes field-presence and status results to ignored `.probe/results.json`, and may take several minutes. Use the curated sample as supplied. Results can change as catalogs and aggregate listening counts change. Use `--retry` to reuse completed MusicBrainz results and retry incomplete lookups, or `--listenbrainz-only` with existing results to refresh aggregate coverage and discovery.
 
 Project directory is `~/Developer/crate`. Private assets belong in the separate `~/Developer/portfolio-assets/crate` directory. Use Node.js, npm, TypeScript and Next.js for the first prototype, the private GitHub repository for review, and Vercel for an access-controlled preview once a functional prototype exists.
+
+## Run the record shop
+
+Use Node 24 or newer. The application uses an explicitly fictional catalog, and preferences and drafts are saved in this browser. Simulated Walt reads from that same catalog. Checkout downloads independent JSON and CSV drafts.
+
+```sh
+npm ci
+npm run dev
+```
+
+For verification, use installed Google Chrome for the browser suite. The browser tests start the production build on a local port and exercise both a desktop viewport and a mobile viewport with touch emulation.
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:browser
+```
+
+See [Milestone 1 implementation notes](docs/milestone-1.md) for the integration, preview workflow and visual asset provenance.
