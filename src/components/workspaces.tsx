@@ -56,7 +56,7 @@ function EvidenceValue<T>({ field, format }: Readonly<{
 function RecordingDetails({ recording }: { recording: Recording }) {
   return (
     <details className="metadata">
-      <summary>Metadata and sources for {recording.title.value}</summary>
+      <summary>Metadata and sources for {recordingLabel(recording)}</summary>
       <dl>
         <dt>Title</dt><dd><EvidenceValue field={recording.title} format={String} /></dd>
         <dt>Artist</dt><dd><EvidenceValue field={recording.artist} format={String} /></dd>
