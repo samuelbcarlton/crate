@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
+import { flushSync } from 'react-dom';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { ReactNode, RefObject } from 'react';
+import type { MouseEvent, ReactNode, RefObject } from 'react';
 import { useShopState } from './shop-state';
 import { Checkout, Counter, Crates, ListeningBooth, StaffPicks } from './workspaces';
 
@@ -40,7 +41,11 @@ export function ShopIcon({ name, size = 22 }: { name: Icon; size?: number }) {
 
 function subscribeHash(callback: () => void) {
   window.addEventListener('hashchange', callback);
-  return () => window.removeEventListener('hashchange', callback);
+  window.addEventListener('popstate', callback);
+  return () => {
+    window.removeEventListener('hashchange', callback);
+    window.removeEventListener('popstate', callback);
+  };
 }
 
 function getArea() {
@@ -86,85 +91,70 @@ const stationNames = {
   shop: 'The shop',
 } satisfies Record<Area['id'], string>;
 
-function Turntable() {
+const stations = areas.filter((area) => area.id !== 'shop');
+
+type Navigate = (event: MouseEvent<HTMLAnchorElement>, destination: Area['id']) => void;
+
+const cameraAnchors: Record<Area['id'], string> = {
+  shop: '50% 50%',
+  crates: '20% 76%',
+  'listening-booth': '53% 36%',
+  counter: '84% 35%',
+  'staff-picks': '30% 30%',
+  checkout: '86% 79%',
+};
+
+function ShopFront({ headingRef, paused, reduced, togglePause, onNavigate, greeted, finishGreeting }: {
+  headingRef: RefObject<HTMLHeadingElement | null>;
+  paused: boolean;
+  reduced: boolean;
+  togglePause: () => void;
+  onNavigate: Navigate;
+  greeted: boolean;
+  finishGreeting: () => void;
+}) {
   return (
-    <section className="turntable" aria-labelledby="turntable-title">
-      <div className="turntable-face">
-        <div className="turntable-platter" aria-hidden="true"><span /></div>
-        <div>
-          <h2 id="turntable-title">On the Turntable</h2>
-          <p className="turntable-status">No audio source connected</p>
+    <section className="immersive-lounge" data-motion={paused || reduced ? 'paused' : 'playing'} aria-labelledby="area-title">
+      <h1 className="sr-only" id="area-title" ref={headingRef} tabIndex={-1}>Crate After Hours</h1>
+      <div className="lounge-frame">
+        <div className="after-hours-stage">
+          <Image className="room-plate" src="/after-hours/room.webp" alt="" preload unoptimized width={512} height={341} />
+          <div className="room-effects" aria-hidden="true">
+            <span className="room-effect effect-walt" />
+            <span className="room-effect effect-reels" />
+            <span className="room-effect effect-vinyl" />
+            <span className="room-effect effect-meters" />
+            <span className="room-effect effect-haze" />
+            <span className="room-effect effect-lamp" />
+            {!greeted && !reduced && <span className="room-effect effect-greeting" onAnimationEnd={finishGreeting} />}
+          </div>
+          <nav aria-label="Shop hotspots">
+            {stations.map((area) => (
+              <a className={`hotspot hotspot-${area.id}`} key={area.id} href={`#${area.id}`}
+                onClick={(event) => onNavigate(event, area.id)}>
+                <ShopIcon name={area.icon} size={15} /><span>{stationNames[area.id]}</span>
+              </a>
+            ))}
+          </nav>
         </div>
-      </div>
-      <div className="turntable-controls">
-        <button type="button" disabled aria-label="Playback unavailable"><ShopIcon name="play" size={17} /></button>
-        <p>Opt-in playback is planned.</p>
+        <div className="lounge-controls">
+          <div className="turntable-status" role="group" aria-label="On the Turntable">
+            <ShopIcon name="record" size={17} />
+            <span>Turntable</span><span className="turntable-state">No audio source connected</span>
+          </div>
+          <button className="motion-button" type="button" onClick={togglePause} disabled={reduced}>
+            <ShopIcon name={paused || reduced ? 'play' : 'pause'} size={14} />
+            {reduced ? 'Reduced motion on' : paused ? 'Resume motion' : 'Pause motion'}
+          </button>
+        </div>
       </div>
     </section>
   );
 }
 
-function ShopFront({ headingRef, paused, togglePause }: {
-  headingRef: RefObject<HTMLHeadingElement | null>;
-  paused: boolean;
-  togglePause: () => void;
-}) {
-  const reduced = useSyncExternalStore(subscribeMotion, prefersReducedMotion, () => false);
-  return (
-    <>
-      <section className="after-hours" data-motion={paused || reduced ? 'paused' : 'playing'} aria-labelledby="area-title">
-        <div className="after-hours-layout">
-          <div className="after-hours-copy">
-            <p className="eyebrow">Crate Record Lounge</p>
-            <h1 id="area-title" ref={headingRef} tabIndex={-1}>After <br />Hours<span>.</span></h1>
-            <p>Dig through the bins, settle in at the listening rig, or ask Walt what he pulled tonight.</p>
-            <a className="button button-brass" href="#crates">Browse the crates <ShopIcon name="arrow" size={19} /></a>
-          </div>
-          <div className="after-hours-frame">
-            <div className="after-hours-stage">
-              <Image className="room-plate" src="/after-hours/room.webp" alt="" preload unoptimized width={512} height={341} />
-              <div className="room-effects" aria-hidden="true">
-                <span className="room-effect effect-walt" />
-                <span className="room-effect effect-reels" />
-                <span className="room-effect effect-vinyl" />
-                <span className="room-effect effect-meters" />
-                <span className="room-effect effect-haze" />
-                <span className="room-effect effect-lamp" />
-              </div>
-              <nav aria-label="Shop hotspots">
-                {areas.slice(1).map((area) => (
-                  <a className={`hotspot hotspot-${area.id}`} key={area.id} href={`#${area.id}`}>
-                    <ShopIcon name={area.icon} size={16} /><span>{stationNames[area.id]}</span>
-                  </a>
-                ))}
-              </nav>
-            </div>
-            <div className="stage-controls">
-              <button className="motion-button" type="button" onClick={togglePause} disabled={reduced}>
-                <ShopIcon name={paused || reduced ? 'play' : 'pause'} size={14} />
-                {reduced ? 'Reduced motion on' : paused ? 'Resume motion' : 'Pause motion'}
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className="lounge-stations">
-        <nav aria-label="Around the lounge">
-          <h2>Around the lounge</h2>
-          <ul className="station-directory">
-            {areas.slice(1).map((area) => (
-              <li key={area.id}>
-                <a href={`#${area.id}`}>
-                  <ShopIcon name={area.icon} size={20} /><span>{stationNames[area.id]}</span><ShopIcon name="arrow" size={16} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <Turntable />
-      </div>
-    </>
-  );
+function clearCamera() {
+  delete document.documentElement.dataset.loungeTravel;
+  document.documentElement.style.removeProperty('--camera-focus');
 }
 
 export function Shop() {
@@ -177,6 +167,10 @@ export function Shop() {
   const [status, setStatus] = useState('');
   const [counterEnabled, setCounterEnabled] = useState(true);
   const [paused, setPaused] = useState(false);
+  const [greeted, setGreeted] = useState(false);
+  const reduced = useSyncExternalStore(subscribeMotion, prefersReducedMotion, () => false);
+  const activeTransition = useRef<ViewTransition | null>(null);
+  const navigationVersion = useRef(0);
   const shop = useShopState();
 
   useEffect(() => {
@@ -189,56 +183,101 @@ export function Shop() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [current]);
 
+  useEffect(() => {
+    function cancelPendingTravel() {
+      navigationVersion.current++;
+      activeTransition.current?.skipTransition();
+      activeTransition.current = null;
+      clearCamera();
+    }
+    window.addEventListener('popstate', cancelPendingTravel);
+    return () => window.removeEventListener('popstate', cancelPendingTravel);
+  }, []);
+
+  function navigate(event: MouseEvent<HTMLAnchorElement>, destination: Area['id']) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    const version = ++navigationVersion.current;
+    const origin = window.location.href;
+    activeTransition.current?.skipTransition();
+    activeTransition.current = null;
+    clearCamera();
+    if (current === destination) return;
+
+    const change = () => {
+      if (version !== navigationVersion.current || window.location.href !== origin) return;
+      if (current === 'shop') setGreeted(true);
+      window.history.pushState(null, '', `#${destination}`);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    };
+    if (paused || reduced || !document.startViewTransition || (current !== 'shop' && destination !== 'shop')) {
+      change();
+      return;
+    }
+
+    document.documentElement.style.setProperty('--camera-focus', cameraAnchors[current === 'shop' ? destination : current]);
+    document.documentElement.dataset.loungeTravel = current === 'shop' ? 'in' : 'out';
+    const animation = document.startViewTransition(() => flushSync(change));
+    activeTransition.current = animation;
+    const cleanUp = () => {
+      if (activeTransition.current !== animation) return;
+      activeTransition.current = null;
+      clearCamera();
+    };
+    void animation.finished.then(cleanUp, cleanUp);
+  }
+
   function startComparison(recordingId: string) {
     setComparisonSeed(recordingId);
     window.location.hash = 'listening-booth';
   }
 
   return (
-    <div className="site">
+    <div className="site immersive-site">
       <a href="#main-content" className="skip-link" onClick={(event) => {
         event.preventDefault();
         mainRef.current?.focus();
       }}>Skip to content</a>
       <header className="masthead">
-        <a href="#shop" className="wordmark" aria-label="Crate home">
+        <a href="#shop" className="wordmark" aria-label="Crate home" onClick={(event) => navigate(event, 'shop')}>
           <span className="wordmark-icon"><ShopIcon name="record" size={28} /></span>
           <span>crate<span className="wordmark-stop">.</span></span>
         </a>
         <nav className="primary-nav" aria-label="Main navigation">
           {areas.map((item) => (
-            <a href={`#${item.id}`} key={item.id} aria-current={current === item.id ? 'page' : undefined}>{item.nav}</a>
+            <a href={`#${item.id}`} key={item.id} onClick={(event) => navigate(event, item.id)} aria-current={current === item.id ? 'page' : undefined}>{item.nav}</a>
           ))}
         </nav>
-        <div className="shop-sign"><ShopClock /><span>Record lounge</span></div>
+        <div className="shop-sign"><ShopClock /><span>After Hours</span></div>
       </header>
       <main id="main-content" ref={mainRef} tabIndex={-1}>
-        {current === 'shop' ? <ShopFront headingRef={headingRef} paused={paused} togglePause={() => setPaused((value) => !value)} /> : (
-          <section className="workspace" aria-labelledby="area-title">
+        {current === 'shop' ? (
+          <ShopFront headingRef={headingRef} paused={paused} reduced={reduced} togglePause={() => setPaused((value) => !value)}
+            onNavigate={navigate} greeted={greeted} finishGreeting={() => setGreeted(true)} />
+        ) : (
+          <section className="workspace station-workspace" data-station={current} aria-labelledby="area-title">
             <header className="workspace-header">
               <div>
-                <a className="return-link" href="#shop">← Back to the shop</a>
+                <a className="return-link" href="#shop" onClick={(event) => navigate(event, 'shop')}>← Back to lounge</a>
                 <h1 id="area-title" ref={headingRef} tabIndex={-1}>{area.name}</h1>
                 <p>{area.description}</p>
               </div>
-              <span className="workspace-icon"><ShopIcon name={area.icon} size={39} /></span>
+              <div className="station-closeup" aria-hidden="true" />
             </header>
             {current === 'crates' && <Crates {...shop} notify={setStatus} onCompare={startComparison} />}
             {current === 'listening-booth' && <ListeningBooth {...shop} notify={setStatus} comparisonSeed={comparisonSeed} />}
-            {current === 'counter' && <Counter state={shop.state} enabled={counterEnabled} />}
+            {current === 'counter' && <>
+              <Counter state={shop.state} enabled={counterEnabled} />
+              <label className="counter-control">
+                <input type="checkbox" checked={counterEnabled} onChange={(event) => setCounterEnabled(event.target.checked)} /> Enable Walt
+              </label>
+            </>}
             {current === 'staff-picks' && <StaffPicks onCompare={startComparison} />}
             {current === 'checkout' && <Checkout {...shop} notify={setStatus} />}
           </section>
         )}
       </main>
       <p className="sr-only" role="status" aria-live="polite">{status}</p>
-      <footer className="shop-footer">
-        <span>Crate Record Lounge</span>
-        <div className="footer-controls">
-          <span>Fictional demo catalog</span>
-          <label><input type="checkbox" checked={counterEnabled} onChange={(event) => setCounterEnabled(event.target.checked)} /> Enable Walt</label>
-        </div>
-      </footer>
     </div>
   );
 }

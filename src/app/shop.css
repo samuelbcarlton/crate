@@ -150,21 +150,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .button-outline { color: var(--ink); background: #fff5e246; border-color: #8a7258; }
 .button-outline:hover:not(:disabled), .button-outline[aria-pressed="true"] { background: #dfc7a0; }
 .button:disabled { opacity: .6; }
-.shop-footer {
-  padding: 17px var(--gutter);
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: center;
-  border-top: 1px solid var(--dark-line);
-  background: #1c1712;
-  color: var(--faded);
-  font-size: 12px;
-}
-.footer-controls { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-.footer-controls label { display: inline-flex; gap: 5px; align-items: center; color: var(--cream); min-height: 28px; }
-.footer-controls input { accent-color: var(--brass); }
-
 .workspace {
   background: var(--linen);
   color: var(--ink);
@@ -264,7 +249,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .primary-nav { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; }
   .primary-nav a { min-height: 44px; width: fit-content; font-size: 12px; white-space: normal; }
   .workspace-tools:not(.checkout-tools), .comparison-grid, .checkout-tools { grid-template-columns: 1fr; }
-  .shop-footer { align-items: start; flex-direction: column; }
   .workspace { padding-top: 24px; }
   .workspace-icon { width: 55px; height: 55px; }
   .workspace-icon svg { width: 30px; }

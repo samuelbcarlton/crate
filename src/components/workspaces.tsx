@@ -303,24 +303,34 @@ export function Counter({ state, enabled }: { state: ShopState; enabled: boolean
   const [topic, setTopic] = useState<WaltTopic | null>(null);
   const reply = topic === null || !enabled ? null : simulateWalt(topic, state);
   return (
-    <div className="counter-board">
-      <div className="counter-intro">
-        <span className="eyebrow">Walt · Simulated shopkeeper</span>
-        <h2>What are you digging for?</h2>
-        <p>{enabled ? 'Give me a place to start. I’ll pull a few from our demo bins.' : 'Walt is off. Enable him in the shop footer to browse his catalog picks.'}</p>
-      </div>
-      {enabled && (
-        <>
-          <div className="counter-topics" role="group" aria-label="Ask Walt">
-            {waltTopics.map((item) => (
-              <button className="button button-outline" type="button" key={item.id} aria-pressed={topic === item.id}
-                onClick={() => setTopic(item.id)}>{item.label}</button>
-            ))}
+    <div className="walt-counter">
+      <section className="walt-dialogue" aria-labelledby="walt-speaker">
+        <div className="walt-portrait" aria-hidden="true" />
+        <div className="walt-dialogue-body">
+          <div className="walt-speaker">
+            <h2 id="walt-speaker">Walt</h2>
+            <span>Simulated shopkeeper</span>
           </div>
-          <div aria-live="polite">
-            {reply && <><p className="walt-reply">{reply.message}</p><Suggestions suggestions={reply.picks} /></>}
-          </div>
-        </>
+          <p className="walt-line" aria-live="polite">
+            {enabled
+              ? reply?.message ?? 'Evening. Pull up a stool. What are you digging for?'
+              : 'Walt is off. Use Enable Walt below to talk records.'}
+          </p>
+          {enabled && (
+            <div className="walt-topics" role="group" aria-label="Ask Walt">
+              {waltTopics.map((item) => (
+                <button type="button" key={item.id} aria-pressed={topic === item.id}
+                  onClick={() => setTopic(item.id)}>{item.label}</button>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+      {reply && (
+        <section className="walt-picks" aria-labelledby="walt-picks-title">
+          <h2 id="walt-picks-title">From the bins</h2>
+          <Suggestions suggestions={reply.picks} />
+        </section>
       )}
     </div>
   );
