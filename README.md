@@ -2,11 +2,11 @@
 
 Crate is a music discovery and collection workspace set inside a fictional record lounge. I built it to explore how an AI-shaped request can become a useful, inspectable proposal while keeping catalog facts, business rules and approval under application control.
 
-In the portfolio demo, browse the Crates, compare recordings in the Listening Booth or open a Staff Pick, then ask Walt to build a collection. Use the sample request, answer Walt’s duration question, and review the evidence and Execution Inspector. Approve the draft and open it in Checkout to edit, reorder or export as JSON or CSV.
+In the [public portfolio demo](https://crate-after-hours.vercel.app/), browse the Crates, compare recordings in the Listening Booth or open a Staff Pick, then ask Walt to build a collection. Use the sample request, answer Walt’s duration question, and review the evidence and Execution Inspector. Approve the draft and open it in Checkout to edit, reorder or export as JSON or CSV.
 
 - **Catalog.** The reference workspace contains 56 manually adjudicated MusicBrainz recording identities. Versions and other fields can be unknown. Fictional and research data stay in separate contexts.
 - **Walt.** The deterministic workflow runs in the browser. The shared engine resolves entities, checks interpretation and runs read-only tools. The browser requires explicit confirmation before saving the draft. The Execution Inspector shows sanitized diagnostics.
-- **Stack.** Next.js App Router, React, strict TypeScript, Node.js, Playwright, axe and protected Vercel previews. No account, database, Spotify connection or provider credential is required to use the demo.
+- **Stack.** Next.js App Router, React, strict TypeScript, Node.js, Playwright, axe and static Vercel hosting. No account, database, Spotify connection or provider credential is required to use the demo.
 
 ## Run and verify
 
