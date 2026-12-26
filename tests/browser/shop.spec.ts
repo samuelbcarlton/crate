@@ -254,7 +254,9 @@ test('Walt reviews a real proposal, shows the mock trace, and saves after approv
   await expect(review.getByRole('button', { name: 'Approve and save in this browser' })).toBeDisabled();
   await page.reload();
   await page.getByRole('button', { name: 'Saved Walt collections', exact: true }).click();
-  await expect(saved.getByRole('link', { name: 'Open in Checkout' })).toHaveCount(1);
+  await expect(saved.locator('summary')).toHaveCount(1);
+  await saved.locator('summary').click();
+  await expect(saved.getByRole('link', { name: 'Open in Checkout' })).toBeVisible();
 });
 
 test('Walt abstains on impossible constraints and blocks foreign-origin approval', async ({ page, request, baseURL }) => {
@@ -325,9 +327,11 @@ test('reference Crates and Booth feed opt-in Walt recommendations and editable C
   await expect(page.getByText('Comparison history', { exact: true })).toBeVisible();
 
   await navigation(page).getByRole('link', { name: 'Counter' }).click();
+  await page.getByText('Walt preferences', { exact: true }).click();
   await page.getByLabel('Preferred artist', { exact: true }).selectOption({ label: 'B.B. King' });
   await page.getByRole('checkbox', { name: 'Include my comparison choices' }).check();
   await page.reload();
+  await page.getByText('Walt preferences', { exact: true }).click();
   await expect(page.getByLabel('Preferred artist', { exact: true })).toHaveValue('dcb03ce3-67a5-4eb3-b2d1-2a12d93a38f3');
   await expect(page.getByRole('checkbox', { name: 'Include my comparison choices' })).toBeChecked();
 
@@ -346,8 +350,7 @@ test('reference Crates and Booth feed opt-in Walt recommendations and editable C
   await expect(review.getByText(/Preferred in your saved comparisons/).first()).toBeVisible();
   await review.getByRole('button', { name: 'Approve and save in this browser' }).click();
   await expect(page.getByText('Approved collection saved in this browser.')).toBeVisible();
-  await page.getByRole('button', { name: 'Saved Walt collections', exact: true }).click();
-  await page.getByRole('link', { name: 'Open in Checkout' }).click();
+  await review.getByRole('link', { name: 'Open in Checkout' }).click();
 
   const downloadCollection = async () => {
     const pending = page.waitForEvent('download');
@@ -419,4 +422,23 @@ test('legacy Walt approvals migrate once while fictional and provisional drafts 
   const research = page.getByRole('region', { name: 'Independent catalog' });
   await research.getByText('Saved independent drafts (1)', { exact: true }).click();
   await expect(research.getByText(/Research archive/)).toBeVisible();
+});
+
+test('reference Staff Picks saves the same recording identities used in Booth and Checkout', async ({ page }) => {
+  await page.goto('/#staff-picks');
+  const preset = page.getByRole('region', { name: 'Short set · 18 minutes' });
+  await preset.getByRole('button', { name: 'Save collection to library' }).click();
+  await expect(preset.getByRole('button', { name: 'Saved to library' })).toBeDisabled();
+  await preset.getByRole('button', { name: /^Compare / }).first().click();
+  const selected = page.getByRole('combobox', { name: 'First recording' });
+  await expect(selected).toHaveValue(/^[a-f0-9-]{36}$/i);
+  const recordingId = await selected.inputValue();
+
+  await navigation(page).getByRole('link', { name: 'Checkout' }).click();
+  const collection = page.getByRole('combobox', { name: 'Reference collection' });
+  await collection.selectOption({ label: 'Short set · 18 minutes' });
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export CSV', exact: true }).click();
+  const csv = await readFile(await (await pending).path(), 'utf8');
+  expect(csv).toContain(recordingId);
 });
