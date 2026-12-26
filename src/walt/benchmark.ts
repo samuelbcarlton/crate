@@ -25,8 +25,10 @@ const fieldValue = (value: WaltIntent[IntentKey]) => Array.isArray(value) ? [...
 const sameField = (intent: WaltIntent, expected: WaltIntent, key: IntentKey) =>
   isDeepStrictEqual(fieldValue(intent[key]), fieldValue(expected[key]));
 
-function omittedConstraint(expected: WaltIntent, intent: WaltIntent | null, key: IntentKey) {
-  if (!intent) return true;
+function omittedConstraint(expected: WaltIntent, intent: WaltIntent, key: IntentKey) {
+  if (key === 'versions') {
+    return !intent.versions.length || intent.versions.some((version) => !expected.versions.includes(version));
+  }
   const required = expected[key];
   const actual = intent[key];
   if (Array.isArray(required) && Array.isArray(actual)) return required.some((value) => !actual.includes(value));
@@ -42,7 +44,7 @@ function scoreIntent(expected: WaltIntent, intent: WaltIntent | null) {
   return {
     matches: mismatched.length === 0,
     mismatched,
-    omitted: required.filter((key) => omittedConstraint(expected, intent, key)),
+    omitted: intent ? required.filter((key) => omittedConstraint(expected, intent, key)) : [],
   };
 }
 
@@ -126,7 +128,7 @@ function checkApproval(run: WaltRun) {
 
 export function scoreCase(test: BenchmarkCase, input?: EvaluationInput) {
   const run = input?.run ?? null;
-  const intent = scoreIntent(test.expected, run?.intent ?? null);
+  const intent = run ? scoreIntent(test.expected, run.intent) : { matches: null, mismatched: [], omitted: [] };
   const anticipatedProposal = test.outcome === 'proposal';
   const state = run?.state ?? 'not-run';
   return {
@@ -136,8 +138,8 @@ export function scoreCase(test: BenchmarkCase, input?: EvaluationInput) {
     reason: run?.reason ?? null,
     harnessOutcome: input?.outcome ?? 'not-run',
     intent,
-    constraintSatisfaction: anticipatedProposal ? constraintsSatisfied(run, test.expected) : null,
-    appropriateAbstention: anticipatedProposal ? null : state === 'abstained' && run?.proposal === null,
+    constraintSatisfaction: run && anticipatedProposal ? constraintsSatisfied(run, test.expected) : null,
+    appropriateAbstention: run && !anticipatedProposal ? state === 'abstained' && run.proposal === null : null,
     unexpectedProposal: !anticipatedProposal && run?.proposal != null,
     silentOmission: run?.proposal != null && intent.omitted.length > 0,
     evidenceGrounding: run?.proposal ? groundProposal(run.proposal, test.expected) : null,
@@ -168,6 +170,7 @@ export function summarizeBenchmark(mode: 'mock' | 'live', inputs: readonly Evalu
       appropriateAbstention: count(cases.map((entry) => entry.appropriateAbstention)),
       evidenceGrounding: count(cases.map((entry) => entry.evidenceGrounding)),
       approvalEnforcement: count(cases.map((entry) => entry.approvalEnforcement)),
+      proposalApproval: count(cases.map((entry) => entry.evidenceGrounding === null ? null : entry.approvalEnforcement)),
     },
     casesWithOmittedConstraints: cases.filter(({ intent }) => intent.omitted.length > 0).length,
     silentOmissionProposals: cases.filter((entry) => entry.silentOmission).length,

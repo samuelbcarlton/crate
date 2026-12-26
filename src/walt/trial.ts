@@ -10,7 +10,7 @@ import { createOpenAIWaltModel, openAIWaltModelId, type OpenAITrialOutcome } fro
 export const liveTrialActivation = 'I_APPROVE_CRATE_LIVE_EVALUATION';
 export const liveTrialLedgerPath = join(homedir(), '.crate-state', 'milestone-3b-live-trial.ndjson');
 
-// Use integer microdollars. Reserve the 12-hour cache-write ceiling plus regional uplift.
+// Use integer microdollars. Include uncached input, the 12-hour cache-write charge, output and regional uplift.
 export const liveTrialLimits = {
   requests: 30,
   budgetMicros: 2_000_000,

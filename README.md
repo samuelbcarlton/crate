@@ -48,3 +48,5 @@ Open Staff Picks in the protected preview to inspect the independent catalog and
 ### Agentic Walt foundation
 
 At the Counter, submit a collection request, review Walt's evidence, and approve a browser-local save. The Execution Inspector shows validated intent, tool attempts and outcomes. This preview runs the deterministic mock adapter. See the [architecture and secure live-trial setup](docs/walt-architecture.md), [reference catalog](docs/walt-reference.md) and [evaluation results](docs/walt-evaluation.md).
+
+For Milestone 3B, run the [independent benchmark](docs/live-evaluation.md) offline. The [live-trial runbook](docs/live-trial-setup.md) describes credit eligibility, model access, and the separate approval gate for the local harness.

@@ -170,6 +170,7 @@ function isRefusal(reply: Record<string, unknown>): boolean {
 /** Operator-side adapter. No preview or application route imports it. */
 export function createOpenAIWaltModel(apiKey: string, fetcher: typeof fetch = fetch, policy?: OpenAITrialPolicy): WaltModel {
   if (typeof window !== 'undefined') throw new Error('The Walt model adapter is server-only');
+  if (fetcher === fetch && !policy) throw new Error('Live transport requires a metered trial policy');
   if (!apiKey.trim() || /\s/.test(apiKey)) throw new Error('A server API key is required');
 
   async function post(url: string, payload: object, signal: AbortSignal) {

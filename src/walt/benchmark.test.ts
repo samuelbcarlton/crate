@@ -35,6 +35,23 @@ test('constraint omission is visible even when host validation approves the mode
   assert.equal(result.silentOmission, true);
 });
 
+test('adding a disallowed version counts as loosening the required version filter', async () => {
+  const testCase = benchmarkCases.find(({ id }) => id === 'w02');
+  assert.ok(testCase);
+  const model: WaltModel = {
+    mode: 'mock',
+    id: 'broad-version-stub',
+    async interpret() {
+      return { intent: { ...testCase.expected, versions: ['live', 'studio'] }, usage: null, estimatedCostUsd: null };
+    },
+  };
+  const run = await runWalt(testCase.request, { catalog: benchmarkCatalog, model });
+  assert.ok(run.proposal);
+  const result = scoreCase(testCase, { id: testCase.id, run, outcome: 'stub' });
+  assert.deepEqual(result.intent.omitted, ['versions']);
+  assert.equal(result.silentOmission, true);
+});
+
 test('a failed execution does not count as appropriate abstention', async () => {
   const testCase = benchmarkCases.find(({ id }) => id === 'w28');
   assert.ok(testCase);
@@ -88,7 +105,11 @@ test('unrun cases remain visible without fabricated measurements', () => {
   const report = summarizeBenchmark('live', []);
   assert.equal(report.returnedRuns, 0);
   assert.equal(report.cases.length, 30);
-  assert.equal(report.metrics.appropriateAbstention.passed, 0);
+  for (const metric of Object.values(report.metrics)) {
+    assert.deepEqual(metric, { passed: 0, evaluated: 0 });
+  }
+  assert.equal(report.casesWithOmittedConstraints, 0);
+  assert.ok(report.cases.every(({ intent }) => intent.matches === null));
   assert.deepEqual(report.metrics.approvalEnforcement, { passed: 0, evaluated: 0 });
   assert.ok(report.cases.every((item) => item.tokenUsage === null && item.estimatedCostUsd === null));
 });

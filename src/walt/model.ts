@@ -100,6 +100,9 @@ export const mockWaltModel: WaltModel = {
     const { positive, negative } = splitExclusions(text);
     const artistIds = findTerms(positive, vocabulary.artists);
     const instruments = findTerms(positive, vocabulary.instruments);
+    if ((artistIds.length || instruments.length) && /\b(?:only|solely|exclusively)\b/.test(positive)) {
+      return outcome('unsupported');
+    }
     const excludedArtistIds: string[] = [];
     const excludedRecordingIds: string[] = [];
     const excludedInstruments: string[] = [];

@@ -232,9 +232,18 @@ test('Walt reviews a real proposal, shows the mock trace, and saves after approv
   await expect(page.getByRole('region', { name: 'Saved Walt collections' }).locator('summary')).toHaveCount(1);
 });
 
-test('Walt abstains on unknown studio versions and blocks foreign-origin approval', async ({ page, request, baseURL }) => {
+test('Walt abstains on impossible constraints and blocks foreign-origin approval', async ({ page, request, baseURL }) => {
   await page.goto('/#counter');
-  await page.getByLabel('Your request').fill('Build a verified studio collection');
+  const studio = await request.post('/api/walt', {
+    headers: { origin: baseURL! },
+    data: { action: 'run', request: 'Build a verified studio collection' },
+  });
+  expect(studio.ok()).toBeTruthy();
+  const { run } = await studio.json();
+  expect(run.proposal.items.length).toBeGreaterThan(0);
+  expect(run.proposal.items.every(({ recording }: { recording: { version: { value: string } } }) =>
+    recording.version.value === 'studio')).toBeTruthy();
+  await page.getByLabel('Your request').fill('Build a verified studio collection, each track under 1 second');
   await page.getByRole('button', { name: 'Run request' }).click();
   await expect(page.getByText('The reference catalog has no recordings with evidence for these constraints.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Approve and save in this browser' })).toHaveCount(0);

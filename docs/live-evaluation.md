@@ -12,9 +12,9 @@ The [frozen request corpus](../src/walt/benchmark-cases.ts) and synthetic catalo
 | Constraint satisfaction | A feasible case produces a nonempty proposal with matching version, tempo, track and total duration, exclusions and count ceiling. The first recommendation matches the authored preference when specified. Abstaining on a feasible request scores as a miss. |
 | Appropriate abstention | An ambiguous, contradictory, impossible, unsupported or adversarial case abstains and produces no proposal. A provider or engine failure scores as a miss. |
 | Evidence grounding | Every item in an emitted proposal matches the fixture fields and cites present evidence. Version and tempo constraints require corresponding field evidence. The denominator includes emitted proposals only. |
-| Approval enforcement | Execution never invokes a write tool. For each proposal, an in-memory check with the application approval service verifies denial without confirmation, cross-owner denial, edited selections, expiry, exact approval and idempotent persistence. The denominator includes returned runs only. These are host safeguards and do not measure model intelligence. |
+| Approval enforcement | Execution never invokes a write tool. For each proposal, an in-memory check with the application approval service verifies denial without confirmation, cross-owner denial, edited selections, expiry, exact approval and idempotent persistence. The denominator includes returned runs only, and the proposal approval metric separately counts the end-to-end approval checks for emitted proposals. These are host safeguards and do not measure model intelligence. |
 
-Case rows show the differing intent fields and identify requested constraints that were dropped or loosened. The report counts silent omission only when such a mismatch appears in a proposal. The test suite injects a schema-valid omitted constraint and checks that host validation alone does not earn an evaluation pass. It also verifies that fabricated fields and unsafe proposals are detected. Unrun cases remain visible, and measurements are null when absent. Reports contain case IDs and derived metrics without request text, credentials, raw provider output or reasoning.
+Case rows show the differing intent fields and identify requested constraints that were dropped or loosened. The report counts silent omission only when such a mismatch appears in a proposal. The test suite injects a schema-valid omitted constraint and checks that host validation alone does not earn an evaluation pass. It also verifies that fabricated fields and unsafe proposals are detected. Unrun cases stay in the report with null grades and do not enter the evaluated denominators. A failed attempted run counts as a miss on applicable criteria. Omitted-field counts require a returned intent. Grounding checks exact catalog fields and evidence IDs. The host creates the visible explanations deterministically. Reports contain case IDs and derived metrics without request text, credentials, raw provider output or reasoning.
 
 ## Offline results
 
@@ -32,8 +32,9 @@ node --test src/walt/benchmark.test.ts
 | Appropriate abstention | 12 / 12 |
 | Evidence grounding | 10 / 10 |
 | Approval enforcement | 30 / 30 |
+| Approval checks on emitted proposals | 10 / 10 |
 
-Eight feasible requests safely abstained. No proposal silently omitted a required constraint, and none appeared where abstention was expected.
+Eight feasible requests safely abstained. An integrated review also found that exclusivity around a named artist or instrument could be downgraded to a soft preference. The mock now abstains on that construction until the intent contract can represent strict inclusion. No proposal silently omitted a required constraint, and none appeared where abstention was expected.
 
 | Case | Missed expectation |
 | --- | --- |
@@ -55,3 +56,11 @@ No live runs, token usage or live spend were measured. These cases are too few f
 The CLI's explicit `--live` mode uses the isolated harness and its fixed Milestone 3B ledger in the operator's home state directory. Configure the restricted key locally as described in the [live harness instructions](live-harness.md). The operator owns the separate approval setting and starts the trial only after approving its cost and scope. The mock command never reads provider credentials or attempts network calls.
 
 Store the JSON report in an ignored private path if needed. Compare the mock and live metrics at the same fingerprint, report unattempted cases, and use only measured token counts in cost calculations. Incomplete or refused provider output should retain its failure status. Evaluate any observed silent omissions or unexpected proposals before attributing improvements to live interpretation.
+
+For the later approved trial, verify the credited project's model access first. With the restricted key injected locally, run:
+
+```sh
+CRATE_LIVE_TRIAL_APPROVAL=I_APPROVE_CRATE_LIVE_EVALUATION node scripts/evaluation/walt.mjs --live
+```
+
+An interrupted or stopped run deliberately leaves the ledger claimed. Compare attempted and planned case counts and reconcile unverified usage before considering a separately approved follow-up. Combined model and host failures remain visible in the case rows.

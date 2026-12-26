@@ -27,7 +27,7 @@ if (rest.length || !['--mock', '--live'].includes(mode)) {
       const live = summarizeBenchmark('live', trial.results);
       const mock = await runMockBenchmark();
       process.stdout.write(JSON.stringify({ mock, live, accounting: trial.accounting, stopReason: trial.stopReason }, null, 2) + '\n');
-      if (trial.stopReason) process.exitCode = 1;
+      if (trial.stopReason !== 'complete') process.exitCode = 1;
     }
   } catch {
     process.stderr.write('Live trial could not start or complete. Check the activation, local ledger and restricted project configuration.\n');

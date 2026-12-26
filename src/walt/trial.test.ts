@@ -15,11 +15,11 @@ function counted(inputTokens = 200) {
   return Response.json({ object: 'response.input_tokens', input_tokens: inputTokens });
 }
 
-function completed(fields: Record<string, unknown> = {}) {
+function completed(fields: Record<string, unknown> = {}, interpretation: Record<string, unknown> = {}) {
   const args = {
     kind: 'collection', artistNames: [], instrumentNames: [],
     versions: [], tempo: null, trackDurationMs: null, durationLimitMs: null,
-    excludedArtistNames: [], excludedRecordingNames: [], excludedInstrumentNames: [], limit: 1,
+    excludedArtistNames: [], excludedRecordingNames: [], excludedInstrumentNames: [], limit: 1, ...interpretation,
   };
   return Response.json({
     model: openAIWaltModelId, status: 'completed', service_tier: 'default',
@@ -70,11 +70,12 @@ test('trial serializes metering, syncs reservation before generation and stores 
     assert.equal(body.service_tier, 'default');
     assert.equal(body.max_output_tokens, liveTrialLimits.outputTokensPerRequest);
     assert.equal(body.store, false);
-    return completed();
+    return calls === 2 ? completed({}, { artistNames: ['Juniper Bell'] }) :
+      completed({}, { versions: ['live'], limit: 8 });
   });
   const report = await runLiveTrial(valid);
   assert.equal(report.stopReason, 'complete');
-  assert.equal(report.results[0]?.run.state, 'awaiting-approval');
+  assert.ok(report.results.every(({ run }) => run.state === 'awaiting-approval'));
   assert.equal(report.accounting.generationAttempts, 2);
   assert.equal(report.accounting.countAttempts, 2);
   assert.equal(report.accounting.reservedMicros, 2 * liveTrialLimits.reservationMicros);
