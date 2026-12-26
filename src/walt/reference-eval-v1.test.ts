@@ -108,7 +108,8 @@ function checkedOutcome(outcome: ReferenceCase['outcome'], run: WaltRun) {
       assert.ok(item);
       const { recording, evidenceIds, reasons } = item;
       assert.equal(recording.id, referenceEvaluationIdentities.travelingAlone);
-      assert.ok(recording.instruments?.value.includes('fiddle'));
+      assert.ok(recording.instruments);
+      assert.ok(recording.instruments.value.includes('fiddle'));
       assert.ok(evidenceIds.includes(recording.instruments.sourceId));
       assert.ok(reasons.some((reason) => reason.includes('fiddle')));
       break;

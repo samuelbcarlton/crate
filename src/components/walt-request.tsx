@@ -34,7 +34,7 @@ const outcomeMessage: Record<WaltReason, string> = {
 
 function describeOutcome(run: WaltRun) {
   if (run.diagnostic?.code === 'entity-unresolved') {
-    return 'Walt could not identify a requested artist, recording or instrument. Use a name from the reference catalog, and include the version if recordings share a title.';
+    return 'Walt could not identify a requested artist, recording or instrument. Use a name from the reference catalog, and include the artist and release if recordings share a title.';
   }
   if (run.diagnostic?.code === 'contradictory-constraints') {
     return 'Some requested constraints conflict. Revise the request so they can all apply together.';

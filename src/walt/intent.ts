@@ -100,14 +100,14 @@ export function parseWaltIntent(value: unknown, vocabulary?: WaltVocabulary): Wa
   };
 }
 
-export function consumeTerms<T>(text: string, vocabulary: ReadonlyMap<string, T>): { matches: T[]; remaining: string } {
+export function consumeTerms<T>(text: string, vocabulary: ReadonlyMap<string, T>, replacement = ' '): { matches: T[]; remaining: string } {
   const matches: T[] = [];
   let rest = normalizeTerm(text);
   const longestFirst = [...vocabulary.entries()].sort(([a], [b]) => b.length - a.length);
   for (const [label, id] of longestFirst) {
     const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'gu');
-    const matched = rest.replace(pattern, ' ');
+    const matched = rest.replace(pattern, replacement);
     if (matched !== rest) matches.push(id);
     rest = matched;
   }

@@ -30,6 +30,7 @@ export type WaltVocabulary = Readonly<{
   artists: ReadonlyMap<string, string>;
   recordings: ReadonlyMap<string, string>;
   instruments: ReadonlyMap<string, string>;
+  ambiguousLabels?: ReadonlySet<string>;
 }>;
 
 export type WaltUsage = Readonly<{ inputTokens: number; outputTokens: number }>;
@@ -37,6 +38,7 @@ export type WaltUsage = Readonly<{ inputTokens: number; outputTokens: number }>;
 export type WaltModelResult = Readonly<{
   intent: unknown;
   modelId?: string;
+  failure?: 'provider-failure' | 'schema-rejected';
   usage: WaltUsage | null;
   estimatedCostUsd: number | null;
 }>;
@@ -47,10 +49,24 @@ export interface WaltModel {
   interpret(request: string, vocabulary: WaltVocabulary, signal: AbortSignal): Promise<WaltModelResult>;
 }
 
+export type WaltDurationScope = 'recording' | 'collection';
+
+export type WaltClarification = Readonly<{ kind: 'duration-scope'; limitMs: number }>;
+
+export type WaltDiagnosticCode =
+  | 'model-ambiguous' | 'model-unsupported' | 'entity-unresolved' | 'schema-rejected'
+  | 'host-policy-rejected' | 'contradictory-constraints' | 'clarification-required'
+  | 'evidence-insufficient' | 'execution-failed' | 'provider-failure' | 'timeout';
+
+export type WaltDiagnostic = Readonly<{
+  stage: 'interpretation' | 'validation' | 'catalog' | 'execution';
+  code: WaltDiagnosticCode;
+}>;
+
 export type WaltReason =
   | 'invalid-request' | 'ambiguous-request' | 'unsupported-request' | 'no-matches'
   | 'constraints-unsatisfied' | 'constraint-mismatch' | 'invalid-arguments' | 'invalid-output'
-  | 'provider-unavailable' | 'timeout' | 'step-limit';
+  | 'provider-unavailable' | 'timeout' | 'step-limit' | 'clarification-required' | 'execution-error';
 
 type ArgumentSummary = Readonly<Record<string, string | number | null | readonly string[]>>;
 export type WaltTraceStep = Readonly<{
@@ -72,7 +88,9 @@ export type WaltProposal = Readonly<{
 
 export type WaltRun = Readonly<{
   runId: string;
-  state: 'awaiting-approval' | 'abstained' | 'failed';
+  state: 'awaiting-approval' | 'needs-clarification' | 'abstained' | 'failed';
+  clarification: WaltClarification | null;
+  diagnostic: WaltDiagnostic | null;
   intent: WaltIntent | null;
   model: { mode: WaltModel['mode']; id: string; usage: WaltUsage | null; estimatedCostUsd: number | null };
   steps: readonly WaltTraceStep[];
@@ -97,6 +115,7 @@ export type WaltRunOptions = Readonly<{
   model?: WaltModel;
   preferenceSignals?: WaltPreferenceSignals;
   runId?: string;
+  durationScope?: WaltDurationScope;
   limits?: Partial<WaltExecutionLimits>;
   invokeTool?: WaltToolInterceptor;
 }>;

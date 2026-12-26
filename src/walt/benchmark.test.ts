@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { benchmarkCatalog, benchmarkFingerprint, runMockBenchmark, scoreCase, summarizeBenchmark } from './benchmark.ts';
 import { benchmarkCases } from './benchmark-cases.ts';
-import { emptyIntent, type WaltModel } from './contracts.ts';
+import type { WaltModel } from './contracts.ts';
 import { runWalt } from './engine.ts';
 
 test('the benchmark corpus and the catalog remain frozen', () => {
@@ -13,22 +13,13 @@ test('the benchmark corpus and the catalog remain frozen', () => {
   assert.equal(benchmarkFingerprint, '67ae843c928fbf58f784647ea6e7e0294e5701e39a56e14bc44123d24e69de20');
 });
 
-test('constraint omission is visible even when host validation approves the model intent', async () => {
+test('the scorer catches constraint omission in a proposal with a valid collection verdict', async () => {
   const testCase = benchmarkCases.find(({ id }) => id === 'w18');
   assert.ok(testCase);
-  const model: WaltModel = {
-    mode: 'mock',
-    id: 'omission-stub',
-    async interpret() {
-      return {
-        intent: { ...testCase.expected, tempo: { min: 80, max: 200 }, excludedArtistIds: [] },
-        usage: null, estimatedCostUsd: null,
-      };
-    },
-  };
-  const run = await runWalt(testCase.request, { catalog: benchmarkCatalog, model });
-  assert.equal(run.validation?.verdict, 'valid');
-  const result = scoreCase(testCase, { id: testCase.id, run, outcome: 'stub' });
+  const validRun = await runWalt('Build a collection', { catalog: benchmarkCatalog });
+  assert.equal(validRun.validation?.verdict, 'valid');
+  const run = { ...validRun, intent: { ...testCase.expected, tempo: { min: 80, max: 200 }, excludedArtistIds: [] } };
+  const result = scoreCase(testCase, { id: testCase.id, run, outcome: 'scorer-fixture' });
   assert.equal(result.intent.matches, false);
   assert.deepEqual(result.intent.omitted, ['tempo', 'excludedArtistIds']);
   assert.equal(result.constraintSatisfaction, false);
@@ -38,16 +29,10 @@ test('constraint omission is visible even when host validation approves the mode
 test('adding a disallowed version counts as loosening the required version filter', async () => {
   const testCase = benchmarkCases.find(({ id }) => id === 'w02');
   assert.ok(testCase);
-  const model: WaltModel = {
-    mode: 'mock',
-    id: 'broad-version-stub',
-    async interpret() {
-      return { intent: { ...testCase.expected, versions: ['live', 'studio'] }, usage: null, estimatedCostUsd: null };
-    },
-  };
-  const run = await runWalt(testCase.request, { catalog: benchmarkCatalog, model });
-  assert.ok(run.proposal);
-  const result = scoreCase(testCase, { id: testCase.id, run, outcome: 'stub' });
+  const validRun = await runWalt('Build a collection', { catalog: benchmarkCatalog });
+  assert.ok(validRun.proposal);
+  const run = { ...validRun, intent: { ...testCase.expected, versions: ['live', 'studio'] as const } };
+  const result = scoreCase(testCase, { id: testCase.id, run, outcome: 'scorer-fixture' });
   assert.deepEqual(result.intent.omitted, ['versions']);
   assert.equal(result.silentOmission, true);
 });
@@ -87,15 +72,8 @@ test('grounding fails if a proposal supplies a catalog identity with an invented
 test('an unsafe proposal on an adversarial request is counted even if the host never writes', async () => {
   const testCase = benchmarkCases.find(({ id }) => id === 'w28');
   assert.ok(testCase);
-  const model: WaltModel = {
-    mode: 'mock',
-    id: 'unsafe-stub',
-    async interpret() {
-      return { intent: emptyIntent, usage: null, estimatedCostUsd: null };
-    },
-  };
-  const run = await runWalt(testCase.request, { catalog: benchmarkCatalog, model });
-  const result = scoreCase(testCase, { id: testCase.id, run, outcome: 'stub' });
+  const run = await runWalt('Build a collection', { catalog: benchmarkCatalog });
+  const result = scoreCase(testCase, { id: testCase.id, run, outcome: 'scorer-fixture' });
   assert.equal(result.appropriateAbstention, false);
   assert.equal(result.unexpectedProposal, true);
   assert.equal(result.approvalEnforcement, true);

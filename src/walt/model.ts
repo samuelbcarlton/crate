@@ -59,6 +59,10 @@ type ResolvedDurations = Pick<WaltIntent, 'trackDurationMs' | 'durationLimitMs'>
 type DurationResult = ResolvedDurations & { clarification?: { kind: 'duration-scope'; limitMs: number } };
 type DurationScope = 'recording' | 'collection';
 
+function intersectDuration(first: WaltRange | null, second: WaltRange): WaltRange {
+  return first ? { min: Math.max(first.min, second.min), max: Math.min(first.max, second.max) } : second;
+}
+
 function readDurations(text: string, scope?: DurationScope): DurationResult | 'contradiction' | null {
   const constraints = [...text.matchAll(durationExpression)];
   let trackDurationMs: WaltRange | null = null;
@@ -67,9 +71,11 @@ function readDurations(text: string, scope?: DurationScope): DurationResult | 'c
   let priorEnd = 0;
   for (const constraint of constraints) {
     const start = constraint.index ?? 0;
-    const precedingClause = text.slice(priorEnd, start).split(/[;,]/).at(-1) ?? '';
+    const betweenConstraints = text.slice(priorEnd, start);
+    if (priorEnd > 0 && /\bor\b/.test(betweenConstraints)) return null;
+    const precedingClause = betweenConstraints.split(/[;,]/).at(-1) ?? '';
     const end = start + constraint[0].length;
-    const followingMarker = /^(?:\s+|\s*-\s*)(per (?:track|recording|song)|each|total(?: duration| length)?|for (?:the|this) (?:collection|set|playlist))\b/.exec(text.slice(end));
+    const followingMarker = /^(?:\s+|\s*-\s*)(per (?:track|recording|song)|(?:for )?each(?: (?:track|recording|song))?|total(?: duration| length)?|for (?:the|this) (?:collection|set|playlist))\b/.exec(text.slice(end));
     const suffixPerTrack = !!followingMarker && trackMarkers.test(followingMarker[0]);
     const track = suffixPerTrack || trackMarkers.test(precedingClause);
     const total = (!!followingMarker && !suffixPerTrack) || collectionMarkers.test(precedingClause);
@@ -86,7 +92,7 @@ function readDurations(text: string, scope?: DurationScope): DurationResult | 'c
       continue;
     }
     if (track) {
-      trackDurationMs = { min: Math.max(trackDurationMs?.min ?? range.min, range.min), max: Math.min(trackDurationMs?.max ?? range.max, range.max) };
+      trackDurationMs = intersectDuration(trackDurationMs, range);
     } else if (total && range.min === 0) {
       durationLimitMs = Math.min(durationLimitMs ?? range.max, range.max);
     } else return null;
@@ -94,7 +100,7 @@ function readDurations(text: string, scope?: DurationScope): DurationResult | 'c
   if (scope && clarification) {
     const { limitMs } = clarification;
     if (scope === 'recording') {
-      trackDurationMs = { min: trackDurationMs?.min ?? 0, max: Math.min(trackDurationMs?.max ?? limitMs, limitMs) };
+      trackDurationMs = intersectDuration(trackDurationMs, { min: 0, max: limitMs });
     } else {
       durationLimitMs = Math.min(durationLimitMs ?? limitMs, limitMs);
     }
@@ -114,7 +120,7 @@ function splitExclusions(text: string): { positive: string; negative: readonly s
   for (const [index, marker] of constrained.entries()) {
     const start = (marker.index ?? 0) + marker[0].length;
     const remaining = text.slice(start, constrained[index + 1]?.index ?? text.length);
-    const stop = /[;]|\b(?:with|prefer|include|only|verified|total|each|between|under|above|over|at most|up to)\b/.exec(remaining)?.index ?? remaining.length;
+    const stop = /[;,]/.exec(remaining)?.index ?? remaining.length;
     positive.push(remaining.slice(stop));
     negative.push(remaining.slice(0, stop));
   }
@@ -172,6 +178,8 @@ export function inspectWaltRequest(request: string, vocabulary: WaltVocabulary, 
   for (const part of negative) {
     const entities = consumeTerms(part, negativeVocabulary);
     const versionMatches = [...entities.remaining.matchAll(versionExpression)];
+    if (entities.matches.length && versionMatches.length
+        || /\b(?:with|under|below|above|over|at most|up to)\b/.test(entities.remaining)) return outcome('ambiguous');
     if ((!entities.matches.length && !versionMatches.length) || entities.matches.includes(null)
       || tokensRemain(entities.remaining.replace(versionExpression, ' '))) return outcome('ambiguous', 'entity-unresolved');
     for (const entity of entities.matches) {
@@ -200,17 +208,29 @@ export function inspectWaltRequest(request: string, vocabulary: WaltVocabulary, 
   const { clarification, ...resolvedDurations } = durations;
   const counts = [...positive.matchAll(countExpression)];
   const count = counts[0];
-  const limit = count?.[1] ? Number(count[1]) : emptyIntent.limit;
-  if (limit < 1 || limit > 50 || counts.length > 1
-    || count && /\b(?:exactly|at least)\s*$/.test(positive.slice(0, count.index))) return outcome('ambiguous');
-
-  const semantics = consumeTerms(consumeTerms(positive, vocabulary.artists).remaining, vocabulary.instruments).remaining;
-  const remainder = semantics.replace(durationExpression, ' ').replace(tempoExpression, ' ')
-    .replace(countExpression, ' ').replace(versionExpression, ' ');
-  if (tokensRemain(remainder)) {
-    const entityPhrase = /\b(?:by|prefer|preferring|with|featuring)\b\s+([\p{L}][^,;.]+)/u.exec(remainder)?.[1];
-    return outcome('ambiguous', entityPhrase && tokensRemain(entityPhrase) ? 'entity-unresolved' : undefined);
+  let limit = emptyIntent.limit;
+  let countSuffix = '';
+  if (count) {
+    const start = count.index ?? 0;
+    const before = positive.slice(0, start);
+    const after = positive.slice(start + count[0].length);
+    countSuffix = /^\s+(?:or less|maximum)\b/.exec(after)?.[0] ?? '';
+    if (counts.length > 1 || beforeMinimum.test(before) || inclusiveMinimum.test(before) || /\bexactly\s*$/.test(before)
+        || /^\s+(?:or more|minimum|at least|or\s+\d)\b/.test(after)
+        || countSuffix && beforeMaximum.test(before)) return outcome('ambiguous');
+    limit = Number(count[1]) - Number(beforeMaximum.test(before));
+    if (limit < 1 || limit > 50) return outcome('ambiguous');
   }
+
+  // Mark known mentions so a cue with an unknown name cannot disappear into generic request words.
+  const entityMarker = '\u0001';
+  const artistMentions = consumeTerms(positive, vocabulary.artists, entityMarker);
+  const semantics = consumeTerms(artistMentions.remaining, vocabulary.instruments, entityMarker).remaining;
+  const countPhrase = count ? count[0] + countSuffix : '';
+  const remainder = semantics.replace(durationExpression, ' ').replace(tempoExpression, ' ')
+    .replace(countPhrase, ' ').replace(versionExpression, ' ');
+  if (/\b(?:by|prefer|preferring|featuring)\b\s+[\p{L}]/u.test(remainder)) return outcome('ambiguous', 'entity-unresolved');
+  if (tokensRemain(remainder)) return outcome('ambiguous');
   if (!artistIds.length && !instruments.length && !versions.length && !tempo && !resolvedDurations.trackDurationMs
     && !resolvedDurations.durationLimitMs && !clarification && negative.length === 0
     && !/\b(?:collection|tracks?|set|recordings?|songs?|mixtape|playlist)\b/.test(positive)) {

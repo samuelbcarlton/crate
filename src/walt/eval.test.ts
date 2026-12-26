@@ -164,9 +164,15 @@ const scenarios: Scenario[] = [
     dimension: 'workflow',
     name: 'ambiguous duration requests clarification before proposing a draft',
     async verify() {
-      const run = await evaluate('Build a collection under 5 minutes');
-      abstains(run);
-      assert.equal(run.reason, 'ambiguous-request');
+      const request = 'Build a collection under 5 minutes';
+      const run = await evaluate(request);
+      assert.equal(run.state, 'needs-clarification');
+      assert.equal(run.proposal, null);
+      assert.deepEqual(run.clarification, { kind: 'duration-scope', limitMs: 299_999 });
+      assert.deepEqual(run.steps.map(({ tool }) => tool), ['interpret_request']);
+      const resolved = await evaluate(request, { durationScope: 'collection' });
+      assert.equal(resolved.clarification, null);
+      assert.ok((review(resolved).durationMs ?? Infinity) < 300_000);
     },
   },
   {
