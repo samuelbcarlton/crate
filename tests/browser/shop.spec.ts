@@ -376,6 +376,8 @@ test('reference Crates and Booth feed opt-in Walt recommendations and editable C
   const secondTrack = initial.tracks[1];
   expect(secondTrack).toBeDefined();
   await page.getByRole('button', { name: `Move ${secondTrack!.title} up` }).click();
+  const editedOrder = page.getByRole('list', { name: 'Regal encore track order', exact: true });
+  await expect(editedOrder.getByRole('listitem').first().getByText(secondTrack!.title, { exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('combobox', { name: 'Reference collection' })).toHaveValue(/.+/);
   const edited = await downloadCollection();
@@ -413,6 +415,7 @@ test('legacy Walt approvals migrate once while fictional and provisional drafts 
   await expect(page.getByRole('button', { name: 'Remove Please Love Me' })).toBeVisible();
   await page.getByLabel('Collection name', { exact: true }).fill('Recovered Regal draft');
   await page.getByRole('button', { name: 'Rename collection' }).click();
+  await expect(page.getByRole('heading', { name: 'Recovered Regal draft', exact: true })).toBeVisible();
   await page.reload();
   await expect(referenceCollection.getByRole('option', { name: 'Recovered Regal draft' })).toHaveCount(1);
   await expect(referenceCollection.getByRole('option', { name: 'Walt · Please Love Me' })).toHaveCount(0);
