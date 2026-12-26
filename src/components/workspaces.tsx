@@ -271,6 +271,34 @@ export function ListeningBooth({ state, dispatch, notify, comparisonSeed }: Work
   );
 }
 
+const staffSelections = ['signal-at-dusk', 'most-of-midnight', 'moss-on-the-speaker'];
+
+export function StaffPicks({ onCompare }: { onCompare: (recordingId: string) => void }) {
+  return (
+    <ul className="record-list">
+      {staffSelections.map((id) => {
+        const recording = byId.get(id);
+        if (!recording) return null;
+        return (
+          <li className="record-row" key={id}>
+            <div className="record-info">
+              <RecordingTitle recording={recording} />
+              <ul className="tags" aria-label="Catalog labels">
+                {recording.tags.value.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+              <RecordingDetails recording={recording} />
+            </div>
+            <div className="record-actions">
+              <button className="button button-dark" type="button" aria-label={`Compare ${recordingLabel(recording)}`}
+                onClick={() => onCompare(id)}>Compare in the booth</button>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function Counter({ state, enabled }: { state: ShopState; enabled: boolean }) {
   const [topic, setTopic] = useState<WaltTopic | null>(null);
   const reply = topic === null || !enabled ? null : simulateWalt(topic, state);

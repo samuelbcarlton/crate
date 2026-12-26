@@ -39,4 +39,4 @@ npm run build
 npm run test:browser
 ```
 
-See [Milestone 1 implementation notes](docs/milestone-1.md) for the integration, preview workflow and visual asset provenance.
+See [Milestone 1 implementation notes](docs/milestone-1.md) for the integration. [After Hours art and asset provenance](docs/pixel-art-direction.md) and [Spotify playback feasibility](docs/spotify-playback.md) cover the revised lounge and the future listening options.
