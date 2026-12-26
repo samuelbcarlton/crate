@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, type Ref } from 'react';
 import type { WaltRun, WaltTraceStep } from '../walt/contracts.ts';
 import styles from './walt-inspector.module.css';
 
@@ -136,29 +136,33 @@ function ToolStep({ step }: { step: WaltTraceStep }) {
   );
 }
 
-export function WaltInspector({ run, executionMs, approval, approvalEvents = [] }: {
+export function WaltInspector({ run, executionMs, approval, approvalEvents = [], headingRef, onReturn }: {
   run: InspectableRun;
   executionMs: number;
   approval: ApprovalState;
   approvalEvents?: readonly WaltApprovalEvent[];
+  headingRef: Ref<HTMLHeadingElement>;
+  onReturn: () => void;
 }) {
   const { runId, state, model, validation, intent, steps, reason, diagnostic, clarification } = run;
   const retries = steps.filter(({ attempt }) => attempt > 1).length;
   const executionState = approval === 'saved' ? 'Completed' : approval === 'approved' ? 'Approved' : stateLabels[state];
   return (
     <section className={`counter-board ${styles.inspector}`} aria-labelledby="walt-inspector-title">
-      <h2 id="walt-inspector-title">Execution inspector</h2>
-      <p>{model.mode === 'mock' ? 'Mock run with a deterministic adapter.' : 'Live model run.'}</p>
+      <h2 id="walt-inspector-title" tabIndex={-1} ref={headingRef}>Execution inspector</h2>
+      <p>{model.mode === 'mock' ? 'Browser run with a deterministic adapter.' : 'Live model run.'}</p>
       <div className="metadata">
         <dl>
           <dt>Run ID</dt><dd><code>{runId}</code></dd>
           <dt>Execution state</dt><dd>{executionState}</dd>
-          <dt>Server execution</dt><dd>{executionMs} ms</dd>
+          <dt>Browser execution</dt><dd>{executionMs} ms</dd>
           <dt>Tool retries</dt><dd>{retries}</dd>
-          <dt>Model</dt><dd><code>{model.id}</code></dd>
-          <dt>Input tokens</dt><dd>{model.usage?.inputTokens ?? 'Unavailable'}</dd>
-          <dt>Output tokens</dt><dd>{model.usage?.outputTokens ?? 'Unavailable'}</dd>
-          <dt>Estimated cost</dt><dd>{model.estimatedCostUsd === null ? 'Unavailable' : `$${model.estimatedCostUsd.toFixed(6)} USD`}</dd>
+          <dt>Adapter</dt><dd><code>{model.id}</code></dd>
+          {model.mode === 'live' && <>
+            <dt>Input tokens</dt><dd>{model.usage?.inputTokens ?? 'Unavailable'}</dd>
+            <dt>Output tokens</dt><dd>{model.usage?.outputTokens ?? 'Unavailable'}</dd>
+            <dt>Estimated cost</dt><dd>{model.estimatedCostUsd === null ? 'Unavailable' : `$${model.estimatedCostUsd.toFixed(6)} USD`}</dd>
+          </>}
           <dt>Validation</dt>
           <dd>
             {validation ? validation.verdict === 'valid' ? 'Passed' : 'Failed' : 'Not run'}
@@ -215,6 +219,9 @@ export function WaltInspector({ run, executionMs, approval, approvalEvents = [] 
           </ol>
         ) : <p>No tool calls recorded.</p>}
       </section>
+      <div className="comparison-actions">
+        <button type="button" className="button button-outline" onClick={onReturn}>Back to collection review</button>
+      </div>
     </section>
   );
 }

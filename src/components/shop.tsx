@@ -342,7 +342,7 @@ export function Shop() {
                   <div className="walt-portrait" aria-hidden="true" />
                   <div className="walt-dialogue-body">
                     <div className="walt-speaker">
-                      <h2 id="reference-walt-speaker">Walt</h2><span>Mock execution</span>
+                      <h2 id="reference-walt-speaker">Walt</h2><span>Browser demo</span>
                     </div>
                     <p className="walt-line">Evening. What are you digging for?</p>
                   </div>
